@@ -138,3 +138,24 @@ test('multi-project refresh isolates equal IDs and preserves only public prior s
     assert.equal(configOf({repository:'example/one'}).projects[0].id,'default');
     assert.throws(()=>configOf({...config,projects:[...config.projects,config.projects[0]]}),/Invalid/);
 });
+
+test('fails closed on total transient outage but permits clearing explicitly retired sources', async () => {
+    const {collectProjects,ensurePublishable}=await import('./snapshot.mjs');
+    const rejected = await collectProjects({repository}, {fetchImpl:async()=>Response.json({}, {status:503})});
+    assert.throws(()=>ensurePublishable(rejected),/keeping the last deployment/);
+    const retired = await collectProjects({repository}, {fetchImpl:async()=>Response.json({visibility:'private',private:true})});
+    assert.doesNotThrow(()=>ensurePublishable(retired));
+    assert.equal(retired.index.projects[0].snapshot,null);
+});
+test('credential fallback uses public verification and does not broadcast headers to the previous site', async () => {
+    const seen=[];
+    const fetchImpl=async(url,opts)=>{
+        seen.push([url,opts.headers.Authorization??null]);
+        if(opts.headers.Authorization) return Response.json({}, {status:403});
+        return Response.json(url.includes('/issues?')?[]:{full_name:repository,private:false,visibility:'public',has_issues:true});
+    };
+    await collect(repository,{token:'synthetic',fetchImpl});
+    assert.equal(seen.length,6);
+    assert.ok(seen.every(([url])=>url.startsWith('https://api.github.com/')));
+    assert.ok(seen.some(([,auth])=>auth===null));
+});

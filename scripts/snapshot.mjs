@@ -12,11 +12,15 @@ const notPublic = () => Object.assign(Error('Repository is not a confirmed publi
 function client(repository, { token, fetchImpl = fetch } = {}) {
     if (!validRepo(repository)) throw Error('Invalid configured repository');
     const root = 'https://api.github.com/repos/' + repository;
-    const headers = { Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28',
-        ...(token ? {Authorization:`Bearer ${token}`} : {}) };
+    const headers = {Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
     async function request(url) {
-        const response = await fetchImpl(url, {headers, redirect:'error', signal:AbortSignal.timeout(25000)});
-        if (!response.ok) throw Error(`GitHub API request failed (${response.status})`);
+        const read = access => fetchImpl(url, {headers:access ? {...headers,Authorization:`Bearer ${access}`} : headers,
+            redirect:'error',signal:AbortSignal.timeout(25000)});
+        let response = await read(token);
+        // Repo-scoped workflow credentials can be denied across repositories. Anonymous access
+        // is only a fallback for this explicitly configured source, which must prove it is public.
+        if (token && [401,403,404,429].includes(response.status)) response = await read(null);
+        if (!response.ok) throw Object.assign(Error(`GitHub API request failed (${response.status})`),{code:`HTTP_${response.status}`});
         return response;
     }
     async function confirmPublic() {
@@ -58,7 +62,7 @@ export function configOf(input) {
 
 // Only positive, fresh public confirmation permits looking for a prior snapshot.
 export async function collectProjects(input, { previous = async () => null, ...options } = {}) {
-    const config = configOf(input), snapshots = new Map(), projects = [];
+    const config = configOf(input), snapshots = new Map(), projects = [], retired = [], failures = [];
     for (const {id,repository} of config.projects) {
         const path = `./data/${id}.json`;
         try {
@@ -80,12 +84,20 @@ export async function collectProjects(input, { previous = async () => null, ...o
             // Do not put API error internals into the public Pages manifest.
             const error = refused ? '공개 저장소 확인 실패: 스냅샷을 게시하지 않습니다.' :
                 !confirmedPublic ? '공개 접근 여부를 확인하지 못했습니다.' : '최신 이슈 수집에 실패했습니다.';
-            if (snapshot) snapshots.set(id, snapshot);
+            if (snapshot) snapshots.set(id,snapshot);
+            if (refused) retired.push(id);
+            failures.push({id,code:problem.code ?? 'COLLECTION_FAILED'});
             projects.push({id,repository,snapshot:snapshot ? path : null,status:snapshot ? 'stale' : 'error',
                 generatedAt:snapshot?.generatedAt ?? null,error});
         }
     }
-    return {index:{schemaVersion:1,defaultProject:config.defaultProject,projects},snapshots};
+    return {index:{schemaVersion:1,defaultProject:config.defaultProject,projects},snapshots,retired,failures};
+}
+
+export function ensurePublishable({snapshots,retired}) {
+    if (snapshots.size === 0 && retired.length === 0) {
+        throw Error('No currently publishable snapshot; keeping the last deployment');
+    }
 }
 
 async function save(path, data) {
@@ -122,8 +134,11 @@ async function cli() {
         return;
     }
     const site = resolve(args[1] ?? fileURLToPath(new URL('../site',import.meta.url)));
-    const {index,snapshots} = await collectProjects(config, {...options,previous:previousReader(process.env.ROADMAP_PREVIOUS_BASE)});
-    // Publish diagnostic-only index on failures. Never republish unverifiable or retired project data.
+    const result = await collectProjects(config, {...options,previous:previousReader(process.env.ROADMAP_PREVIOUS_BASE)});
+    const {index,snapshots} = result;
+    for (const failure of result.failures) console.warn(`${failure.id}: ${failure.code}`);
+    ensurePublishable(result);
+    // Explicitly retired sources must be removed; never republish their data.
     await rm(join(site,'data'),{recursive:true,force:true});
     await rm(join(site,'roadmap.json'),{force:true});
     for (const [id,snapshot] of snapshots) await save(join(site,'data',id+'.json'), snapshot);
