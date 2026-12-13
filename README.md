@@ -26,3 +26,4 @@ python3 -m http.server 8000 --directory site
 
 - [Issue 및 스냅샷 규격](docs/contract.md)
 - [작업 등록·갱신 및 배포 절차](docs/operations.md)
+- [BattleLab 초기 이력 복원과 검수 범위](docs/battlelab-restoration.md)
