@@ -1,3 +1,6 @@
 {
-  "repository": "0xc0deab1e/BattleLab"
+  "defaultProject": "battlelab",
+  "projects": [
+    { "id": "battlelab", "repository": "0xc0deab1e/BattleLab" }
+  ]
 }

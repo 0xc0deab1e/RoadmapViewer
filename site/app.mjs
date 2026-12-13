@@ -1,12 +1,17 @@
-import {statuses, normalize, strings, groupOf, selectTasks} from './model.mjs';
+import {statuses, achievements, conditionStates, conditionKinds, normalize, normalizeIndex, strings, groupOf, selectTasks} from './model.mjs';
 const $ = id => document.getElementById(id);
 const catalog = $('explorer');
 const collator = new Intl.Collator(['ko', 'en'], {numeric:true});
 const ordered = (a,b) => collator.compare(a.id,b.id);
-const cacheKey = 'roadmap-viewer:v1:' + new URL('./roadmap.json', location.href).pathname;
-const state = {view:matchMedia('(max-width: 760px)').matches ? 'board' : 'graph', selected:null,
-  zoom:1, hidden:new Set(), width:0, height:0};
-let model;
+const legacyCacheKey = 'roadmap-viewer:v1:' + new URL('./roadmap.json', location.href).pathname;
+const projectParam = () => new URL(location.href).searchParams.get('project');
+const selectedParam = () => new URLSearchParams(location.hash.slice(1)).get('task');
+const initialView = () => matchMedia('(max-width: 760px)').matches ? 'board' : 'graph';
+const state = {view:initialView(), selected:null, zoom:1, hidden:new Set(), width:0, height:0};
+const savedViews = new Map();
+let model, index, activeProject, lastAttempt=0, inflight, controller, generation=0;
+let projectStatus = null;
+const period = 5*60*1000, minFocusGap = 60*1000;
 function el(name, cls, content) {
   const n = document.createElement(name);
   if (cls) n.className = cls;
@@ -30,7 +35,7 @@ function httpsLink(label,url,cls) {
 }
 function badge(status) { return el('span', 'status ' + status, statuses[status]); }
 const spanTitle = t => t.id + ' · ' + t.title;
-const readyLabel = {ready:'착수 가능', blocked:'선행 작업 대기', n_a:''};
+const readyLabel = {ready:'착수 가능', conditional:'조건부 착수 가능', blocked:'선행 작업 대기', n_a:''};
 function note(container, title, contents, cls) {
   const lines = strings(contents);
   if (!lines.length) return;
@@ -63,7 +68,7 @@ function detail() {
     return;
   }
   const tags = el('div','tagline');
-  tags.append(el('strong',null,t.id),badge(t.status),el('span',null,t.area));
+  tags.append(el('strong',null,t.id),t.kind==='goal' ? el('span','achievement',achievements[t.achievement?.state] ?? '검증 필요') : badge(t.status),el('span',null,t.area));
   if (readyLabel[t.readiness]) tags.append(el('span',null,readyLabel[t.readiness]));
   target.append(tags,el('h2',null,t.title));
   const nav = el('div','detail-actions');
@@ -77,14 +82,26 @@ function detail() {
   target.append(nav);
   note(target,'목적',t.purpose);
   if (t.completedAt) note(target,'실제 완료 시점',t.completedAt,'muted');
-  note(target,'완료 조건',t.acceptance ?? t.acceptanceCriteria);
+  note(target,t.kind==='goal'?'달성 조건':'완료 조건',t.acceptance ?? t.acceptanceCriteria);
+  if (t.kind==='goal') {
+    note(target,'달성 판단 근거',t.achievement?.evidence ?? '확인된 달성 판단이 없습니다. 작업 개수로 판정하지 않습니다.','muted');
+    note(target,'미충족 조건',t.achievement?.unmet,'concern');
+  }
+  if (t.externalConditions.length) {
+    const ul=el('ul','external');
+    for(const c of t.externalConditions) ul.append(el('li',c.state,
+      [conditionStates[c.state], conditionKinds[c.kind]??'착수 조건',c.description,c.evidence].filter(Boolean).join(' · ')));
+    target.append(el('h3',null,'외부 착수 조건'),ul);
+  }
   note(target,'보류 사유',t.holdReason ?? t.blockedReason,'concern');
   note(target,'판단 근거',t.evidence);
   note(target,'불확실성',t.uncertainty,'concern');
   if (t.readiness === 'blocked') note(target, '아직 완료되지 않은 선행 작업', t.waitingFor.join(', ') || '상세 선행 조건 확인 필요', 'concern');
   if (model.unresolved.has(t.id)) note(target, '정렬 진단', '순환 의존 또는 그 영향을 받는 작업입니다.', 'concern');
   if (t.parent) taskList('상위 목표',[t.parent]);
-  taskList('하위 작업',model.tasks.filter(x=>x.parent===t.id).map(x=>x.id));
+  taskList('하위 목표',model.tasks.filter(x=>x.kind==='goal'&&x.parent===t.id).map(x=>x.id));
+  taskList('관련 목표',t.relatedGoals.filter(x=>x!==t.parent));
+  taskList(t.kind==='goal'?'기여 작업':'하위 작업',model.tasks.filter(x=>x.kind!=='goal'&&(x.parent===t.id || x.relatedGoals.includes(t.id))).map(x=>x.id));
   taskList('선행 작업',t.dependsOn);
   taskList('후속 작업',model.next.get(t.id).map(x=>x.id));
   const links = t.links.map(x => httpsLink(x.label + ' ↗',x.url)).filter(Boolean);
@@ -98,23 +115,49 @@ function select(id, focus = false) {
   state.selected = id;
   const url = new URL(location.href);
   url.hash = id ? 'task=' + encodeURIComponent(id) : '';
+  if(activeProject && index?.items.size>1) url.searchParams.set('project',activeProject);
   history.replaceState(null,'',url);
-  renderSelection();
+  if (state.view==='graph' && $('only-path').checked) render(); else renderSelection();
   if (focus) {
     $('detail').focus({preventScroll:true});
     if (matchMedia('(max-width: 760px)').matches) $('detail').scrollIntoView({block:'start'});
   }
 }
+function chain(id) {
+  const before=new Set(), after=new Set();
+  if(!model.byId.has(id)) return {before,after,all:new Set()};
+  function walk(next, keys) {
+    const queue=[id];
+    for(let at=0;at<queue.length;at++) {
+      for(const key of keys(queue[at])) if(key!==id && model.byId.has(key) && !next.has(key)) {next.add(key);queue.push(key);}
+    }
+  }
+  walk(before,x=>model.byId.get(x).dependsOn);
+  walk(after,x=>model.next.get(x).map(t=>t.id));
+  return {before,after,all:new Set([id,...before,...after])};
+}
 function renderSelection() {
-  const t=model.byId.get(state.selected);
-  const related=new Set(t ? [...t.dependsOn, ...model.next.get(t.id).map(x=>x.id)] : []);
+  const paths=chain(state.selected);
   for (const n of document.querySelectorAll('[data-task]')) {
     n.setAttribute('aria-pressed',String(n.dataset.task===state.selected));
-    n.classList.toggle('related',related.has(n.dataset.task));
+    n.classList.toggle('related',paths.before.has(n.dataset.task)||paths.after.has(n.dataset.task));
+    n.classList.toggle('predecessor',paths.before.has(n.dataset.task));
+    n.classList.toggle('successor',paths.after.has(n.dataset.task));
   }
-  for (const arrow of document.querySelectorAll('.arrow')) arrow.classList.toggle('highlight',
-    arrow.dataset.from===state.selected || arrow.dataset.to===state.selected);
+  catalogueArrows(paths);
   detail();
+}
+function catalogueArrows({before,after}) {
+  const selected=state.selected;
+  const hasPath=before.size>0||after.size>0;
+  for (const arrow of document.querySelectorAll('.arrow')) {
+    const {from,to}=arrow.dataset;
+    const upstream=(before.has(from) && (before.has(to) || to===selected));
+    const downstream=(after.has(to) && (after.has(from) || from===selected));
+    arrow.classList.toggle('highlight',upstream||downstream);
+    arrow.classList.toggle('downstream',downstream);
+    arrow.classList.toggle('muted-arrow',hasPath&&!upstream&&!downstream);
+  }
 }
 function taskButton(t, cls) {
   // Buttons, rather than SVG text, preserve native keyboard and touch activation.
@@ -123,6 +166,11 @@ function taskButton(t, cls) {
   n.title = spanTitle(t);
   n.append(badge(t.status),el('b',null,spanTitle(t)));
   if (readyLabel[t.readiness]) n.append(el('em',null,readyLabel[t.readiness]));
+  if (cls==='work-item' && ['conditional','blocked'].includes(t.readiness)) {
+    const reason = [...(t.waitingFor.length ? ['선행: '+t.waitingFor.join(', ')] : []),
+      ...t.externalWaiting.map(c=>c.description)].join(' · ');
+    if (reason) n.append(el('small','queue-reason',reason));
+  }
   return n;
 }
 function place(n, x, y, width, height) {
@@ -152,7 +200,10 @@ function scale(value, preserve = true) {
 function graph(tasks, group) {
   const surface=$('canvas');
   const controls=$('graph-groups');
+  const view=$('viewport'), scrollX=view.scrollLeft,scrollY=view.scrollTop;
   surface.replaceChildren(); controls.replaceChildren();
+  $('graph-omitted').textContent='';
+  const shownEdges=tasks.reduce((n,t)=>n+t.dependsOn.length,0);
   if (!tasks.length) {
     state.width=320; state.height=100;
     surface.append(place(el('p','empty','조건에 맞는 작업이 없습니다.'),18,18));
@@ -165,13 +216,13 @@ function graph(tasks, group) {
     groups.get(name).push(t);
   }
   const depths=[...new Set(tasks.map(t=>model.depth.get(t.id)))].sort((a,b)=>a-b);
-  const xstep=302, nodeW=212;
+  const xstep=273, nodeW=212;
   const columnX=new Map(depths.map((d,i)=>[d,22+i*xstep]));
   state.width=Math.max(350,depths.length*xstep);
   const layers=el('div');
-  for (const d of depths) layers.append(place(el('div','depth',d===0?'선행 조건 없음 · 시작점':'의존 깊이 '+d),columnX.get(d),12));
+  for (const d of depths) layers.append(place(el('div','depth',d===0?'선행 조건 없음 · 시작점':'의존 깊이 '+d),columnX.get(d),6));
   const positions=new Map();
-  let y=48;
+  let y=66;
   for (const [name,members] of [...groups].sort(([a],[b])=>collator.compare(a,b))) {
     const folded=group!=='none' && state.hidden.has(name);
     if (group!=='none') {
@@ -203,23 +254,34 @@ function graph(tasks, group) {
   const defs=svg('defs',{});
   const marker=svg('marker',{id:'arrowhead',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto-start-reverse'});
   marker.append(svg('path',{d:'M 0 0 L 10 5 L 0 10 z',class:'arrow-tip'})); defs.append(marker);lines.append(defs);
+  let drawn=0;
   for (const t of tasks) {
     const p=positions.get(t.id);
     if (!p || model.unresolved.has(t.id)) continue;
     for (const dep of t.dependsOn) {
       const q=positions.get(dep);
       if (!q || model.unresolved.has(dep)) continue;
-      const left=q.x+nodeW, right=p.x-5, cx=(left+right)/2;
-      const path=svg('path',{d:'M '+left+' '+(q.y+41)+' C '+cx+' '+(q.y+41)+' '+cx+' '+(p.y+41)+' '+right+' '+(p.y+41),class:'arrow','marker-end':'url(#arrowhead)'});
+      const left=q.x+nodeW, right=p.x-5, sy=q.y+41, ty=p.y+41;
+      const laneOffset=(drawn%6)*3, out=left+11+laneOffset, into=right-11-laneOffset;
+      // Long edges use the empty header corridor to avoid cutting through intervening task nodes.
+      const corridor=34+(drawn%7)*3;
+      const d=p.x-q.x>xstep
+        ? `M ${left} ${sy} H ${out} V ${corridor} H ${into} V ${ty} H ${right}`
+        : `M ${left} ${sy} C ${(left+right)/2} ${sy} ${(left+right)/2} ${ty} ${right} ${ty}`;
+      const path=svg('path',{d,class:'arrow','marker-end':'url(#arrowhead)'});
+      drawn++;
       path.dataset.from=dep;path.dataset.to=t.id;lines.append(path);
     }
   }
+  const hidden=shownEdges-drawn;
+  $('graph-omitted').textContent=hidden ? '접힘·필터·진단으로 보이지 않는 선행선 '+hidden+'개' : '';
   surface.append(layers,lines);
   for (const t of tasks) {
     const p=positions.get(t.id);
     if (p) surface.append(place(taskButton(t,'node'),p.x,p.y));
   }
   scale(state.zoom);
+  view.scrollLeft=scrollX;view.scrollTop=scrollY;
 }
 function listing(tasks) {
   const list=$('listing');list.replaceChildren();
@@ -230,7 +292,7 @@ function listing(tasks) {
     const group=status==='queue' ? tasks : tasks.filter(t=>t.status===status);
     const col=el('section','column');
     const head=el('h3','column-heading');
-    head.append(status==='queue' ? document.createTextNode(state.view==='ready'?'착수 가능':'선행 작업 대기') : badge(status),
+    head.append(status==='queue' ? document.createTextNode(readyLabel[state.view]) : badge(status),
       el('b',null,String(group.length)));
     col.append(head);
     for (const t of [...group].sort(ordered)) col.append(taskButton(t,'work-item'));
@@ -238,49 +300,105 @@ function listing(tasks) {
   }
   list.append(board);
 }
+function goals(tasks) {
+  const tree=$('goal-tree');
+  tree.replaceChildren(el('p','goal-notice','목표는 자체 달성 조건과 근거로 판정합니다. 하위 작업의 완료율은 달성도를 나타내지 않습니다.'));
+  const ids=new Set(tasks.map(t=>t.id)), drawn=new Set();
+  function branch(t) {
+    if(drawn.has(t.id)) return null;
+    drawn.add(t.id);
+    const li=el('li','goal-card');
+    const head=button(spanTitle(t),()=>select(t.id,true),'goal-title');
+    head.dataset.task=t.id;
+    li.append(head,el('span','achievement '+(t.achievement?.state??'needs_verification'),achievements[t.achievement?.state]??'검증 필요'));
+    if(t.purpose) li.append(el('p','goal-purpose',t.purpose));
+    const related=model.tasks.filter(x=>x.kind!=='goal'&&(x.parent===t.id || x.relatedGoals.includes(t.id)));
+    note(li,'달성 조건',t.acceptance);
+    note(li,'판단 근거',t.achievement?.evidence,'muted');
+    note(li,'미충족 조건',t.achievement?.unmet,'concern');
+    if(related.length){
+      const box=el('details','contributions');
+      box.append(el('summary',null,'기여 작업 '+related.length+'개'));
+      const links=el('ul');
+      for(const x of related.sort(ordered)){const row=el('li');row.append(button(spanTitle(x),()=>select(x.id,true),'ref'));links.append(row);}
+      box.append(links);li.append(box);
+    }
+    const kids=tasks.filter(x=>x.parent===t.id);
+    if(kids.length){
+      const ul=el('ul','goal-branches');for(const child of kids){const card=branch(child);if(card)ul.append(card);}
+      if(ul.childElementCount)li.append(ul);
+    }
+    return li;
+  }
+  const list=el('ul','goal-branches');
+  for(const t of tasks.filter(t=>!ids.has(t.parent)).concat(tasks)){const li=branch(t);if(li)list.append(li);}
+  tree.append(list);
+  if(!tasks.length) tree.append(el('p','empty','조건에 맞는 목표가 없습니다.'));
+}
 function render() {
+  if(!model) return;
   for (const mode of $('modes').querySelectorAll('button')) mode.setAttribute('aria-pressed',String(mode.dataset.view===state.view));
-  const graphVisible=state.view==='graph';
+  const graphVisible=state.view==='graph', goalsVisible=state.view==='goals';
   $('group').disabled=!graphVisible;
   $('graph').hidden=!graphVisible;
-  $('listing').hidden=graphVisible;
-  const tasks=selectTasks(model,{view:state.view,query:$('search').value,area:$('area').value,status:$('status').value,hideDone:$('hide-done').checked});
-  $('results').textContent=tasks.length+' / '+model.tasks.length+'개 작업'+(state.selected&&!tasks.some(t=>t.id===state.selected)?' · 선택한 작업은 현재 필터 밖입니다.':'');
-  if (graphVisible) graph(tasks,$('group').value); else listing(tasks);
+  $('listing').hidden=graphVisible||goalsVisible;
+  $('goal-tree').hidden=!goalsVisible;
+  const path=chain(state.selected);
+  let tasks=selectTasks(model,{view:state.view,query:$('search').value,area:$('area').value,status:$('status').value,hideDone:$('hide-done').checked});
+  if(graphVisible && $('only-path').checked && path.all.size) tasks=tasks.filter(t=>path.all.has(t.id));
+  const kind=goalsVisible?'목표':'작업';
+  const total=model.tasks.filter(t=>goalsVisible?(t.kind==='goal'):(t.kind!=='goal')).length;
+  $('results').textContent=tasks.length+' / '+total+'개 '+kind+(state.selected&&!tasks.some(t=>t.id===state.selected)?' · 선택한 작업은 현재 보기 밖입니다.':'');
+  if (graphVisible) graph(tasks,$('group').value); else if(goalsVisible) goals(tasks); else listing(tasks);
   renderSelection();
 }
-function initialize(raw,cached=false) {
+function freshness(error=false) {
+  const time = new Date(model?.generatedAt);
+  const hasTime=typeof model?.generatedAt==='string' && Number.isFinite(+time);
+  const stale=projectStatus?.status==='stale' || (hasTime&&Date.now()-Number(time)>13*3600*1000);
+  const failed=error || projectStatus?.status==='error';
+  const fresh=$('fresh');
+  const hint=failed?'현재 조회 실패 · 이전 스냅샷 · ':stale?'갱신 지연 가능 · ':'';
+  fresh.textContent=hint+'마지막 성공: '+(hasTime?new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short'}).format(time):'시각 미확인');
+  fresh.title=hasTime?time.toISOString():'';
+  fresh.classList.toggle('warning',failed||stale||!hasTime);
+}
+function fillOptions(id,placeholder,options) {
+  const select=$ (id), value=select.value;
+  select.replaceChildren(new Option(placeholder,''));
+  for (const [k,text] of options) select.add(new Option(text,k));
+  if(value && ![...select.options].some(o=>o.value===value)) select.add(new Option(value+' · 현재 없음',value));
+  select.value=value;
+}
+function initialize(raw,cached=false,first=false) {
   model=normalize(raw);
+  if(first && model.tasks.some(t=>t.kind==='goal')) state.view='goals';
   const title=model.repository.split('/').at(-1);
   $('heading').textContent=title+' 로드맵';
   document.title=title+' 로드맵 · RoadmapViewer';
   $('repo').href='https://github.com/'+model.repository;
   $('repo').hidden=false;
-  const time = new Date(model.generatedAt);
-  const fresh=$('fresh');
-  const hasTime=typeof model.generatedAt==='string' && Number.isFinite(+time);
-  const stale=hasTime&&Date.now()-Number(time)>26*3600*1000;
-  const hint=cached?'현재 조회 실패 · 이전 스냅샷 · ':stale?'갱신 지연 가능 · ':'';
-  fresh.textContent=hint+'마지막 성공: '+(hasTime?new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short',timeZoneName:undefined}).format(time):'시각 미확인');
-  if (hasTime) fresh.title=time.toISOString();
-  fresh.classList.toggle('warning',cached||stale||!hasTime);
+  freshness(cached);
   const work = model.tasks.filter(t=>t.kind!=='goal');
-  const goals = model.tasks.length-work.length;
-  const counts=[['등록 작업',work.length], ...(goals ? [['상위 목표',goals]] : []),
-    ...Object.entries(statuses).map(([s,label])=>[label,work.filter(t=>t.status===s).length]).filter(([label,n])=>label!=='미확인'||n),
-    ['착수 가능',work.filter(t=>t.readiness==='ready').length],['선행 작업 대기',work.filter(t=>t.readiness==='blocked').length]];
+  const goalsCount = model.tasks.length-work.length;
+  const counts=[['등록 작업',work.length], ...(goalsCount ? [['프로젝트 목표',goalsCount]] : []),
+    ...Object.entries(statuses).map(([s,label])=>[label,work.filter(t=>t.status===s).length]),
+    ['착수 가능',work.filter(t=>t.readiness==='ready').length],['조건부 착수',work.filter(t=>t.readiness==='conditional').length],
+    ['선행 작업 대기',work.filter(t=>t.readiness==='blocked').length]];
+  $('counts').replaceChildren();
   for (const [label,n] of counts) {const card=el('div','stat');card.append(el('b',null,String(n)),el('span',null,label));$('counts').append(card);}
-  for (const area of [...new Set(model.tasks.map(t=>t.area))].sort(collator.compare)) $('area').add(new Option(area,area));
-  for (const [k,label] of Object.entries(statuses)) {$('status').add(new Option(label,k));$('legend').append(badge(k));}
+  fillOptions('area','모든 영역',[...new Set(model.tasks.map(t=>t.area))].sort(collator.compare).map(area=>[area,area]));
+  fillOptions('status','모든 상태',Object.entries(statuses));
+  $('legend').replaceChildren(...Object.keys(statuses).map(badge));
   $('diagnostics').hidden=!model.diagnostics.length;
-  for (const issue of model.diagnostics) $('warnings').append(el('li',null,issue));
-  const requested=new URLSearchParams(location.hash.slice(1)).get('task');
-  if (requested&&model.byId.has(requested)) state.selected=requested;
+  $('warnings').replaceChildren(...model.diagnostics.map(issue=>el('li',null,issue)));
+  if (first && selectedParam() && model.byId.has(selectedParam())) state.selected=selectedParam();
+  if(state.selected && !model.byId.has(state.selected)) state.selected=null;
   catalog.hidden=false;
   render();
 }
 for (const n of $('modes').querySelectorAll('button')) n.addEventListener('click',()=>{state.view=n.dataset.view;render();});
-for (const id of ['area','status','group','hide-done']) $(id).addEventListener('change',()=>{if(id==='group') state.hidden.clear();render();});
+for (const id of ['area','status','group','hide-done','only-path']) $(id).addEventListener('change',()=>{if(id==='group') state.hidden.clear();render();});
 $('search').addEventListener('input',()=>render());
 $('zoom-out').addEventListener('click',()=>scale(Math.max(.4,Math.round((state.zoom-.15)*100)/100)));
 $('zoom-in').addEventListener('click',()=>scale(Math.min(1.75,Math.round((state.zoom+.15)*100)/100)));
@@ -300,24 +418,134 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']) viewport.
 });
 window.addEventListener('hashchange',()=>{
   if (!model) return;
-  const id=new URLSearchParams(location.hash.slice(1)).get('task');
+  const id=selectedParam();
   state.selected=model.byId.has(id)?id:null;
-  renderSelection();
+  if($('only-path').checked && state.view==='graph') render(); else renderSelection();
 });
-try {
-  const response=await fetch('./roadmap.json',{cache:'no-cache'});
-  if (!response.ok) throw new Error('HTTP '+response.status);
-  const raw=await response.json();
-  initialize(raw);
-  try {localStorage.setItem(cacheKey,JSON.stringify(raw));} catch {}
-} catch {
-  try {
-    const cached=localStorage.getItem(cacheKey);
-    if (!cached) throw new Error('no cache');
-    initialize(JSON.parse(cached),true);
-  } catch {
-    $('fresh').classList.add('warning');
-    $('fresh').textContent='로드맵을 불러오지 못했습니다. 데이터 갱신 상태를 확인하거나 다시 시도해 주세요.';
-    $('fresh').append(' ',button('다시 시도',()=>location.reload()));
-  }
+const controls=['area','status','group','search','hide-done','only-path'];
+const cacheKey = project => project ? legacyCacheKey+':'+project.id+':'+project.repository.toLowerCase() : legacyCacheKey;
+const getStored = key => {try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
+const setStored = (key,value) => {try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
+function remember() {
+  if(!activeProject||!model)return;
+  savedViews.set(activeProject,{...state,hidden:new Set(state.hidden),scroll:[viewport.scrollLeft,viewport.scrollTop],
+    inputs:controls.map(id=>($(id).type==='checkbox'?$(id).checked:$(id).value))});
 }
+function restoreView(id) {
+  const saved=savedViews.get(id);
+  Object.assign(state,{view:initialView(),selected:null,zoom:1,hidden:new Set(),width:0,height:0}, saved??{});
+  for(const [i,input] of controls.entries()){
+    const node=$(input), value=saved?.inputs[i];
+    if(node.type==='checkbox')node.checked=value??false;
+    else if(node.tagName==='SELECT') {
+      const selected=value??(input==='group'?'area':'');
+      if(selected && ![...node.options].some(o=>o.value===selected))node.add(new Option(selected,selected));
+      node.value=selected;
+    } else node.value=value??'';
+  }
+  return saved;
+}
+async function json(url,signal) {
+  const response=await fetch(url,{cache:'no-cache',signal});
+  if(!response.ok) throw Object.assign(new Error('HTTP '+response.status),{status:response.status});
+  return response.json();
+}
+function projectOptions(value) {
+  const node=$('project');
+  const active=node===document.activeElement;
+  node.replaceChildren(...[...index.items.values()].map(p=>new Option(
+    (p.title??p.repository.split('/').at(-1))+(p.status==='error'?' · 수집 오류':p.status==='stale'?' · 이전 데이터':''),p.id)));
+  node.value=value;
+  $('project-control').hidden=index.items.size<2;
+  if(active)node.focus({preventScroll:true});
+}
+function showUnavailable(){
+  $('fresh').classList.add('warning');
+  $('fresh').textContent='로드맵을 불러오지 못했습니다. 데이터 갱신 상태를 확인하거나 다시 시도해 주세요.';
+  $('fresh').append(' ',button('다시 시도',()=>refresh({force:true})));
+}
+function refresh({force=false, switchTo}={}) {
+  if(inflight && !switchTo)return inflight;
+  if(!force && Date.now()-lastAttempt<minFocusGap)return Promise.resolve();
+  const serial=++generation;
+  if(switchTo&&controller)controller.abort();
+  controller=new AbortController();
+  const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(20000)]);
+  const current=()=>serial===generation;
+  lastAttempt=Date.now();
+  $('refresh').disabled=true;
+  inflight=(async()=>{
+    let descriptor, saved, newProject=false, indexFailed=false;
+    try {
+      try {const loaded=normalizeIndex(await json('./projects.json',signal));if(!current())return;index=loaded;setStored(legacyCacheKey+':index',{schemaVersion:1,defaultProject:index.defaultProject,projects:[...index.items.values()]});}
+      catch(e){
+        if(!current())return;
+        if (e.status!==404) {
+          indexFailed=true;
+          if(!index){const cache=getStored(legacyCacheKey+':index');if(cache)index=normalizeIndex(cache);}
+          if(!index)throw e;
+        }
+      }
+      if(!current())return;
+      if(index){
+        const picked=switchTo??projectParam()??activeProject??index.defaultProject;
+        const next=index.items.has(picked)?picked:index.defaultProject;
+        descriptor=index.items.get(next); projectOptions(next);
+        if(activeProject!==next || (model&&model.repository.toLowerCase()!==descriptor.repository.toLowerCase())){
+          remember();newProject=true;activeProject=next;model=null;catalog.hidden=true;detailClear();
+          saved=restoreView(next);
+          const url=new URL(location.href);
+          if(switchTo || projectParam())url.searchParams.set('project',next);
+          if(switchTo)url.hash=saved?.selected?'task='+encodeURIComponent(saved.selected):'';
+          history.replaceState(null,'',url);
+        }
+      }
+      projectStatus=descriptor??null;
+      if(descriptor?.snapshot===null){
+        // Collector explicitly withheld this project: do not serve a browser-cached copy
+        // when the configured repository may no longer be verifiably public.
+        if (current()) {
+          try{localStorage.removeItem(cacheKey(descriptor));}catch{}
+          model=null;catalog.hidden=true;detailClear();
+          $('heading').textContent=descriptor.repository.split('/').at(-1)+' 로드맵';
+          $('fresh').classList.add('warning');
+          $('fresh').textContent='프로젝트 스냅샷을 게시할 수 없습니다. 수집 상태와 저장소 공개 여부를 확인해 주세요.';
+        }
+        return;
+      }
+      const raw=await json(descriptor?.snapshot??'./roadmap.json',signal);
+      if(!current())return;
+      if(descriptor&&raw.repository?.toLowerCase()!==descriptor.repository.toLowerCase())throw new Error('프로젝트가 일치하지 않습니다.');
+      const first=!model;
+      if(first || raw.generatedAt!==model.generatedAt) {
+        initialize(raw,indexFailed,first&&!saved);
+        if(saved) {viewport.scrollLeft=saved.scroll[0];viewport.scrollTop=saved.scroll[1];}
+      } else freshness(indexFailed);
+      setStored(cacheKey(descriptor),raw);
+    } catch {
+      if(!current())return;
+      if(model && !newProject) {freshness(true);return;}
+      const raw=getStored(cacheKey(descriptor));
+      try {
+        if(!raw || (descriptor&&raw.repository?.toLowerCase()!==descriptor.repository.toLowerCase()))throw new Error('no cache');
+        initialize(raw,true,!saved);
+        if(saved) {viewport.scrollLeft=saved.scroll[0];viewport.scrollTop=saved.scroll[1];}
+      } catch {showUnavailable();}
+    } finally {
+      if(current()){inflight=null;$('refresh').disabled=false;}
+    }
+  })();
+  return inflight;
+}
+function detailClear(){
+  $('detail').replaceChildren();$('counts').replaceChildren();
+  $('heading').textContent='프로젝트 로드맵';
+  $('repo').hidden=true;
+  $('fresh').title='';
+}
+$('refresh').addEventListener('click',()=>refresh({force:true}));
+$('project').addEventListener('change',()=>refresh({force:true,switchTo:$('project').value}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+window.addEventListener('focus',()=>{if(!document.hidden)refresh();});
+setInterval(()=>{if(!document.hidden)refresh();},period);
+await refresh({force:true});

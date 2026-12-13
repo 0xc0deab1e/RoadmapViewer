@@ -1,16 +1,44 @@
-# 운영 절차
+# 로드맵 운영
 
-1. **작업 정의:** 대상 저장소의 열린·닫힌 Issue에서 ID와 목적을 확인합니다. 동일한 작업이면 재사용하고, 새 작업이면 안정 ID, 목적, 검증 가능한 완료 조건을 정합니다.
-2. **선행 조건:** 상위 목표와 반드시 완료해야 할 직접 선행 작업을 별도로 적습니다. 번호 순서만으로 간선을 만들지 않고, 미확인 관계는 주석 필드에 적습니다.
-3. **착수·위임:** 차단 조건을 확인하고 실제 착수 시 `in_progress`로 바꿉니다. Dot·Codex에 Issue 링크, 범위 안팎, 검증 조건을 전달합니다. 공개 Issue에 비공개 프롬프트나 데이터를 첨부하지 않습니다.
-4. **PR·검수:** PR을 연결하고 검수 중이라면 `in_review`로 바꿉니다. 후속 PR이 있으면 자동 종료 대신 `Refs #번호`를 쓰고, 미충족 조건을 적습니다.
-5. **완료·보류:** 필요한 구현 반영과 검증, 완료 조건을 확인한 뒤 `done`과 실제 `completedAt`을 남기고 닫습니다. 보류는 `on_hold`로 열고 사유를 적습니다. 취소는 `canceled`로 바꾸고 닫습니다. 근거가 없는 과거 작업은 완료라는 표시를 붙이지 않습니다.
-6. **게시 확인:** 다음 스냅샷에서 표시 상태와 원본 Issue가 일치하는지 확인합니다. 기다리지 않으려면 RoadmapViewer의 배포 워크플로를 수동 실행합니다.
+GitHub Issue가 작업과 목표의 원본입니다. RoadmapViewer는 공개 Issue의 구조화 블록만 읽습니다. BattleLab 제품 트리에 별도 로드맵 파일을 만들지 않습니다.
 
-기존 Issue에 메타데이터를 추가할 때 기존 본문은 보존합니다. 다시 실행하기 전 열린·닫힌 Issue를 모두 조회해 ID 및 기존 번호를 검증합니다. 동일 ID면 새로 만들지 않습니다. 제목만 비슷한 항목을 합치지 않습니다. 한 번에 한 작성자만 소급 등록하고, 통신이 끊겼다면 기존 Issue를 다시 조회한 뒤 재개합니다.
+## 최소 갱신 절차
 
-## 수집과 배포
+1. **작업 발견**: 열린·닫힌 Issue에서 같은 안정 ID와 작업 범위를 찾습니다. 이미 있으면 재사용합니다. 신규 세부 작업은 의미 있는 산출물이 생길 때 목표 또는 상위 작업에 연결합니다. 미리 전부 분해할 필요는 없습니다.
+2. **착수**: 실제 기술적 선행 작업만 `dependsOn`에 추가합니다. 사용자 입력, 명세 확정, 실게임 관측, 외부 자료는 `externalConditions`에 기록합니다. 확인된 자료를 얻기 전에는 `unknown`을 유지합니다. 사람의 답변 자체나 자료 확보 조건은 별도 작업 Issue로 만들지 않습니다.
+3. **위임과 PR**: 착수 시 `in_progress`로 바꾸고 작업의 링크와 범위, 검증 조건을 Dot 또는 Codex에 전달합니다. 검수 시 `in_review`로 바꾸고 관련 PR을 연결합니다. PR이 여러 개 필요하면 `Refs #번호`를 사용합니다. PR 병합이나 라벨만으로 완료 처리하지 않습니다.
+4. **완료**: Issue의 완료 조건을 직접 확인하고 구현·검증의 공개 근거를 `completionEvidence` 및 링크에 기록합니다. 달성 근거가 있을 때 `done`으로 바꾸고 완료 사유로 Issue를 닫습니다. 확인된 실제 완료일은 `completedAt`, 날짜를 모르면 `null`입니다. 소급 등록일이나 Issue 종료 시각을 대신 넣지 않습니다. 완료 여부가 확인되지 않으면 `unknown`, 기다리기로 결정했다면 `on_hold`를 사용합니다. 취소는 사유를 남기고 `canceled` 및 GitHub의 계획 없음 사유로 닫습니다.
+5. **목표 평가**: 목표의 `achievement`는 자체 달성 조건과 증거에 따라 별도로 검토합니다. 신규 작업이나 분해 때문에 수치를 낮추지 않습니다. 신규 결함이 기존 달성 근거를 무효화했거나 목표 범위를 변경했다면 영향을 받은 조건과 이유를 목표에 기록합니다. 모든 하위 작업이 닫혀도 목표가 자동 달성되지는 않습니다.
 
-- 기본 브랜치 push, 6시간 간격 예약, 수동 실행 시 정적 사이트를 배포합니다. 다른 저장소의 Issue 변경이 즉시 반영되지는 않습니다. GitHub 예약 작업은 지연될 수 있습니다.
-- API 페이지네이션을 끝까지 확인하며, 요청 오류·중복 페이지·비공개 전환이 감지되면 새 배포를 중단합니다. 기존 배포는 유지됩니다. 스냅샷 날짜가 오래됐다면 Actions 실행을 확인합니다. 구조화 블록 오류는 진단으로 표시하고 해당 원본 Issue를 수정합니다.
-- Pages가 비활성 상태라면 관리자 권한으로 **Settings → Pages → Source → GitHub Actions**를 선택하고 다시 실행합니다. 브랜치 보호를 해제하지 않습니다.
+## Issue CLI
+
+Node.js 22+와 [최신 GitHub CLI](https://cli.github.com/manual/gh_api)가 필요합니다. GitHub.com에 로그인한 `gh`를 사용하며, 기본은 **dry-run**입니다. 로그인된 계정의 읽기·쓰기 권한은 별개입니다. 별도 토큰이나 서버를 생성할 필요는 없습니다. `--repo`에는 작업할 **공개** 저장소를 명시합니다.
+
+```sh
+node scripts/issue.mjs --repo OWNER/REPO find D9
+node scripts/issue.mjs --repo OWNER/REPO check
+
+node scripts/issue.mjs --repo OWNER/REPO upsert task.json
+node scripts/issue.mjs --repo OWNER/REPO upsert task.json --apply
+
+node scripts/issue.mjs --repo OWNER/REPO patch D9 status.json
+node scripts/issue.mjs --repo OWNER/REPO patch D9 status.json --apply
+
+node scripts/issue.mjs --repo OWNER/REPO gate D9 observation.json --apply
+node scripts/issue.mjs --repo OWNER/REPO link D9 pr.json --apply
+```
+
+- `upsert`: [작업 계약](contract.md)의 전체 레코드(작업 또는 목표)를 사용합니다. 기존 ID의 동일 레코드는 재사용하고, 이미 있는 다른 레코드를 덮어쓰지 않습니다. 직접 확인한 기존 미태그 Issue는 `--issue NUMBER`로 채택합니다. 기존 본문·Issue 제목·댓글·라벨은 바꾸지 않습니다.
+- `patch`: 예를 들어 `{"status":"in_progress"}`처럼 바뀐 필드만 전달합니다. 목록 필드는 지정하면 목록 전체를 교체합니다. stable ID는 수정할 수 없습니다. 완료 예: `{"status":"done","completionEvidence":"PR과 고정 Fixture 회귀로 조건을 확인했다.","completedAt":null}`.
+- `gate`: 외부 조건 한 건을 ID 기준으로 추가하거나 갱신합니다. 첫 등록에는 `{"id":"live-input","kind":"observation","description":"동일 조건 캡처 확보","state":"unmet"}`처럼 조건을 정의합니다. 갱신에는 `{"id":"live-input","state":"met","evidence":"공개 검증 자료"}`처럼 달라진 값만 전달해도 됩니다.
+- `link`: `{"label":"PR #7","url":"https://github.com/OWNER/REPO/pull/7"}`를 전달합니다. 이미 연결한 URL이면 그 항목만 교체합니다.
+- `check`: 열린·닫힌 Issue를 모두 가져와 중복, 관계, 완료 상태 등의 진단을 표시합니다. 진단이 있으면 0이 아닌 종료 코드로 끝납니다. 쓰기 명령은 입력을 검증하고 새로운 정합성 오류를 유발하는 변경을 거부합니다.
+
+기존 narrative는 블록 밖에 남습니다. 명령은 쓰기 직전에 원래 Issue의 내용을 다시 확인하고, 신규 등록이라면 전체 목록의 중복을 다시 확인합니다. GitHub에는 고유 작업 ID의 원자적 등록 제약이 없으므로 동시에 여러 작성자가 같은 ID를 만들지 않습니다. 연결이 끊기거나 새 Issue가 열린 채로 남았다면 `find`와 `check`를 실행한 뒤 **같은 명령을 dry-run**으로 재확인하세요. 등록된 ID라면 새 Issue를 만들지 않고 필요한 상태만 복구합니다. 이미 닫힌 Issue의 사유만 잘못된 경우 `--repair-close-reason --apply`는 의도적으로 다시 열고 올바른 사유로 닫습니다. GitHub 활동 기록이 남습니다.
+
+## 수집, 게시, 탐색
+
+- 프로젝트별 공개 저장소를 RoadmapViewer 설정에서 명시합니다. 비공개 데이터, 인증 정보, 원본 세션 로그, 개인 계정 식별정보를 공개 Issue나 스냅샷에 넣지 않습니다.
+- GitHub Actions가 약 1시간 간격, 메인 브랜치 push 또는 수동 실행 시 새 스냅샷을 생성합니다. 예약 실행은 지연될 수 있습니다. 브라우저 재조회는 이미 게시된 스냅샷을 받아 오는 동작이며 GitHub 데이터를 새로 수집하지 않습니다.
+- Viewer를 오래 열어 두면 브라우저 재활성화 또는 타이머에 따라 재조회하며, 수동 갱신도 가능합니다. 공개 상태가 확인된 프로젝트는 수집 실패 시 마지막 정상 사본을 유지하고 갱신 시각과 오류를 따로 보여줍니다. 공개 여부가 확인되지 않은 프로젝트는 다시 게시하지 않습니다. 수집 오류는 작업 취소가 아닙니다.
+- 로드맵 갱신이 급하면 먼저 GitHub Issue를 수정한 뒤 RoadmapViewer의 Actions에서 게시 워크플로를 수동으로 실행합니다. 기존 배포가 없다면 **Settings → Pages → Source → GitHub Actions**를 확인합니다. 보호 규칙을 변경하지 않습니다.

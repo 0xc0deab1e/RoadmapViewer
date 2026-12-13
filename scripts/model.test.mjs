@@ -5,7 +5,7 @@ import { collect } from './snapshot.mjs';
 
 const repository = 'example/roadmap';
 const make = (number, id, data = {}) => {
-    const value = { id, status: 'planned', area: 'Analysis', purpose: 'Purpose', dependsOn: [], acceptance: [], links: [], ...data };
+    const value = { id, status: 'planned', area: 'Analysis', purpose: 'Purpose', dependsOn: [], acceptance: ['passes'], links: [{ label: 'proof', url: 'https://github.com/example/roadmap/pull/1' }], ...data };
     return { number, title: 'Task ' + id, state: value.status === 'done' || value.status === 'canceled' ? 'closed' : 'open',
         body: 'Unstructured narrative (not exported)\n\n<!-- roadmap:v1\n' + JSON.stringify(value) + '\n-->' };
 };
@@ -58,6 +58,83 @@ test('pagination stays on fixed API origin, rechecks public visibility', async (
     let count = 0;
     await assert.rejects(() => collect(repository, { fetchImpl: async () => {
         count++; return Response.json({ private: true, visibility: 'private' });
-    } }), /Refusing/);
+    } }), /public Issues source/);
     assert.equal(count, 1);
+});
+
+test('goals retain an explicit, independently evidenced achievement', () => {
+    const target = make(1, 'Project', {kind:'goal', status:'in_progress',
+        achievement:{state:'partial', evidence:'Existing feature does not cover replay', unmet:['Replay must restore a recorded action.']}});
+    const extra = make(2, 'A1', {parent:'Project', status:'done'});
+    const split = make(3, 'A2', {relatedGoals:['Project']});
+    for (const inputs of [[target], [target,extra], [target,extra,split]]) {
+        assert.equal(get(buildSnapshot(repository,inputs),'Project').achievement.state,'partial');
+    }
+    const achieved = make(1,'Project',{kind:'goal',status:'in_progress',
+        achievement:{state:'achieved',evidence:'Reproduced',unmet:[]}});
+    const regressed = make(1,'Project',{kind:'goal',status:'in_progress',
+        achievement:{state:'unmet',evidence:'Replay bug reproduced, invalidating the recorded fixture',unmet:['Replay must restore a recorded action.']}});
+    assert.equal(get(buildSnapshot(repository,[achieved,split]),'Project').achievement.state,'achieved');
+    assert.equal(get(buildSnapshot(repository,[regressed,extra]),'Project').achievement.state,'unmet');
+});
+test('condition-only, dependency-only, and combined blocking stay separate', () => {
+    const field = {id:'OBS',kind:'observation',description:'Record the game version and event order.',state:'unmet'};
+    const view = buildSnapshot(repository,[make(1,'Prior',{status:'done'}),
+        make(2,'Need',{status:'unknown'}),make(3,'A',{dependsOn:['Prior'],externalConditions:[field]}),
+        make(4,'B',{dependsOn:['Need'],externalConditions:[field]}),make(5,'C',{dependsOn:['Need']}),
+        make(6,'D',{dependsOn:['Prior'],externalConditions:[{...field,state:'met',evidence:'Verified recording'}]})]);
+    assert.equal(get(view,'A').readiness,'conditional');
+    assert.deepEqual(get(view,'A').blockingPrerequisites,[]);
+    assert.equal(get(view,'B').readiness,'blocked');
+    assert.deepEqual(get(view,'B').blockingPrerequisites,['Need']);
+    assert.equal(get(view,'B').externalConditions[0].state,'unmet');
+    assert.equal(get(view,'C').readiness,'blocked');
+    assert.equal(get(view,'D').readiness,'ready');
+    assert.equal(get(view,'Need').readiness,'n_a');
+    assert.throws(()=>parseIssue(make(8,'Bad',{externalConditions:[{...field,state:'met'}]}),repository),/external conditions/);
+});
+test('real UTC dates, v1 linked completion, GitHub close reasons, and unproven completion', () => {
+    assert.throws(()=>parseIssue(make(1,'Bad',{status:'done',completedAt:'2026-02-30'}),repository),/date/);
+    assert.throws(()=>parseIssue(make(1,'Bad',{status:'done',completedAt:'2027-01-01T24:00:00Z'}),repository),/date/);
+    const view=buildSnapshot(repository,[
+        make(1,'Legacy',{status:'done'}),
+        {...make(2,'ClosedBad',{status:'done'}),state_reason:'not_planned'},
+        make(3,'Unproven',{status:'done',links:[]}),make(4,'UsesUnproven',{dependsOn:['Unproven']})]);
+    assert.equal(get(view,'Legacy').status,'done');
+    assert.equal(get(view,'Legacy').completedAt,null);
+    assert.equal(get(view,'ClosedBad').status,'in_review');
+    assert.equal(get(view,'Unproven').status,'unknown');
+    assert.equal(get(view,'UsesUnproven').readiness,'blocked');
+});
+
+test('multi-project refresh isolates equal IDs and preserves only public prior snapshots', async () => {
+    const {collectProjects,configOf}=await import('./snapshot.mjs');
+    const config={defaultProject:'one',projects:[
+        {id:'one',repository:'example/one'},{id:'two',repository:'example/two'},
+        {id:'private',repository:'example/private'},{id:'hidden',repository:'example/hidden'}]};
+    const checked=[];
+    const fetchImpl=async (url,opts)=>{
+        const repo=new URL(url).pathname.split('/').slice(2,4).join('/');
+        const name=repo.split('/')[1];
+        assert.equal(opts.redirect,'error');
+        if (name==='hidden') return Response.json({}, {status:404});
+        if (url.includes('/issues?')) {
+            if(name==='two')return Response.json({}, {status:503});
+            if(name==='private')throw Error('private issue API must not be called');
+            return Response.json([make(1,'Same',{purpose:'fresh data'})]);
+        }
+        return Response.json({full_name:repo,private:name==='private',has_issues:true,visibility:name==='private'?'private':'public'});
+    };
+    const result=await collectProjects(config,{fetchImpl,previous:async(id,repo)=>{
+        checked.push(id);
+        return buildSnapshot(repo,[make(1,'Same',{purpose:'previous data'})],'2026-12-13T00:00:00Z');
+    }});
+    assert.deepEqual(checked,['two']);
+    assert.deepEqual(result.index.projects.map(x=>x.status),['ok','stale','error','error']);
+    assert.equal(result.snapshots.get('one').tasks[0].purpose,'fresh data');
+    assert.equal(result.snapshots.get('two').tasks[0].purpose,'previous data');
+    assert.equal(result.index.projects[1].generatedAt,'2026-12-13T00:00:00Z');
+    assert.equal(result.index.projects[2].snapshot,null);
+    assert.equal(configOf({repository:'example/one'}).projects[0].id,'default');
+    assert.throws(()=>configOf({...config,projects:[...config.projects,config.projects[0]]}),/Invalid/);
 });

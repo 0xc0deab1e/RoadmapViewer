@@ -2,6 +2,9 @@ export const statuses = Object.freeze({
   planned: '미착수', in_progress: '진행 중', in_review: '검수 중',
   done: '완료', on_hold: '보류', canceled: '취소', unknown: '미확인',
 });
+export const achievements = Object.freeze({unmet:'미달성', partial:'부분 달성', achieved:'달성', needs_verification:'검증 필요'});
+export const conditionStates = Object.freeze({met:'충족', unmet:'미충족', unknown:'미확인'});
+export const conditionKinds = Object.freeze({user_input:'사용자 입력', requirements:'요구 명세', observation:'실게임 관측', external_data:'외부 자료', other:'기타 조건'});
 const list = value => Array.isArray(value) ? value : [];
 export const strings = value => (Array.isArray(value) ? value : typeof value === 'string' ? [value] : [])
   .filter(x => typeof x === 'string' && x.trim()).map(x => x.trim());
@@ -25,7 +28,12 @@ export function normalize(snapshot) {
     const t = {...raw, status: Object.hasOwn(statuses, raw.status) ? raw.status : 'unknown',
       area: typeof raw.area === 'string' && raw.area.trim() ? raw.area : '미분류',
       parent: typeof raw.parent === 'string' && raw.parent.trim() ? raw.parent : null,
-      dependsOn: [...new Set(strings(raw.dependsOn))] };
+      dependsOn: [...new Set(strings(raw.dependsOn))],
+      relatedGoals: [...new Set(strings(raw.relatedGoals))],
+      achievement: raw.achievement && Object.hasOwn(achievements, raw.achievement.state) ? raw.achievement : null,
+      externalConditions: list(raw.externalConditions).filter(x => x && typeof x.description === 'string')
+        .map(x => ({...x, state:Object.hasOwn(conditionStates,x.state) ? x.state : 'unknown'}))
+    };
     tasks.push(t);
     byId.set(t.id, t);
   }
@@ -56,9 +64,11 @@ export function normalize(snapshot) {
   }
   for (const t of tasks) {
     // Readiness is separate from workflow state. Missing and cyclic prerequisites fail closed.
-    t.waitingFor = t.dependsOn.filter(dep => byId.get(dep)?.status !== 'done');
+    t.waitingFor = [...new Set([...strings(t.blockingPrerequisites),
+      ...t.dependsOn.filter(dep => byId.get(dep)?.status !== 'done' || byId.get(dep)?.kind === 'goal')])];
+    t.externalWaiting = t.externalConditions.filter(x => x.state !== 'met');
     t.readiness = t.kind === 'goal' || t.status !== 'planned' ? 'n_a'
-      : (t.waitingFor.length || unresolved.has(t.id) || t.readiness === 'blocked') ? 'blocked' : 'ready';
+      : (t.waitingFor.length || unresolved.has(t.id) || t.readiness === 'blocked') ? 'blocked' : t.externalWaiting.length || t.readiness === 'conditional' ? 'conditional' : 'ready';
     t.links = list(t.links).filter(x => x && typeof x.label === 'string' && typeof x.url === 'string');
   }
   return { ...snapshot, tasks, byId, next, depth, unresolved, diagnostics: [...new Set(diagnostics)] };
@@ -76,9 +86,27 @@ export function groupOf(task, model, mode) {
 export function selectTasks(model, { query = '', area = '', status = '', hideDone = false, view = 'graph' } = {}) {
   const terms = query.trim().toLowerCase().split(/\s+/u).filter(Boolean);
   return model.tasks.filter(t => {
+    if (view === 'goals' ? t.kind !== 'goal' : t.kind === 'goal') return false;
     if (area && t.area !== area || status && t.status !== status || hideDone && t.status === 'done') return false;
-    if ((view === 'ready' || view === 'blocked') && t.readiness !== view) return false;
-    const search = [t.id, t.title, t.area, '#' + t.issue, ...strings(t.purpose)].join(' ').toLowerCase();
+    if ((view === 'ready' || view === 'blocked' || view === 'conditional') && t.readiness !== view) return false;
+    const search = [t.id, t.title, t.area, '#' + t.issue, ...strings(t.purpose), ...t.externalConditions.map(c=>c.description), ...strings(t.achievement?.evidence)].join(' ').toLowerCase();
     return terms.every(q => search.includes(q));
   });
+}
+
+// A Pages index can only point to its own generated subpaths, never to an external site.
+export function normalizeIndex(raw) {
+  if (raw?.schemaVersion !== 1 || !Array.isArray(raw.projects)) throw new Error('잘못된 프로젝트 목록');
+  const items = new Map();
+  for (const p of raw.projects) {
+    if (typeof p?.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(p.id)
+        || typeof p.repository !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(p.repository) || items.has(p.id)) {
+      throw new Error('잘못된 프로젝트 정보');
+    }
+    const snapshot = './data/' + p.id + '.json';
+    if (p.snapshot != null && ![snapshot,snapshot.slice(2)].includes(p.snapshot)) throw new Error('지원하지 않는 스냅샷 경로');
+    items.set(p.id,{...p,snapshot: p.snapshot === null || p.status==='error' ? null : snapshot});
+  }
+  if (!items.has(raw.defaultProject)) throw new Error('기본 프로젝트가 없습니다.');
+  return {items, defaultProject:raw.defaultProject};
 }

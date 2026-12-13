@@ -1,9 +1,20 @@
-export const statuses = ['planned', 'in_progress', 'in_review', 'done', 'on_hold', 'canceled'];
+export const statuses = ['planned', 'in_progress', 'in_review', 'done', 'on_hold', 'canceled', 'unknown'];
 const terminal = new Set(['done', 'canceled']);
 const idPattern = /^[A-Za-z][A-Za-z0-9_.-]{0,39}$/;
 const marker = /^<!-- roadmap:v1\r?\n([\s\S]*?)\r?\n-->[\t ]*$/gm;
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
-const isDate = x => typeof x === 'string' && /^\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d+)?Z)?$/.test(x) && !Number.isNaN(Date.parse(x));
+function isDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d{1,3})?Z)?$/.test(value)) return false;
+    const date = new Date(value);
+    if (!Number.isFinite(+date)) return false;
+    const canonical = date.toISOString();
+    return value.length === 10 ? canonical.slice(0, 10) === value :
+        canonical.slice(0, 19) === value.slice(0, 19);
+}
+const validId = x => typeof x === 'string' && idPattern.test(x);
+const goalStates = ['unmet', 'partial', 'achieved', 'needs_verification'];
+const conditionKinds = ['user_input', 'requirements', 'observation', 'external_data', 'other'];
+const conditionStates = ['met', 'unmet', 'unknown'];
 const list = (value, valid) => Array.isArray(value) && value.every(valid);
 const linkOK = value => {
     if (!nonempty(value?.label) || typeof value?.url !== 'string') return false;
@@ -28,11 +39,31 @@ export function validateRecord(data, fallbackTitle) {
     if (data.completedAt != null && !isDate(data.completedAt)) throw Error('invalid completion date');
     if (data.completedAt != null && data.status !== 'done') throw Error('completion date is only for done tasks');
     if (data.uncertainty != null && typeof data.uncertainty !== 'string') throw Error('invalid uncertainty');
-    // Whitelist fields: never carry through the raw issue body, author, comments, or custom metadata.
-    return { id: data.id, title, kind: data.kind ?? 'task', area: data.area, status: data.status, parent: data.parent ?? null,
-        dependsOn: data.dependsOn, purpose: data.purpose, acceptance: data.acceptance,
+    if (data.completionEvidence != null && !nonempty(data.completionEvidence)) throw Error('invalid completion evidence');
+    if (data.relatedGoals != null && (!list(data.relatedGoals, validId)
+        || new Set(data.relatedGoals).size !== data.relatedGoals.length)) throw Error('invalid related goals');
+    const conditions = data.externalConditions ?? [];
+    if (!list(conditions, x => x && validId(x.id) && conditionKinds.includes(x.kind) && nonempty(x.description)
+        && conditionStates.includes(x.state) && (x.evidence == null || nonempty(x.evidence))
+        && (x.state !== 'met' || nonempty(x.evidence))) ||
+        new Set(conditions.map(x => x.id)).size !== conditions.length) throw Error('invalid external conditions');
+    const achievement = data.achievement;
+    if (achievement != null && (data.kind !== 'goal' || !goalStates.includes(achievement.state) ||
+        !nonempty(achievement.evidence) || !list(achievement.unmet, nonempty) ||
+        !data.acceptance.length || (achievement.state === 'achieved' && achievement.unmet.length))) {
+        throw Error('invalid goal achievement');
+    }
+    if (data.kind === 'goal' && (data.dependsOn.length || conditions.length)) throw Error('goals cannot have task prerequisites or external conditions');
+    // Whitelist values; do not copy Issue narratives, accounts, or undisclosed metadata.
+    return { id: data.id, title, kind: data.kind ?? 'task', area: data.area, status: data.status,
+        parent: data.parent ?? null, relatedGoals: data.relatedGoals ?? [], dependsOn: data.dependsOn,
+        externalConditions: conditions.map(({id, kind, description, state, evidence}) =>
+            ({id, kind, description, state, ...(evidence ? {evidence} : {})})),
+        purpose: data.purpose, acceptance: data.acceptance,
         links: data.links.map(({ label, url }) => ({ label, url })),
-        uncertainty: data.uncertainty ?? '', completedAt: data.completedAt ?? null };
+        uncertainty: data.uncertainty ?? '', completedAt: data.completedAt ?? null,
+        ...(data.completionEvidence ? {completionEvidence: data.completionEvidence} : {}),
+        ...(achievement ? {achievement: {state: achievement.state, evidence: achievement.evidence, unmet: achievement.unmet}} : {}) };
 }
 
 export function parseIssue(issue, repository) {
@@ -44,10 +75,15 @@ export function parseIssue(issue, repository) {
     const task = validateRecord(value, issue.title);
     if (!Number.isSafeInteger(issue.number) || issue.number < 1) throw Error('invalid issue number');
     if (!['open', 'closed'].includes(issue.state)) throw Error('unknown issue state');
+    const stateMismatch = terminal.has(task.status) !== (issue.state === 'closed') ||
+        (task.status === 'done' && issue.state_reason != null && issue.state_reason !== 'completed') ||
+        (task.status === 'canceled' && issue.state_reason != null && !['not_planned', 'duplicate'].includes(issue.state_reason));
+    // V1 archived Issue imports use explicit linked evidence plus a scoped acceptance statement.
+    // A date alone is not evidence, and a verified completion need not have a date.
+    const missingCompletion = task.kind === 'task' && task.status === 'done'
+        && (!task.acceptance.length || !task.links.length);
     return { ...task, issue: issue.number, url: `https://github.com/${repository}/issues/${issue.number}`,
-        stateMismatch: terminal.has(task.status) !== (issue.state === 'closed') ||
-            (task.status === 'done' && issue.state_reason === 'not_planned') ||
-            (task.status === 'canceled' && issue.state_reason === 'completed') };
+        stateMismatch, missingCompletion };
 }
 
 function cyclicIds(tasks, neighbors) {
@@ -90,27 +126,44 @@ export function buildSnapshot(repository, issues, generatedAt = new Date().toISO
     for (const task of tasks.values()) {
         if (task.stateMismatch) {
             invalid.add(task.id);
-            diagnostics.push(`${task.id}: Issue open/closed state conflicts with metadata.`);
-            if (task.status === 'done' || task.status === 'canceled') task.status = 'in_review';
+            diagnostics.push(`${task.id}: Issue state or close reason conflicts with metadata.`);
+            if (terminal.has(task.status)) task.status = task.missingCompletion ? 'unknown' : 'in_review';
         }
-        if (task.parent && !tasks.has(task.parent)) diagnostics.push(`${task.id}: missing parent ${task.parent}`);
-        for (const dep of task.dependsOn) if (!tasks.has(dep)) diagnostics.push(`${task.id}: missing prerequisite ${dep}`);
+        if (task.missingCompletion) {
+            invalid.add(task.id);
+            task.status = 'unknown';
+            diagnostics.push(`${task.id}: insufficient completion evidence; requires linked evidence and scoped acceptance.`);
+        }
+        if (task.parent && (!tasks.has(task.parent) ||
+            (task.kind === 'goal' && tasks.get(task.parent).kind !== 'goal'))) {
+            diagnostics.push(`${task.id}: missing or invalid parent ${task.parent}`);
+            task.parent = null;
+        }
+        task.relatedGoals = task.relatedGoals.filter(id => {
+            if (tasks.get(id)?.kind === 'goal' && id !== task.id && id !== task.parent) return true;
+            diagnostics.push(`${task.id}: invalid related goal ${id}`);
+            return false;
+        });
+        for (const dep of task.dependsOn) {
+            if (!tasks.has(dep) || tasks.get(dep).kind === 'goal') diagnostics.push(`${task.id}: missing prerequisite or invalid goal reference ${dep}`);
+        }
     }
-    // A done task with an invalid/incomplete chain cannot silently unlock its descendants.
     const completed = new Map();
     function satisfied(id) {
         if (completed.has(id)) return completed.get(id);
         const task = tasks.get(id);
-        const result = Boolean(task && task.kind !== 'goal' && task.status === 'done' && !invalid.has(id)
+        const result = Boolean(task && task.kind === 'task' && task.status === 'done' && !invalid.has(id)
             && task.dependsOn.every(satisfied));
         completed.set(id, result);
         return result;
     }
-    const published = [...tasks.values()].map(({ stateMismatch, ...task }) => ({
-        ...task,
-        parent: parentCycles.has(task.id) ? null : task.parent,
-        readiness: task.kind === 'goal' || task.status !== 'planned' ? 'n_a' :
-            !invalid.has(task.id) && task.dependsOn.every(satisfied) ? 'ready' : 'blocked'
-    })).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+    const published = [...tasks.values()].map(({ stateMismatch, missingCompletion, ...task }) => {
+        const blockingPrerequisites = task.dependsOn.filter(id => !satisfied(id));
+        const unmet = task.externalConditions.some(c => c.state !== 'met');
+        const readiness = task.kind === 'goal' || task.status !== 'planned' ? 'n_a' :
+            invalid.has(task.id) || blockingPrerequisites.length ? 'blocked' : unmet ? 'conditional' : 'ready';
+        return { ...task, parent: parentCycles.has(task.id) ? null : task.parent,
+            blockingPrerequisites, readiness };
+    }).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
     return { schemaVersion: 1, repository, generatedAt, tasks: published, diagnostics: diagnostics.sort() };
 }

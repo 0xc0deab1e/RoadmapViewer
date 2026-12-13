@@ -1,2 +1,4 @@
 /site/roadmap.json
 *.tmp
+/site/projects.json
+/site/data/

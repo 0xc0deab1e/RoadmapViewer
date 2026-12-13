@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '27 */6 * * *'
+    - cron: '27 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,8 +29,10 @@ jobs:
         run: node --test
       - name: Refresh public Issues snapshot
         run: node scripts/snapshot.mjs
+        env:
+          ROADMAP_PREVIOUS_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - name: Confirm static entry point
-        run: test -s site/index.html && test -s site/roadmap.json
+        run: test -s site/index.html && test -s site/projects.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
