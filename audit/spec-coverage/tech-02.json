@@ -1,0 +1,469 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Beam Search",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "폭 1 대조에서 AP 평가 함수가 유효한 선택을 잃는 반례 확인. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-036"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Transposition Table",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "R4의 좁은 트리에서는 확장 감소가 없었음. 일반 상태 키·목표·예산 동치 필요. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-037"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Evaluation Function",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "AP 휴리스틱의 정확 해와 손실 비교; 투입 정책이나 승률 함수 확정 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-038"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "독립 최적화 엔진",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "deferred",
+    "evidence": "실행·정책을 공유하는 기존 구현과 분리 필요성이 실제 요구로 확인된 뒤 판단. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-039"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "검증·운영·기술 실험",
+    "item": "NUnit · FsCheck Property-based Testing",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "속성 테스트의 프로젝트 경계와 기준 검증 취지 유지. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0014-testing-and-measured-optimization.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-040"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "검증·운영·기술 실험",
+    "item": "Differential Testing 및 관측 기반 Regression Fixture",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "partial",
+    "evidence": "호스트 간 차이 검증과 합성·관측 Fixture 연결; 실측 커버리는 별도 목표. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0014-testing-and-measured-optimization.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-041"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "검증·운영·기술 실험",
+    "item": "CI · GitHub Flow · ADR · 검증 비용",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "실제 변경·근거·검증을 GitHub와 ADR로 추적. 개발 세션 사용량 집계의 제품 결합은 대체/분리. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0014-testing-and-measured-optimization.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-042"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "검증·운영·기술 실험",
+    "item": "추가 Lint · UI·정적 콘텐츠 검사 게이트",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "candidate",
+    "evidence": "반복 결함과 유지비가 확인될 때 확대. 현재 필수 검사 우회 금지. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0014-testing-and-measured-optimization.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-043"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "성능 검증·실행 환경·기술 실험",
+    "item": "BenchmarkDotNet과 브라우저 성능 측정",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "partial",
+    "evidence": "측정 프로젝트와 브라우저 비교 경로를 확보하고 사례·기기별 일반화 제한을 표시. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-044"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "성능 검증·실행 환경·기술 실험",
+    "item": "Native .NET · WASM 비교",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "implemented",
+    "evidence": "동일 입력의 결과 동치를 CI에서 확인; 성능은 각 환경에서 별도 관찰. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-045"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "성능 검증·실행 환경·기술 실험",
+    "item": "WASM Interpreter · AOT 비교",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "partial",
+    "evidence": "AOT+Trimming 파일럿과 Interpreter 기본값. AOT만의 인과 효과와 전 기기 보장 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-046"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "성능 검증·실행 환경·기술 실험",
+    "item": "적극적 Trimming · Brotli/Gzip · 다운로드",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "candidate",
+    "evidence": "사용 병목 확인시 각 효과·압축·정책·배포를 분리 측정. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-047"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "성능 검증·실행 환경·기술 실험",
+    "item": "Interop: Batch/Chunk/Step/RunUntilDecision",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "partial",
+    "evidence": "배치·단계별 요청과 사용자 결정 전환은 확보. Chunk와 자원량에 따른 속도 최적화는 요구 이후. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-048"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "성능 검증·실행 환경·기술 실험",
+    "item": "바이너리 직렬화 · 공유 메모리",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "deferred",
+    "evidence": "현재 C# wrapper/JSON. Interop 비용 측정에서 필요성이 검증될 때만 대체 검토. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-049"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "C# ASP.NET Core REST/OpenAPI / React TypeScript Vite Tailwind shadcn/ui",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "제품 경계로 채택. Zustand는 작업 공간 상태; TanStack Query는 제안 상태. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-050"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "Native·WASM 공통 실행 계약 / 수동 실행 호스트 선택·비교",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "S3/D33 브라우저 기본·HTTP Native 선택; 초기 서버 기본은 로컬 흐름에서 대체. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-051"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "SQLite → PostgreSQL",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "candidate",
+    "evidence": "성장 이후 기술 비교; 신규 의무나 이미 전환한 사실이 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "실제 요구 또는 비용 근거가 도입 전제임",
+    "domain": "tech",
+    "id": "TECH-052"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "Dapper · EF Core · 직접 SQL 선택",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "deferred",
+    "evidence": "SQLite 저장 구현과 별개로 범용 데이터 접근 방향은 미결정. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-053"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "IndexedDB · 결과 캐시 · 네트워크와 직렬화 비용",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "partial",
+    "evidence": "IndexedDB 작업공간은 구현; 엔진 결과 캐시 키·비용/무효화는 검토. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "실제 요구 또는 비용 근거가 도입 전제임",
+    "domain": "tech",
+    "id": "TECH-054"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "데이터 자동·수동 갱신과 수동 정의 보호",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "partial",
+    "evidence": "고정 원본 비교 CLI는 지원. 주기·승인·충돌·자동 적용은 미확정. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-055"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "스냅샷 변경 저널·Fold·재동기화 / 전체 Event Sourcing",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "deferred",
+    "evidence": "갱신 필요가 관측되면 누락·중복·원본/적용·재시도부터 비교. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-056"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "다중 스키마 버전 · 마이그레이션 · 호환 · Expand and Contract",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "candidate",
+    "evidence": "복수 양식 동시 운영 및 반복 갱신에서만 승인·충돌·복구와 함께 비교. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-057"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "GraphQL · CQRS · 서버 상태 캐시 TanStack Query",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "deferred",
+    "evidence": "복잡한 조회 관계가 확인될 때 평가; REST나 로컬 작업공간을 자동 폐기하지 않음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-058"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "장시간 작업 · 진행·취소 · 큐 · 분산 · Redis/S3",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "candidate",
+    "evidence": "동시·장시간 사용 요구가 확인되면 예산·상태·취소를 먼저 비교. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-059"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "EC2 / Nginx · Kestrel · systemd · EBS / 인증·공개 범위",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "candidate",
+    "evidence": "초기 방향 및 후보이지 실제 배포가 아님; 현재 루프백 계약을 구분. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-060"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "자동 실행 위치 선택",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "candidate",
+    "evidence": "선택·비교는 존재; 자동화는 측정 후 판단. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-061"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "웹·데이터 저장·서버 기술과 조건부 전환",
+    "item": "최초 서버 기본 실행 가정",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "superseded",
+    "evidence": "D33의 현재 기본은 브라우저 WASM, Native는 명시적 선택. 장기 EC2 자체 폐기 근거 없음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-062"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/README.md",
+    "section": "프로젝트 목적",
+    "item": "초기 문서: 기술 선택과 엔진 구축뿐 아니라 함수형·DSL·계산·탐색 실험도 독립된 프로젝트 목적",
+    "targets": [
+      "GOAL-TECH"
+    ],
+    "disposition": "partial",
+    "evidence": "엔진·언어·검증 도구 구현과 별도 연구가 존재함; 선택 후보를 필수로 바꾸지 않음",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-063"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ARCHITECTURE.md",
+    "section": "실행 경계 및 기술 방향",
+    "item": "초기 문서: F# 도메인 엔진, C# .NET 호스트와 TS 경계, 실제 실행·웹 화면·전투 규칙의 분리",
+    "targets": [
+      "G-ENGINE",
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "개별 실행 호스트와 공용 Runtime 계약 유지; Web은 실행 의미를 복제하지 않음",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-064"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "기술 스택 및 설계 원칙",
+    "item": "초기 문서: 순수 계산과 결정론, 엄밀한 불변식 검증, 동일 입력 재현",
+    "targets": [
+      "G-ENGINE",
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "ADR-0001·0010·0014 및 Native/WASM 비교. 실게임 일치와 별개.",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-065"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "기술 탐구와 수용 기준",
+    "item": "초기 문서: 알고리즘과 자료 표현을 합성 실험으로 비교하고 운영/컴파일/실행 비용의 채택 기준을 검증",
+    "targets": [
+      "T-IR",
+      "T-STATE",
+      "T-REPEAT",
+      "T-SEARCH",
+      "T-PERF"
+    ],
+    "disposition": "partial",
+    "evidence": "R1–R4 결과와 BENCHMARKS.md. 합성 효과를 실제 전투와 모든 런타임의 효과로 외삽하지 않음",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-066"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/README.md",
+    "section": "프로젝트 목적",
+    "item": "현행 문서: 기술 선택과 엔진 구축뿐 아니라 함수형·DSL·계산·탐색 실험도 독립된 프로젝트 목적",
+    "targets": [
+      "GOAL-TECH"
+    ],
+    "disposition": "partial",
+    "evidence": "엔진·언어·검증 도구 구현과 별도 연구가 존재함; 선택 후보를 필수로 바꾸지 않음",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-067"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ARCHITECTURE.md",
+    "section": "실행 경계 및 기술 방향",
+    "item": "현행 문서: F# 도메인 엔진, C# .NET 호스트와 TS 경계, 실제 실행·웹 화면·전투 규칙의 분리",
+    "targets": [
+      "G-ENGINE",
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "개별 실행 호스트와 공용 Runtime 계약 유지; Web은 실행 의미를 복제하지 않음",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-068"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기술 스택 및 설계 원칙",
+    "item": "현행 문서: 순수 계산과 결정론, 엄밀한 불변식 검증, 동일 입력 재현",
+    "targets": [
+      "G-ENGINE",
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "ADR-0001·0010·0014 및 Native/WASM 비교. 실게임 일치와 별개.",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-069"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "기술 탐구와 수용 기준",
+    "item": "현행 문서: 알고리즘과 자료 표현을 합성 실험으로 비교하고 운영/컴파일/실행 비용의 채택 기준을 검증",
+    "targets": [
+      "T-IR",
+      "T-STATE",
+      "T-REPEAT",
+      "T-SEARCH",
+      "T-PERF"
+    ],
+    "disposition": "partial",
+    "evidence": "R1–R4 결과와 BENCHMARKS.md. 합성 효과를 실제 전투와 모든 런타임의 효과로 외삽하지 않음",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-070"
+  }
+]

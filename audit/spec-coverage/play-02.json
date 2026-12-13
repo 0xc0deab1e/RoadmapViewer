@@ -1,0 +1,482 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ARCHITECTURE.md",
+    "section": "애플리케이션과 실행 경계 / 저장과 캐싱",
+    "item": "로컬 sessionStorage/IndexedDB, 결과 캐시의 입력·게임 버전·엔진 설정 및 벤치마크 우회",
+    "targets": [
+      "PLAY-PERSIST"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/204 · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ARCHITECTURE.md",
+    "uncertainty": "결과 캐시 전반은 비용이 커질 때 검토.",
+    "domain": "play",
+    "id": "PLAY-036"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ARCHITECTURE.md",
+    "section": "애플리케이션과 실행 경계 / 저장과 캐싱",
+    "item": "베타 사설 EC2와 결과 조회·실행 설정 공유, 사용자별 경계",
+    "targets": [
+      "PLAY-REMOTE"
+    ],
+    "disposition": "needs_verification",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/EXECUTION_CLIENTS.md",
+    "uncertainty": "실행 준비를 실제 네트워크/운영 검증으로 보지 않음.",
+    "domain": "play",
+    "id": "PLAY-037"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "가까운 탐색 / 기능 확장 / 첫 실사용",
+    "item": "수동 속도·초기 조건과 행동 게이지, 결과에서 가정/미지원 표시",
+    "targets": [
+      "PLAY-SETUP",
+      "PLAY-QUESTIONS"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/UI_GUIDE.md · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SCENARIO_BUILDER_GUIDE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-038"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "가까운 탐색 / 기능 확장 / 첫 실사용",
+    "item": "계정 전체 스냅샷과 공통 데이터 연동・수동 Import・갱신",
+    "targets": [
+      "PLAY-CAPTURE",
+      "PLAY-CATALOG",
+      "PLAY-ASSEMBLY"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/185 · https://github.com/0xc0deab1e/BattleLab/pull/208 · https://github.com/0xc0deab1e/BattleLab/pull/209",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-039"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "가까운 탐색 / 기능 확장 / 첫 실사용",
+    "item": "행동·상태·이벤트와 가설 비교를 실제 플레이 질문에서 확장",
+    "targets": [
+      "PLAY-REPLAY",
+      "PLAY-TACTICS"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/195 · https://github.com/0xc0deab1e/BattleLab/pull/200",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-040"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "가까운 탐색 / 기능 확장 / 첫 실사용",
+    "item": "확장 목표에서 공통 실행, REST, 저장과 기기 간 연결",
+    "targets": [
+      "PLAY-REHOST",
+      "PLAY-PERSIST",
+      "PLAY-REMOTE"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/204 · https://github.com/0xc0deab1e/BattleLab/pull/207 · https://github.com/0xc0deab1e/BattleLab/pull/212 · https://github.com/0xc0deab1e/BattleLab/pull/214",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-041"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "계정 변경 저널 Fold, 누락·중복과 전체 재동기화",
+    "targets": [
+      "PLAY-CAPTURE"
+    ],
+    "disposition": "conditional",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ARCHITECTURE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-042"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "다중 버전·자동 마이그레이션·Expand and Contract·충돌·승인",
+    "targets": [
+      "PLAY-CATALOG"
+    ],
+    "disposition": "conditional",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-043"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "복잡한 캐릭터·장비·스킬 읽기에 GraphQL",
+    "targets": [
+      "PLAY-REMOTE"
+    ],
+    "disposition": "conditional",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-044"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "실행 위치 선택/비교 및 실제 측정 후 자동 선택",
+    "targets": [
+      "PLAY-REHOST"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/214",
+    "uncertainty": "수동 선택은 완료, 자동은 후보.",
+    "domain": "play",
+    "id": "PLAY-045"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "로컬 대용량 저장 IndexedDB, 반복 비용을 고려한 결과 캐시",
+    "targets": [
+      "PLAY-PERSIST"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/204",
+    "uncertainty": "IndexedDB 구현, 결과 캐시/직렬화는 추가 필요성 판단.",
+    "domain": "play",
+    "id": "PLAY-046"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "장시간 분석/동시 실행·진행/취소·작업 큐·Redis·S3/서비스 분리",
+    "targets": [
+      "PLAY-REMOTE"
+    ],
+    "disposition": "deferred",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-047"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "필요가 생겼을 때 도입할 기능",
+    "item": "WASM 다운로드 비용이 문제일 때 AOT/Trimming/압축 비교",
+    "targets": [
+      "PLAY-REHOST",
+      "GOAL-TECH"
+    ],
+    "disposition": "conditional",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-048"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "목표와 초기 우선순위",
+    "item": "실사용 질문에서 출발, 작게 수동 입력한 결과와 로그 확인",
+    "targets": [
+      "GOAL-PLAY",
+      "PLAY-SETUP"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SCENARIO_BUILDER_GUIDE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-049"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "목표와 초기 우선순위",
+    "item": "행동 순서와 가정의 차이를 게임 관측 조건으로 기록",
+    "targets": [
+      "PLAY-REPLAY",
+      "GOAL-RULES"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/200 · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-050"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 데이터 수집과 조회",
+    "item": "공통 정적 데이터와 캐릭터·스킬, 장비·옵션·세트·보석 기준",
+    "targets": [
+      "PLAY-CATALOG",
+      "G-CONTENT"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/209 · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/CONTENT_LIBRARY_GUIDE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-051"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 데이터 수집과 조회",
+    "item": "성장·초월·특수장비와 보유·장착·강화 계정 상태",
+    "targets": [
+      "PLAY-ASSEMBLY"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/208 · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_IMPORT.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-052"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 데이터 수집과 조회",
+    "item": "전투 관측, 동적 상태와 이벤트 자료 수집",
+    "targets": [
+      "PLAY-CAPTURE",
+      "GOAL-RULES"
+    ],
+    "disposition": "needs_verification",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/185",
+    "uncertainty": "관측 기록과 게임 내부 이벤트를 자동 수집하는 것은 다름.",
+    "domain": "play",
+    "id": "PLAY-053"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 전투 시뮬레이션",
+    "item": "기본·최종 스탯, 게이지·행동 순서·속도 변경",
+    "targets": [
+      "PLAY-SETUP",
+      "PLAY-ASSEMBLY",
+      "GOAL-RULES"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SCENARIO_BUILDER_GUIDE.md · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_IMPORT.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-054"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 전투 시뮬레이션",
+    "item": "스킬·대상·쿨타임·추가 턴/추가 공격·반격·협공",
+    "targets": [
+      "PLAY-REPLAY",
+      "G-CONTENT"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SIMULATION_GUIDE.md",
+    "uncertainty": "팩 지원 범위와 실제 모드·특수 효과 확인 범위는 별도.",
+    "domain": "play",
+    "id": "PLAY-055"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 전투 시뮬레이션",
+    "item": "버프·디버프·고유 상태, AP·CP, 버스트·체인",
+    "targets": [
+      "PLAY-REPLAY",
+      "G-CONTENT"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/143 · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SIMULATION_GUIDE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-056"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 전투 시뮬레이션",
+    "item": "피해·회복·사망·부활·확률 및 보스/모드별 규칙",
+    "targets": [
+      "PLAY-REPLAY",
+      "GOAL-RULES"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SIMULATION_GUIDE.md · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "uncertainty": "모드별 제약은 관측·콘텐츠 연구에서 평가.",
+    "domain": "play",
+    "id": "PLAY-057"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 시나리오 분석 및 최적화",
+    "item": "캐릭터·장비 입력, 순서 시각화, 상태·이벤트 로그·시나리오 비교",
+    "targets": [
+      "PLAY-SETUP",
+      "PLAY-REPLAY"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/195 · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/UI_GUIDE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-058"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 시나리오 분석 및 최적화",
+    "item": "속도·게이지 변경, 가설을 비교하고 결과·난수 정책을 이해",
+    "targets": [
+      "PLAY-REPLAY",
+      "PLAY-QUESTIONS",
+      "GOAL-RULES"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/195 · https://github.com/0xc0deab1e/BattleLab/pull/200",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-059"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 시나리오 분석 및 최적화",
+    "item": "목표 행동 순서 스탯 역탐색",
+    "targets": [
+      "PLAY-CHOICES"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/181 · https://github.com/0xc0deab1e/BattleLab/pull/194",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-060"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 시나리오 분석 및 최적화",
+    "item": "장비·파티 조합 최적화",
+    "targets": [
+      "PLAY-CHOICES"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/203 · https://github.com/0xc0deab1e/BattleLab/pull/215",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-061"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "기능적 범위 / 시나리오 분석 및 최적화",
+    "item": "행동·스킬 순서 탐색과 승리 가능성·게임 트리 전략",
+    "targets": [
+      "PLAY-TACTICS",
+      "GOAL-TECH"
+    ],
+    "disposition": "research",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SIMULATION_GUIDE.md",
+    "uncertainty": "제한된 정책 기능과 실전 일반 전략을 구분.",
+    "domain": "play",
+    "id": "PLAY-062"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "Steam C#·BepInEx·Harmony 읽기 전용; 정책·데이터 재사용 조건",
+    "targets": [
+      "PLAY-CAPTURE"
+    ],
+    "disposition": "needs_verification",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/185",
+    "uncertainty": "기술 방향만 채택; 실제 내장 수집기 검증 없음.",
+    "domain": "play",
+    "id": "PLAY-063"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "인증·토큰·보안 정보/불필요 개인정보 제외 및 실제 계정 Git 금지",
+    "targets": [
+      "PLAY-CAPTURE",
+      "PLAY-ASSEMBLY"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ARCHITECTURE.md · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_IMPORT.md",
+    "uncertainty": "새 수집 경로까지 검증된 것은 아님.",
+    "domain": "play",
+    "id": "PLAY-064"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "REST/OpenAPI, React·TS·Vite 및 스토어·뷰 책임",
+    "targets": [
+      "PLAY-SETUP",
+      "PLAY-REHOST"
+    ],
+    "disposition": "implemented",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/EXECUTION_CLIENTS.md · https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SCENARIO_BUILDER_GUIDE.md",
+    "uncertainty": "",
+    "domain": "play",
+    "id": "PLAY-065"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "SQLite 시작, 성장 후 PostgreSQL, DB 접근 방식 유보",
+    "targets": [
+      "PLAY-PERSIST",
+      "PLAY-REMOTE"
+    ],
+    "disposition": "conditional",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/SERVER_STORAGE.md",
+    "uncertainty": "Dapper/EF/직접 SQL 선택 확정 아님.",
+    "domain": "play",
+    "id": "PLAY-066"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "EC2 중앙 저장·실행 및 PC/태블릿/모바일 접근, 공개 범위·인증 미결정",
+    "targets": [
+      "PLAY-REMOTE"
+    ],
+    "disposition": "needs_verification",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/EXECUTION_CLIENTS.md",
+    "uncertainty": "Nginx/Kestrel/systemd/EBS는 가능안, 서버 운영 자체 검증 아님.",
+    "domain": "play",
+    "id": "PLAY-067"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "Native/WASM 공통과 비교, 실행 위치 선택·추가 브라우저 및 DTO 호환",
+    "targets": [
+      "PLAY-REHOST"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/212 · https://github.com/0xc0deab1e/BattleLab/pull/214",
+    "uncertainty": "호환 정책에 대한 장기 선택은 아직.",
+    "domain": "play",
+    "id": "PLAY-068"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "게임 데이터 자동·수동 갱신, 수동 정의 보호 및 승인·충돌",
+    "targets": [
+      "PLAY-CATALOG"
+    ],
+    "disposition": "partial",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/pull/209",
+    "uncertainty": "후보 생성은 무인 갱신이 아님.",
+    "domain": "play",
+    "id": "PLAY-069"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/project_spec.md",
+    "section": "확정 설계·유력한 기술 제안·유보",
+    "item": "증분 수집과 Event Sourcing, 적극적인 Trimming, GraphQL/CQRS, 독립 최적화 서비스와 분산·작업 큐",
+    "targets": [
+      "PLAY-CAPTURE",
+      "PLAY-REMOTE",
+      "GOAL-TECH"
+    ],
+    "disposition": "deferred",
+    "evidence": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "uncertainty": "구체적인 수요/측정이 트리거.",
+    "domain": "play",
+    "id": "PLAY-070"
+  }
+]

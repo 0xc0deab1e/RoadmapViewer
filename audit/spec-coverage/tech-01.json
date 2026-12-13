@@ -1,0 +1,457 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "전투 실행 아키텍처 및 상태/시간/정산",
+    "item": "명시적 상태·정산·이벤트 큐",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "BattleState와 이벤트 정책·행동 예약을 구현; 논리 이름 모두가 독립 런타임 타입이라는 뜻은 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0001-functional-engine.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-001"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "전투 실행 아키텍처 및 상태/시간/정산",
+    "item": "정확 수치·이벤트 순서·난수 재현",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "Rational·정수 절삭·명시적 Seed와 소비 Trace. 실제 게임 규칙 관측은 별도 목표. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0001-functional-engine.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-002"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "전투 실행 아키텍처 및 상태/시간/정산",
+    "item": "초기 미결정 RNG 선정",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "superseded",
+    "evidence": "난수 알고리즘 미결정은 ADR-0010의 SplitMix64/정확 무작위 선택으로 해소; 타 게임 RNG와의 동치가 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0001-functional-engine.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-003"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "함수형 구현과 모델링 기술 실험",
+    "item": "Discriminated Union / Pattern Matching / Record",
+    "targets": [
+      "T-FP"
+    ],
+    "disposition": "implemented",
+    "evidence": "상태·효과의 명시적 분기와 데이터 구조에 채택. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-004"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "함수형 구현과 모델링 기술 실험",
+    "item": "Recursion · Tail Recursion",
+    "targets": [
+      "T-FP"
+    ],
+    "disposition": "candidate",
+    "evidence": "재귀 AST는 존재. 동일 경로의 꼬리 재귀 전환 효과는 별도 측정 필요. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-005"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "함수형 구현과 모델링 기술 실험",
+    "item": "Fold",
+    "targets": [
+      "T-FP"
+    ],
+    "disposition": "partial",
+    "evidence": "조합·집계를 위한 후보이며 증분 수집 Fold 계약은 조건부. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-006"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "함수형 구현과 모델링 기술 실험",
+    "item": "Function Composition",
+    "targets": [
+      "T-FP"
+    ],
+    "disposition": "candidate",
+    "evidence": "추가 추상화는 두 번째 구체 사용례 또는 정량 근거 이후. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-007"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "함수형 구현과 모델링 기술 실험",
+    "item": "Computation Expression",
+    "targets": [
+      "T-FP"
+    ],
+    "disposition": "candidate",
+    "evidence": "실험 후보; 내부 DSL의 표현 필요가 확인되기 전 제품 요구 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-008"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "함수형 구현과 모델링 기술 실험",
+    "item": "Immutable State 대 Mutable State",
+    "targets": [
+      "T-FP"
+    ],
+    "disposition": "partial",
+    "evidence": "R2 좁은 배열/불변 복원 비교. 기준은 불변이며 전투 전체 가변화는 미검증. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-009"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL 연구",
+    "item": "External Effect DSL · FParsec Parser Combinator",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "로드맵의 외부 파서 검토가 FParsec 선택·구현으로 해소. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-010"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL 연구",
+    "item": "Effect AST · Interpreter · 의미 검증",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "효과·조건·대상·발동·수명 의미를 같은 실행 경로로 확인. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-011"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL 연구",
+    "item": "Analysis DSL과 Effect DSL의 책임 분리",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "D36 통제 문장 왕복은 분석 AST 위 계약이며 Effect 문법이 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-012"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL 연구",
+    "item": "Computation Expression 기반 Internal DSL",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "candidate",
+    "evidence": "필요 시 의미에 맞춰 비교. 제품 API 약속 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-013"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL 연구",
+    "item": "JSON과 DSL·DTO 장기 호환 계약",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "deferred",
+    "evidence": "현재 Runtime JSON DTO와 Effect DSL은 존재; 스키마 병행과 장기 호환 정책 미결정. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "uncertainty": "기존 프로덕션 범위로 단정할 수 없음",
+    "domain": "tech",
+    "id": "TECH-014"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL·AST/IR 및 명령 최적화",
+    "item": "IR 및 AST·IR Transformation",
+    "targets": [
+      "T-IR"
+    ],
+    "disposition": "partial",
+    "evidence": "R1은 Apply/Delegate로 내린 뒤 기존 Interpreter로 실행; 별도 제품 IR 실행기는 없음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_EFFECT_IR.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-015"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL·AST/IR 및 명령 최적화",
+    "item": "Constant Folding",
+    "targets": [
+      "T-IR"
+    ],
+    "disposition": "partial",
+    "evidence": "Rational 상수 산술 접기 검증; 0 나눗셈 오류 유지. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_EFFECT_IR.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-016"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL·AST/IR 및 명령 최적화",
+    "item": "Partial Evaluation",
+    "targets": [
+      "T-IR"
+    ],
+    "disposition": "partial",
+    "evidence": "모두 결정된 비교 분기만 선택; 상태·확률 계산 일반화 미검증. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_EFFECT_IR.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-017"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL·AST/IR 및 명령 최적화",
+    "item": "Dead Operation Elimination",
+    "targets": [
+      "T-IR"
+    ],
+    "disposition": "partial",
+    "evidence": "정적으로 도달 불가능한 분기와 빈 Sequence만 정리. 사건 있는 효과 제거가 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_EFFECT_IR.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-018"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "DSL·AST/IR 및 명령 최적화",
+    "item": "Instruction Fusion",
+    "targets": [
+      "T-IR"
+    ],
+    "disposition": "partial",
+    "evidence": "Sequence 평탄화와 달리 AP 합치기/피해 합치기는 상한·절삭·접촉 사건을 바꾸는 반례가 검증됨. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_EFFECT_IR.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-019"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "자료구조 및 성능",
+    "item": "Array · Record · Struct",
+    "targets": [
+      "T-STATE"
+    ],
+    "disposition": "partial",
+    "evidence": "Record/Map과 배열·Struct 갱신 및 호출 경계 불변 복원 비교. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-020"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "자료구조 및 성능",
+    "item": "List · Deque · Ring Buffer",
+    "targets": [
+      "T-STATE"
+    ],
+    "disposition": "partial",
+    "evidence": "순서 보존 FIFO 재생 비교. 실제 반응의 양단 삽입 및 분기 복제 검증은 별도. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-021"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "자료구조 및 성능",
+    "item": "Bitmask",
+    "targets": [
+      "T-STATE"
+    ],
+    "disposition": "partial",
+    "evidence": "64비트 생존 마스크의 집계 동치; 구성 비용이 소규모 스칼라보다 클 수 있음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-022"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "자료구조 및 성능",
+    "item": "병렬 처리",
+    "targets": [
+      "T-STATE"
+    ],
+    "disposition": "partial",
+    "evidence": "독립 배치만 측정; 호출 스레드 할당은 전체 메모리를 뜻하지 않음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-023"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "자료구조 및 성능",
+    "item": "SIMD",
+    "targets": [
+      "T-STATE"
+    ],
+    "disposition": "partial",
+    "evidence": "정수 합계 스칼라 동치, 표본 편차로 성능·제품 적용은 미확정. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-024"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "자료구조 및 성능",
+    "item": "가변·불변 경계",
+    "targets": [
+      "T-STATE"
+    ],
+    "disposition": "partial",
+    "evidence": "함수 안 배열 가변, 외부 상태 불변 복원. 전체 엔진 전환 결정 없음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-025"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "반복 상태 감지와 최적화",
+    "item": "Cycle Detection",
+    "targets": [
+      "T-REPEAT"
+    ],
+    "disposition": "partial",
+    "evidence": "고정 속도 스케줄러의 반복 주기 비교와 의도적 해시 충돌 검증. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_REPEAT_STATE.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-026"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "반복 상태 감지와 최적화",
+    "item": "반복 콤보 감지",
+    "targets": [
+      "T-REPEAT"
+    ],
+    "disposition": "partial",
+    "evidence": "추가 턴의 open/reply 반복 사건을 합성 전투로 확인. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_REPEAT_STATE.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-027"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "반복 상태 감지와 최적화",
+    "item": "Fast-forward",
+    "targets": [
+      "T-REPEAT"
+    ],
+    "disposition": "partial",
+    "evidence": "고정 스케줄러의 주기 집계; 전체 전투와 사건 재생 생략을 보장하지 않음. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_REPEAT_STATE.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-028"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "반복 상태 감지와 최적화",
+    "item": "Memoization",
+    "targets": [
+      "T-REPEAT"
+    ],
+    "disposition": "partial",
+    "evidence": "동등한 종료 AP 질량만 병합한 좁은 사례; 일반 전투 캐시 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_REPEAT_STATE.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-029"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "반복 상태 감지와 최적화",
+    "item": "State Hashing",
+    "targets": [
+      "T-REPEAT"
+    ],
+    "disposition": "partial",
+    "evidence": "충돌 시 구조적 동등성 확인. 완전한 상태/관측/정책 키는 연구 후보. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_REPEAT_STATE.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-030"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "DFS · BFS",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "R4 동일 합성 트리의 정확 풀이 비교; 모든 runtime 정책에 BFS를 채택한 것이 아님. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-031"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Branch and Bound",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "말단 AP가 제한된 합성 예제의 남은 확률 질량 상한으로 비교. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-032"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Minimax · Alpha-Beta Pruning",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "결정적 대조군 비교; 확률·판단 경계를 무시한 일반화 금지. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-033"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Expectimax · Expectiminimax",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "implemented",
+    "evidence": "고정 상대 정책 및 두 주체 합성 PvP 실행 결과를 묶어 검증. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-034"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "게임 트리·탐색 알고리즘",
+    "item": "Monte Carlo Tree Search (MCTS)",
+    "targets": [
+      "T-SEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "표본 rollout 수별 비용·오차 비교; 최적성, 숨겨진 장비나 정책은 미지원. 확인 근거: https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-035"
+  }
+]

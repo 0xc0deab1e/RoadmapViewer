@@ -1,0 +1,275 @@
+[
+  {
+    "id": "ADR-0001",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0001-functional-engine.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "F# 순수 상태 전이 우선, 엔진 IO 비의존",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "검증 가능한 공통 엔진과 명시적 전이; 특정 자료구조 최적화는 별도 실험",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0002",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0002-evidence-and-model-hypotheses.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "확정·출처 기반·가설·미확인·반증을 구별하고 버전·조건·출처 고정",
+    "targets": [
+      "G-RESEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "자료 기록 계약과 검증 도구가 있으나 인게임 전체 동치에 대한 증거는 없음",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0003",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0003-data-provenance-and-import.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "수집, 원본, 정규화, 콘텐츠 및 분석 계층 분리; 실제 계정과 비밀 제외",
+    "targets": [
+      "G-DATA"
+    ],
+    "disposition": "partial",
+    "evidence": "로컬 Import와 공개 고정 자료 경계. 직접 수집 및 동적 데이터는 미확정",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0004",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0004-exact-gauge-scheduling.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "정확 유리수 시각, 준비 시점 및 동률·게이지·추가턴 처리",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "스케줄러 모델과 회귀. 실게임 예약·취소·재진입과 같다는 뜻은 아님",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0005",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0005-battle-settlement-and-events.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "턴 전이, 피해 정산 뒤 사망 확정과 명시적 이벤트",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "Native/WASM 실행 계약으로 검증, 보스·소환 등 미지원 규칙 별도",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0006",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "재귀 AST, 전체/대상 효과의 평가와 순차 상태 가시성",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "Effect DSL의 범위 조합과 기존 실행 순서; 범용 최적화는 유보",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0007",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0007-trigger-and-action-contracts.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "Trigger 예약·한도·원인 행동·반응과 행동권 구분",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "Trigger 및 계약 제공, 실제 우선순위와 확률 억제는 게임 연구",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0008",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0008-status-instance-and-modifiers.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "상태 인스턴스·수명·스택·유효 스탯 Modifier와 회귀",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "상태 실행 및 분석 계약 존재; 게임의 예외 지속·수명은 관측 대상",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0009",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0009-damage-pipeline.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "피해 공식과 파이프라인·Interceptor를 분리하고 상한·공유·절삭 처리",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "확인된 엔진 파이프라인과 파생 효과; 계측되지 않은 실제 계수는 보류",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0010",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0010-deterministic-randomness.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "명시적 Seed/상태와 관측 가능한 난수 소비·추적",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "고정 Seed 및 정확 분기·Native/WASM 비교로 재현성 검증",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0011",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0011-application-policy.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "효과 적용의 스탯, 성공 확률과 저항·면역 경계 및 진단",
+    "targets": [
+      "G-RESEARCH"
+    ],
+    "disposition": "partial",
+    "evidence": "명시 계약과 정책 진단은 구현, 실제 게임 분포·우선순위 관측 필요",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0012",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0012-content-and-external-dsl.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "기존 FParsec 외부 구문과 의미 검증, 등록형 콘텐츠 참조",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "초기 External DSL 시점 미결정은 실제 도입으로 해소; 문법 호환성은 별도",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0013",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0013-validated-stepped-simulation.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "제출 가능한 행동 검증, 단계별 전투와 분기 가능한 결정 문맥",
+    "targets": [
+      "G-UX"
+    ],
+    "disposition": "implemented",
+    "evidence": "중간 상태 재개·기보 재현의 기본 계약; 일상 사용성 검수 별도",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0014",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0014-testing-and-measured-optimization.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "속성 검증·측정 후 최적화, 상태·사건·난수 동치 보존",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "NUnit/FsCheck와 Native/WASM CI, 미도입 실험 후보는 별도",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0015",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0015-runtime-protocol-and-handles.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "Native/WASM 공용 요청·응답, 상태 핸들 수명과 버전",
+    "targets": [
+      "G-SERVER"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 실행 위치 선택 및 동일 입력 비교, 장기 호환 정책은 미결",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0016",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0016-wasm-worker-and-aot.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "Worker 비차단 실행, 브라우저 호환 및 AOT/Trimming 비교",
+    "targets": [
+      "T-PERF"
+    ],
+    "disposition": "partial",
+    "evidence": "Interpreter·AOT 비교는 실험 범위, 적극적 배포 튜닝 채택은 조건부",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0017",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0017-planned-application-stack.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "ASP.NET Core/REST/OpenAPI, React/TypeScript/Vite, SQLite 우선; 배포·DB 접근 선택",
+    "targets": [
+      "G-SERVER"
+    ],
+    "disposition": "partial",
+    "evidence": "로컬 실행·영속 저장은 제공, 실제 호스팅·인증/접근 범위 미확정",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0018",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0018-ui-runtime-ownership.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "UI 상태와 엔진 책임 분리, 문서와 실행 결과 보존",
+    "targets": [
+      "G-UX"
+    ],
+    "disposition": "implemented",
+    "evidence": "Editor/UI의 상태 변경이 이미 실행한 결과를 덮지 않는 경계",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0019",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0019-scenario-builder-input-and-provenance.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "편성 입력·라이브러리 출처와 생성 문서를 실행 방법에서 분리",
+    "targets": [
+      "G-UX"
+    ],
+    "disposition": "implemented",
+    "evidence": "시나리오 DSL/콘텐츠의 출처 추적, 실제 데이터를 공개할 근거는 아님",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0020",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0020-content-library-registration.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "버전형 등록 라이브러리, 검증된 참조·의존 문서",
+    "targets": [
+      "G-CONTENT"
+    ],
+    "disposition": "implemented",
+    "evidence": "등록 자체와 인게임 정확성을 분리, 지원 한계 기록",
+    "uncertainty": ""
+  },
+  {
+    "id": "ADR-0021",
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0021-entry-burst-and-unquantified-attacks.md",
+    "domain": "architecture",
+    "section": "결정·결과·제약",
+    "item": "입장 효과·버스트·공격 접촉에서 미산정 피해를 구별",
+    "targets": [
+      "G-CONTENT"
+    ],
+    "disposition": "implemented",
+    "evidence": "엔진 접촉 사건과 결과 표시 경계, 미산정 계수나 실제 효과는 별도",
+    "uncertainty": ""
+  }
+]

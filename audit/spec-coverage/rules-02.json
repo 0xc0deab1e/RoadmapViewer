@@ -1,0 +1,488 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-brush-enemy-curve",
+    "item": "일반·코어 융합 리샤: 공용 브러시 기본 옵션",
+    "targets": [
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_CEQUIP_2000005 / BT_DMG_ENEMY_TEAM_DECREASE; 확정된 수치/기준 없음; 1~4적별 실제 피해와 기초값; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-06",
+    "uncertainty": "source; 변경 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-036"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-buff-transfer-scope",
+    "item": "강화 강탈·이전 사용자: 전체 인스턴스 및 아군 재분배",
+    "targets": [
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 미기록; C1/C4 effects and triggers; 원본 강탈 범위/가중치 및 동시에 여러 강화 이동 계약; 근거 content-completion-gv1.11.801.md:전체 강화 인스턴스 강탈",
+    "uncertainty": "engine; 고정 원본과 조건별 Native 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-037"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-caren-followup-wg",
+    "item": "캐런: S2 자동기 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 8902; C1/C3/C5 자원·자동 행동; 기존 S2의 실제 접촉에만 차감; 근거 resource-audit-gv1.11.801.csv:row 15 | resource-audit-gv1.11.801.md:캐런의 후속타 | resource-auto-action-d5-gv1.11.801.csv:row 19",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-038"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-cf-lisha-b3-policy",
+    "item": "코어 융합 리샤: 치피 상태 S2 B3",
+    "targets": [
+      "RULE-STATUS"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 571 | 571 / 2700005_2_2; 경계 확정 후 기존 조건부 범위로 가능; 치피 버프 중 다수 적에게 B3를 사용해 실제 대상/범위 확인; 근거 damage-policy-audit-gv1.11.801.csv:row 296/571 | remaining-source-audit-d41-gv1.11.801.csv:D41-05",
+    "uncertainty": "source_conflict; 기존 회귀 유지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-039"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-cf-lisha-earth-pen",
+    "item": "코어 융합 리샤: S3 지속성 관통",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2700005_3_3; 기존 요청별 pierce_rate; 대상별 가산, 기존 상태 및 EE 관통 합성; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-08",
+    "uncertainty": "none; 실제 HP와 WG, 혼합 대상·장비 합성; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-040"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-cf-snow-s2-cooldown-source",
+    "item": "core-fusion-snow: S2 CT Lv4",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 352; 기존 레벨별 cooldown; 고정 원본 단일 Lv4에서 5, DSL 3; 공개 툴팁 및 실제 레벨별 재사용 시점 대조; 근거 resource-audit-gv1.11.801.csv:unit core-fusion-snow",
+    "uncertainty": "source_conflict; 동일 버전 원본·공식 및 회귀 실행; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-041"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-adelie",
+    "item": "adelie: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3305; 3306; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 1/adelie:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-042"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-aer",
+    "item": "aer: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 5505; 5506; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 2/aer:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-043"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-akari",
+    "item": "akari: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 6405; 6406; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 5/akari:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-044"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-alice",
+    "item": "alice: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2005; 2006; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 6/alice:clip",
+    "uncertainty": "source; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-045"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-alpha",
+    "item": "alpha: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 705; 706; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 7/alpha:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-046"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-ame",
+    "item": "ame: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 6505; 6506; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 8/ame:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-047"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-astei",
+    "item": "astei: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 5805; 5806; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 10/astei:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-048"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-beth",
+    "item": "beth: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2505; 2506; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 12/beth:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-049"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-christina",
+    "item": "christina: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 6105; 6106; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 17/christina:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-050"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-cindy",
+    "item": "cindy: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3105; 3106; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 18/cindy:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-051"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-claire",
+    "item": "claire: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 1705; 1706; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 19/claire:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-052"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-core-fusion-eternal",
+    "item": "core-fusion-eternal: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 4355; 4356; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 21/core-fusion-eternal:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-053"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-core-fusion-lisha",
+    "item": "core-fusion-lisha: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 555; 556; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 22/core-fusion-lisha:clip",
+    "uncertainty": "source; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-054"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-core-fusion-notia",
+    "item": "core-fusion-notia: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 5655; 5656; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 23/core-fusion-notia:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-055"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-core-fusion-snow",
+    "item": "core-fusion-snow: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 355; 356; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 24/core-fusion-snow:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-056"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-core-fusion-veronica",
+    "item": "core-fusion-veronica: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3755; 3756; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 25/core-fusion-veronica:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-057"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-demiurge-astei",
+    "item": "demiurge-astei: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 5905; 5906; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 28/demiurge-astei:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-058"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-demiurge-luna",
+    "item": "demiurge-luna: 백야 상태에서만 정량, 극야 접촉",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 11905/11906; 12005/12006 | 11905; 11906; 12005; 12006; C2/C6 chain_finished·상태 수명; 극야 지상/공중 직접 클립 확인; 근거 chain-audit-gv1.11.801.csv:row 32/demiurge-luna:clip | chain-completion-d6-gv1.11.801.csv:row 6/demiurge-luna",
+    "uncertainty": "observation; 두 대상 각 Lv1 200/Lv5 240, 극야 WG/AP 보존; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-059"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-demiurge-saeran",
+    "item": "demiurge-saeran: 변신 전/후 chain-strike",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 12905/12906; 13005/13006 | 12905; 12906; 13005; 13006; integer_damage / C6 체인 실행; 12905/12906의 공통 3타 정량화; 13005/13006 직접 타격 클립과 변신 상태는 보류; 근거 chain-audit-gv1.11.801.csv:row 33/demiurge-saeran:clip | demiurge-saeran.md:12905/12906",
+    "uncertainty": "source; OuterplaneD6LunaTests: 5레벨, 복수 대상, HP·타격·WG·역할 피해; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-060"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-demiurge-stella",
+    "item": "demiurge-stella: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 5305; 5306; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 34/demiurge-stella:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-061"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-drakhan",
+    "item": "drakhan: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 6205; 6206; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 38/drakhan:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-062"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-eliza",
+    "item": "eliza: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3505; 3506; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 40/eliza:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-063"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-eternal",
+    "item": "eternal: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 4305; 4306; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 44/eternal:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-064"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-fenrir",
+    "item": "fenrir: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3405; 3406; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 48/fenrir:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-065"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-flamberge",
+    "item": "flamberge: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 5005; 5006; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 49/flamberge:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-066"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-francesca",
+    "item": "francesca: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 1505; 1506; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 52/francesca:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-067"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-guizam",
+    "item": "guizam: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 4905; 4906; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 58/guizam:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-068"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-hanbyul-lee",
+    "item": "hanbyul-lee: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2105; 2106; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 59/hanbyul-lee:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-069"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-iris",
+    "item": "iris: 지상 확보, 공중과 클립 상이",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 405/406 | 405; 406; C2/C6 chain_finished·상태 수명; 관측: 실제 지상/공중 선택; 근거 chain-audit-gv1.11.801.csv:row 65/iris:clip | chain-completion-d6-gv1.11.801.csv:row 26/iris",
+    "uncertainty": "observation; 적용하지 않음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-070"
+  }
+]

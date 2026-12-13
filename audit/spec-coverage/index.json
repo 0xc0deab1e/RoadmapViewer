@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "repository": "0xc0deab1e/BattleLab",
+  "basis": {
+    "initial": "217795fc907e24d15dd02f23ce4a07dbb5145478",
+    "current": "fc435a616a643a7afdd35ded20e8d6a7f8ed41ef",
+    "primaryHistoryCommits": 67,
+    "mainReachableCommits": 314
+  },
+  "parts": [
+    {
+      "file": "play-01.json",
+      "domain": "play",
+      "count": 35
+    },
+    {
+      "file": "play-02.json",
+      "domain": "play",
+      "count": 35
+    },
+    {
+      "file": "play-03.json",
+      "domain": "play",
+      "count": 34
+    },
+    {
+      "file": "rules-01.json",
+      "domain": "rules",
+      "count": 35
+    },
+    {
+      "file": "rules-02.json",
+      "domain": "rules",
+      "count": 35
+    },
+    {
+      "file": "rules-03.json",
+      "domain": "rules",
+      "count": 35
+    },
+    {
+      "file": "rules-04.json",
+      "domain": "rules",
+      "count": 35
+    },
+    {
+      "file": "rules-05.json",
+      "domain": "rules",
+      "count": 35
+    },
+    {
+      "file": "rules-06.json",
+      "domain": "rules",
+      "count": 35
+    },
+    {
+      "file": "rules-07.json",
+      "domain": "rules",
+      "count": 6
+    },
+    {
+      "file": "tech-01.json",
+      "domain": "tech",
+      "count": 35
+    },
+    {
+      "file": "tech-02.json",
+      "domain": "tech",
+      "count": 35
+    },
+    {
+      "file": "tech-03.json",
+      "domain": "tech",
+      "count": 34
+    },
+    {
+      "file": "architecture-01.json",
+      "domain": "architecture",
+      "count": 21
+    },
+    {
+      "file": "history-01.json",
+      "domain": "history",
+      "count": 7
+    }
+  ]
+}

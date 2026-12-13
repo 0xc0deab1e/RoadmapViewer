@@ -1,0 +1,472 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0001-functional-engine.md",
+    "section": "기술 결정",
+    "item": "참조 엔진은 함수형 상태 전이로 유지; 엔진 호스트가 I/O를 소유",
+    "targets": [
+      "G-ENGINE",
+      "T-FP"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-071"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0002-evidence-and-model-hypotheses.md",
+    "section": "기술 결정",
+    "item": "관측·확정한 동작·가설 분리; 출처 검증 없는 게임 규칙을 표준 계약으로 굳히지 않음",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-072"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0003-data-provenance-and-import.md",
+    "section": "기술 결정",
+    "item": "원본 식별·버전·정규화 경계와 개인정보 없이 재현 가능한 fixture",
+    "targets": [
+      "T-INFRA",
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-073"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0004-exact-gauge-scheduling.md",
+    "section": "기술 결정",
+    "item": "정확 Rational 시계와 준비 시점 정렬; 실제 게임 동작 증거와 분리",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-074"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0005-battle-settlement-and-events.md",
+    "section": "기술 결정",
+    "item": "효과 정산 경계·관측 사건·예약 행동·반응의 분리",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-075"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0006-effect-ast-and-scope.md",
+    "section": "기술 결정",
+    "item": "형식화된 효과 AST와 참조 범위, AST/IR 분리",
+    "targets": [
+      "T-DSL",
+      "T-IR"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-076"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0007-trigger-and-action-contracts.md",
+    "section": "기술 결정",
+    "item": "트리거·예약 행동·실행 계약의 분리",
+    "targets": [
+      "G-ENGINE",
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-077"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0008-status-instance-and-modifiers.md",
+    "section": "기술 결정",
+    "item": "상태 인스턴스와 정적 정의 및 Modifier의 분리",
+    "targets": [
+      "G-ENGINE",
+      "T-STATE"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-078"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0009-damage-pipeline.md",
+    "section": "기술 결정",
+    "item": "정수 피해 파이프라인에서 truncation·중간 이벤트 때문에 순진한 최적화 불허",
+    "targets": [
+      "G-ENGINE",
+      "T-IR"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-079"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0010-deterministic-randomness.md",
+    "section": "기술 결정",
+    "item": "SplitMix64 및 명시적인 재현 가능한 난수 소비·선택",
+    "targets": [
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-080"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0011-application-policy.md",
+    "section": "기술 결정",
+    "item": "효과 적용·저항·면역 정책을 검증 가능한 계약으로 분리",
+    "targets": [
+      "G-ENGINE",
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-081"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0012-content-and-external-dsl.md",
+    "section": "기술 결정",
+    "item": "FParsec 선언형 외부 DSL 및 실행 전 참조 검증",
+    "targets": [
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-082"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0013-validated-stepped-simulation.md",
+    "section": "기술 결정",
+    "item": "단계별 실행의 유효 명령·정산 체크포인트 및 뒤로 이동",
+    "targets": [
+      "G-ENGINE",
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-083"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0014-testing-and-measured-optimization.md",
+    "section": "기술 결정",
+    "item": "회귀·속성·동치 테스트, 벤치마크 측정 후 최적화",
+    "targets": [
+      "G-WORKFLOW",
+      "T-PERF"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-084"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0015-runtime-protocol-and-handles.md",
+    "section": "기술 결정",
+    "item": "Runtime 요청·응답 프로토콜과 세션 핸들 경계",
+    "targets": [
+      "T-INFRA",
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-085"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0016-wasm-worker-and-aot.md",
+    "section": "기술 결정",
+    "item": "Web Worker 및 WASM/AOT의 조건부 선택과 성능 검증",
+    "targets": [
+      "T-PERF",
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-086"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0017-planned-application-stack.md",
+    "section": "기술 결정",
+    "item": "계층별 기술 스택 계획과 조건부 인프라; SQLite 우선, PostgreSQL 필요할 때",
+    "targets": [
+      "T-INFRA"
+    ],
+    "disposition": "partial",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "장기 배포·서비스 도입은 후보",
+    "domain": "tech",
+    "id": "TECH-087"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0018-ui-runtime-ownership.md",
+    "section": "기술 결정",
+    "item": "UI 소유 상태와 Runtime 상태 및 성능 책임의 분리",
+    "targets": [
+      "T-INFRA",
+      "G-ENGINE"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-088"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0019-scenario-builder-input-and-provenance.md",
+    "section": "기술 결정",
+    "item": "시나리오 빌더 입력의 출처·조립·정확성 표현",
+    "targets": [
+      "T-INFRA",
+      "G-WORKFLOW"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-089"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0020-content-library-registration.md",
+    "section": "기술 결정",
+    "item": "콘텐츠 라이브러리 Manifest와 의존 정의의 등록 계약",
+    "targets": [
+      "T-DSL",
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-090"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0021-entry-burst-and-unquantified-attacks.md",
+    "section": "기술 결정",
+    "item": "진입 시 기술 선택·버스트 해금 및 미산정 공격의 관측 의미",
+    "targets": [
+      "G-ENGINE",
+      "T-DSL"
+    ],
+    "disposition": "implemented",
+    "evidence": "명시적 채택 또는 유지 계약이며 조건부 실험과 별개",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-091"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_EFFECT_IR.md",
+    "section": "R1",
+    "item": "IR 실험: 정적 분기/상수·연속 명령 처리와 상한·truncation·이벤트를 깨는 합성 반례",
+    "targets": [
+      "T-IR",
+      "R1"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-092"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_STATE_REPRESENTATION.md",
+    "section": "R2",
+    "item": "표현 실험: Array/Record/Struct, Bitmask, FIFO List/Deque/Ring Buffer, 독립 병렬 실행과 제한적 SIMD",
+    "targets": [
+      "T-STATE",
+      "T-FP",
+      "R2"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-093"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_REPEAT_STATE.md",
+    "section": "R3",
+    "item": "반복 실험: 정확 스케줄·랜덤 소비·출력 보존, 제한 경로와 상태 해시; 일반 memo/fast-forward 미채택",
+    "targets": [
+      "T-REPEAT",
+      "R3"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-094"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/RESEARCH_SEARCH_COMPARISON.md",
+    "section": "R4",
+    "item": "탐색 실험: DFS/BFS, 정확 bound, Alpha-Beta, Beam, MCTS, TT, 평가함수 비교; 엔진 알고리즘 교체 근거 아님",
+    "targets": [
+      "T-SEARCH",
+      "R4"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-095"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/BENCHMARKS.md",
+    "section": "A4",
+    "item": "벤치마크 통계와 표본 주변조건, Native/WASM 호출 비용·Payload를 순수 엔진 계산과 분리",
+    "targets": [
+      "T-PERF",
+      "A4"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-096"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/PROPERTY_TESTING.md",
+    "section": "불변식",
+    "item": "FsCheck 속성 테스트와 별도 고정 Seed 회귀를 조합",
+    "targets": [
+      "G-WORKFLOW",
+      "E-VERIFICATION"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-097"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/CI_CHANGE_IMPACT.md",
+    "section": "CI 영향 검증",
+    "item": "공통 계약·미분류는 전체 검증; 범위를 확인할 수 있는 수정만 필수 상태를 유지하며 축소",
+    "targets": [
+      "G-WORKFLOW",
+      "O-CI-IMPACT"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-098"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/WASM_GUIDE.md",
+    "section": "실행 호스트",
+    "item": "브라우저 WASM과 Native 실행 및 재현 검증, AOT는 조건부",
+    "targets": [
+      "T-PERF",
+      "T-INFRA"
+    ],
+    "disposition": "implemented",
+    "evidence": "주제별 문서의 재현 명령 또는 bench fixture; 실제 기능 활성이나 전역 최적화 보장과 구분",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-099"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/commit/66caf81",
+    "section": "ROADMAP 변경 이력",
+    "item": "WASM의 도입·브라우저 실행 방향 확립",
+    "targets": [
+      "T-INFRA",
+      "T-PERF"
+    ],
+    "disposition": "superseded",
+    "evidence": "최초 서버 중심 실행은 단일 기본 경로가 아님; 이후 브라우저 기본 및 Native 선택, EC2는 별도 후보",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-100"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/commit/7e72579",
+    "section": "ROADMAP 변경 이력",
+    "item": "D36 통제 자연어 분석 조건과 기존 AST 연결",
+    "targets": [
+      "T-DSL",
+      "D36"
+    ],
+    "disposition": "implemented",
+    "evidence": "Roadmap의 외부 Analysis DSL 계획이 기존 AST의 제한 언어로 구현",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-101"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/commit/6346c8a",
+    "section": "ROADMAP 변경 이력",
+    "item": "A2.3 선언적 분석 변경을 최종 main에 복원",
+    "targets": [
+      "T-SEARCH",
+      "A2.3"
+    ],
+    "disposition": "implemented",
+    "evidence": "스택 개별 병합 상태가 아닌 현재 최종 구현의 근거",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-102"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/commit/ab759e8",
+    "section": "ROADMAP 변경 이력",
+    "item": "A4 분석 비용 측정 연구 반영",
+    "targets": [
+      "T-PERF",
+      "A4"
+    ],
+    "disposition": "implemented",
+    "evidence": "실행 비용을 재현 가능한 벤치로 남김",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-103"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/commit/ea19d3d",
+    "section": "ROADMAP 변경 이력",
+    "item": "에이전트 사용량 측정과 제품 책임 경계 분리",
+    "targets": [
+      "G-WORKFLOW"
+    ],
+    "disposition": "superseded",
+    "evidence": "측정 자체가 폐기된 것은 아님. 별도 도구로 분리됐으며 BattleLab 필수 의존성이 아님",
+    "uncertainty": "",
+    "domain": "tech",
+    "id": "TECH-104"
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0007-trigger-and-action-contracts.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "예약/실행/취소의 발동 한도 및 행동 원인",
+    "targets": [
+      "RULE-REACTION",
+      "RULE-ACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "별도 action과 턴 소비, 효과와 원인 분리",
+    "uncertainty": "예약 시 할당과 취소 후 미복원은 모델 가설",
+    "domain": "rules",
+    "id": "RULES-211"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0008-status-instance-and-modifiers.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "동적 Modifier와 부여 시점 조건의 충돌",
+    "targets": [
+      "RULE-STATUS",
+      "RULE-TURN"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "85b7780이 만다라 감속을 동적 대상 여부 가설에서 부여 시점 캡처로 좁힘",
+    "uncertainty": "GAME_RULES의 옛 동적 서술과 최신 관측을 같은 근거로 해석 금지; 부활 이후 미확인",
+    "domain": "rules",
+    "id": "RULES-212"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0009-damage-pipeline.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "피해 회계, 분담과 실제 HP 감소",
+    "targets": [
+      "RULE-DAMAGE",
+      "RULE-CALIBRATE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "Interceptor 처리와 적용 결과의 분리",
+    "uncertainty": "K=1000, 속성 배율·정수화·최소 피해와 멀티 분담 순서는 가설",
+    "domain": "rules",
+    "id": "RULES-213"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0010-deterministic-randomness.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "Seed 재현과 실게임 RNG의 구분",
+    "targets": [
+      "G-RESEARCH"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "불변 RNG 고정 벡터와 FsCheck",
+    "uncertainty": "샘플과 정확 분기 순서는 모델의 결과이며 게임 RNG 구현 판정 아님",
+    "domain": "rules",
+    "id": "RULES-214"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0011-application-policy.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "조건·면역·발동 확률·효과 저항 순서",
+    "targets": [
+      "RULE-STATUS"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "상태변화 사건과 판정 Trace, 직접 적용과 공통 Attempt 분리",
+    "uncertainty": "공식 확인이 없는 100/(100+max(0, RES−EFF))는 모델 저항식",
+    "domain": "rules",
+    "id": "RULES-215"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0021-entry-burst-and-unquantified-attacks.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "버스트 대상·해금·자원 및 미산정 공격",
+    "targets": [
+      "RULE-ACTION",
+      "RULE-RESOURCE",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "한 번 비용 차감, 상위 패치 순서, 수치가 없는 공격은 접촉 계약 유지",
+    "uncertainty": "게임 AP 상한·일반 공격 수급·자동 버스트를 이 ADR 범위에서 확정하지 않음",
+    "domain": "rules",
+    "id": "RULES-216"
+  }
+]

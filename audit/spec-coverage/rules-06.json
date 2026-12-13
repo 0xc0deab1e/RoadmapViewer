@@ -1,0 +1,470 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-summer-ember-boss-ee",
+    "item": "summer-knights-dream-ember: 전용장비 수속성 아군의 보스 피해율",
+    "targets": [
+      "RULE-DAMAGE",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000106 전용장비 | BID_CEQUIP_2000106; C8.3 상태 damage_rate_modifier / 동일 장착 Trigger ID; 수속성 아군(조건에 맞는 착용자 포함)의 보스 정수 피해 +500‰; 별개 +10 열정 유지; 근거 ../../../../docs/OUTERPLANE_D114_DAMAGE_RATE_GEAR.md:엠버 | ../registrations/summer-knights-dream-ember.json:summer-ember-boss-ee | summer-knights-dream-ember.md:10603 | summer-knights-dream-ember.md:D8 전용장비 보스 피해 원본 확인",
+    "uncertainty": "none; 혼합 속성·보스 대상, 미장착/장착과 장비 표현 동시 입력, 기존 피해율과 합성; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-176"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-summer-ember-defender-cap",
+    "item": "summer-knights-dream-ember: 방어형 단독 피해 상한",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000106; C4 damage application; 원본의 상한 대상·스코프·리셋 실측 후 합산 계약; 근거 ../registrations/summer-knights-dream-ember.json:summer-ember-defender-cap | summer-knights-dream-ember.md:10603",
+    "uncertainty": "engine; 단독·혼합 직업의 한 턴/연속 피해로 제한 및 리셋 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-177"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-summer-ember-s3-boss-nonlethal",
+    "item": "summer-knights-dream-ember: S3 보스 후속 고정 피해",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000106_3_5; 2000106_3_6; profile_damage 고정 피해 / CanKill=false; 보스 공격 뒤 기본 8%, 푸른 열정 5스택에서 16%; 기존 소유자 기반 선행 고정 피해 보존; 근거 ../registrations/summer-knights-dream-ember.json:summer-ember-s3-boss-nonlethal | summer-knights-dream-ember.md:10603",
+    "uncertainty": "none; SummerEmberTests의 일반·보스, 0/5 스택, HP 1에서 비살상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-178"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-summer-ember-s3-cooldown",
+    "item": "summer-knights-dream-ember: S3 sudden-strike cooldown",
+    "targets": [
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 10603; 레벨별 cooldown; GV702/GV801 원본·최대 레벨 도감과 동치: Lv4/5 CT 5→4; 근거 ../registrations/summer-knights-dream-ember.json:summer-ember-s3-cooldown | summer-knights-dream-ember.md:10603",
+    "uncertainty": "none; SummerEmberTests의 S3 강화 레벨별 cooldown; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-179"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-assassins-charm",
+    "item": "talisman-assassins-charm: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_AP_4_02 | BID_OOPART_AP_5_02 | BID_OOPART_AP_6_02; C3.1/C4/C5/C6; C5 필살기 종류·버스트/자동 행동 문맥; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-assassins-charm | talisman-audit-gv1.11.801.csv:row 104/95052 | talisman-audit-gv1.11.801.csv:row 105/95052 | talisman-audit-gv1.11.801.csv:row 114/95062 | talisman-audit-gv1.11.801.csv:row 115/95062 | talisman-audit-gv1.11.801.csv:row 124/95072 | talisman-audit-gv1.11.801.csv:row 125/95072 | talisman-audit-gv1.11.801.csv:row 134/95082 | talisman-audit-gv1.11.801.csv:row 135/95082 | talisman-audit-gv1.11.801.csv:row 21/10108 | talisman-audit-gv1.11.801.csv:row 40/10208 | talisman-audit-gv1.11.801.csv:row 41/10208 | talisman-audit-gv1.11.801.csv:row 54/95002 | talisman-audit-gv1.11.801.csv:row 55/95002 | talisman-audit-gv1.11.801.csv:row 64/95012 | talisman-audit-gv1.11.801.csv:row 65/95012 | talisman-audit-gv1.11.801.csv:row 74/95022 | talisman-audit-gv1.11.801.csv:row 75/95022 | talisman-audit-gv1.11.801.csv:row 84/95032 | talisman-audit-gv1.11.801.csv:row 85/95032 | talisman-audit-gv1.11.801.csv:row 9/10008 | talisman-audit-gv1.11.801.csv:row 94/95042 | talisman-audit-gv1.11.801.csv:row 95/95042",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-180"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-executioners-charm",
+    "item": "처형자: 분노 기반 CP/AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_OOPART_CP_4_01 | BID_OOPART_CP_5_01 | BID_OOPART_CP_6_01 | BID_OOPART_CP_6_01_lv10 | TARGET_RAGE; C5 action settlement; 원본 분노 상태/실행 계약; 근거 resource-auto-action-d5-gv1.11.801.csv:row 26 | talisman-audit-gv1.11.801.csv:row 1/10001 | talisman-audit-gv1.11.801.csv:row 13/10101 | talisman-audit-gv1.11.801.csv:row 25/10201 | talisman-audit-gv1.11.801.csv:row 26/10201",
+    "uncertainty": "engine; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-181"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-gladiators-charm",
+    "item": "talisman-gladiators-charm: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_CP_4_02 | BID_OOPART_CP_5_02 | BID_OOPART_CP_6_02 | BID_OOPART_CP_6_02-_lv10; C3.1/C4/C5/C6; C5 원인/부모 행동과 D5 협공의 기본 WG; 근거 talisman-audit-gv1.11.801.csv:row 14/10102 | talisman-audit-gv1.11.801.csv:row 2/10002 | talisman-audit-gv1.11.801.csv:row 27/10202 | talisman-audit-gv1.11.801.csv:row 28/10202",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-182"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-import-alias",
+    "item": "공통 탈리스만: Import 원본 슬롯",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-SOURCES"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 10205 / Ooparts; 기존 장착과 equipmentRanks 유지, 슬롯 별칭만 연결; 실계정 자료 및 일반 빌더 문서 자동 공급은 이번 검증 아님; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-20",
+    "uncertainty": "none; 수정 전 KeyNotFound 재현; 수동/합성 Import CP/WG/조립 공격력 동등; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-183"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-mages-charm",
+    "item": "talisman-mages-charm: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_AP_4_03 | BID_OOPART_AP_5_03 | BID_OOPART_AP_6_03; C3.1/C4/C5/C6; C4/D4 동적 범위, C5 자동 행동/추가타 자격; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-mages-charm | talisman-audit-gv1.11.801.csv:row 10/10009 | talisman-audit-gv1.11.801.csv:row 106/95053 | talisman-audit-gv1.11.801.csv:row 107/95053 | talisman-audit-gv1.11.801.csv:row 116/95063 | talisman-audit-gv1.11.801.csv:row 117/95063 | talisman-audit-gv1.11.801.csv:row 126/95073 | talisman-audit-gv1.11.801.csv:row 127/95073 | talisman-audit-gv1.11.801.csv:row 136/95083 | talisman-audit-gv1.11.801.csv:row 137/95083 | talisman-audit-gv1.11.801.csv:row 22/10109 | talisman-audit-gv1.11.801.csv:row 42/10209 | talisman-audit-gv1.11.801.csv:row 43/10209 | talisman-audit-gv1.11.801.csv:row 56/95003 | talisman-audit-gv1.11.801.csv:row 57/95003 | talisman-audit-gv1.11.801.csv:row 66/95013 | talisman-audit-gv1.11.801.csv:row 67/95013 | talisman-audit-gv1.11.801.csv:row 76/95023 | talisman-audit-gv1.11.801.csv:row 77/95023 | talisman-audit-gv1.11.801.csv:row 86/95033 | talisman-audit-gv1.11.801.csv:row 87/95033 | talisman-audit-gv1.11.801.csv:row 96/95043 | talisman-audit-gv1.11.801.csv:row 97/95043",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-184"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-of-hubris",
+    "item": "talisman-of-hubris: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_EVENT_02; C3.1/C4/C5/C6; C5 실제 치명 판정/자동 공격 자격 및 D6 체인 정책; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-of-hubris | talisman-audit-gv1.11.801.csv:row 50/10998",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-185"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-powerful-adventurers-talisman",
+    "item": "talisman-powerful-adventurers-talisman: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_AP_6_06; C3.1/C4/C5/C6; C5 필살기 종류·자동 행동 문맥; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-powerful-adventurers-talisman | talisman-audit-gv1.11.801.csv:row 48/10996",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-186"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-progenitors-charm",
+    "item": "talisman-progenitors-charm: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_EVENT_01; C3.1/C4/C5/C6; C5 실제 치명 판정/자동 공격 자격 및 D6 체인 정책; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-progenitors-charm | talisman-audit-gv1.11.801.csv:row 51/10999",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-187"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-prophets-charm",
+    "item": "예언자의 부적: 장착자 단일 후속 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_CP_4_05 | BID_OOPART_CP_5_05 | BID_OOPART_CP_6_05 | BID_OOPART_CP_6_05_lv10; C1/C3/C5 자원·자동 행동; 그 외 후속기·협공·반격 미확인; 근거 resource-auto-action-d5-gv1.11.801.csv:row 23 | talisman-audit-gv1.11.801.csv:row 17/10105 | talisman-audit-gv1.11.801.csv:row 33/10205 | talisman-audit-gv1.11.801.csv:row 34/10205 | talisman-audit-gv1.11.801.csv:row 5/10005",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-188"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-rogues-charm",
+    "item": "talisman-rogues-charm: 6★ +10",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-DAMAGE",
+      "RULE-SOURCES"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID BID_OOPART_CP_4_03 | BID_OOPART_CP_5_03 | BID_OOPART_CP_6_03 | BID_OOPART_CP_6_03_lv10 | D3 100‰; C8.3 장비 damage_rate_modifier; 착용자 정수 피해의 활성 Break 대상에 +100‰. 별도 치명 CP 및 자동 자격은 유지; 근거 ../../../../docs/OUTERPLANE_D114_DAMAGE_RATE_GEAR.md:도적 | ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:보류/도적 | resource-auto-action-d5-gv1.11.801.csv:row 28 | talisman-audit-gv1.11.801.csv:row 15/10103:break | talisman-audit-gv1.11.801.csv:row 29/10203:break | talisman-audit-gv1.11.801.csv:row 3/10003:break | talisman-audit-gv1.11.801.csv:row 30/10203:break",
+    "uncertainty": "none; 현재 활성 Break와 일반 대상, +9/+10, 기존 피해율 합성·고정 피해 제외; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-189"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-rogues-crit-boundary",
+    "item": "talisman-rogues-charm: 자동 공격 및 체인 치명",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_OOPART_CP_4_03 | BID_OOPART_CP_5_03 | BID_OOPART_CP_6_03 | BID_OOPART_CP_6_03_lv10; C4/C6; 치명 결과와 실제 자동 공격 자격 관측; 근거 talisman-audit-gv1.11.801.csv:row 15/10103:critical | talisman-audit-gv1.11.801.csv:row 29/10203:critical | talisman-audit-gv1.11.801.csv:row 3/10003:critical | talisman-audit-gv1.11.801.csv:row 30/10203:critical",
+    "uncertainty": "observation; 정량 일반·협공·추가타/체인 각각 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-190"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-sages-advantage",
+    "item": "현자: 상성 자원 지급",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_OOPART_CP_4_04 | BID_OOPART_CP_5_04 | BID_OOPART_CP_6_04 | BID_OOPART_CP_6_04_lv10 | D3 원본 장비 트리거; C7.3 공식 피해 사건 조회 / SKILL_START 및 정산 단위 미확정; CP 5/7/10 원본 보존, 타격 후/대상마다 지급하지 않음; 근거 ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:보류/현자 | resource-auto-action-d5-gv1.11.801.csv:row 25/talisman-sages-advantage | talisman-audit-gv1.11.801.csv:row 16/10104:advantage | talisman-audit-gv1.11.801.csv:row 31/10204:advantage | talisman-audit-gv1.11.801.csv:row 32/10204:advantage | talisman-audit-gv1.11.801.csv:row 4/10004:advantage",
+    "uncertainty": "engine; 자연 및 강제 우위, 광역 혼합, 자동 행동의 실제 지급량과 스킬 시작 경계; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-191"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-sages-charm",
+    "item": "현자의 부적: 장착자 광역 후속 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_CP_4_04 | BID_OOPART_CP_5_04 | BID_OOPART_CP_6_04 | BID_OOPART_CP_6_04_lv10; C1/C3/C5 자원·자동 행동; 그 외 자동기 분류 미확인; 근거 resource-auto-action-d5-gv1.11.801.csv:row 24 | talisman-audit-gv1.11.801.csv:row 16/10104:wg | talisman-audit-gv1.11.801.csv:row 31/10204:wg | talisman-audit-gv1.11.801.csv:row 32/10204:wg | talisman-audit-gv1.11.801.csv:row 4/10004:wg",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-192"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-saints-charm",
+    "item": "성자: 방어형 부활",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_OOPART_CP_4_06 | BID_OOPART_CP_4_06_1 | BID_OOPART_CP_5_06 | BID_OOPART_CP_5_06_1 | BID_OOPART_CP_6_06 | BID_OOPART_CP_6_06_1 | BID_OOPART_CP_6_06_lv10 | D3 5/7/10; C1/C3/C5 자원·자동 행동; 방어형 부활 전후 패시브 경계; 근거 resource-auto-action-d5-gv1.11.801.csv:row 27 | talisman-audit-gv1.11.801.csv:row 18/10106 | talisman-audit-gv1.11.801.csv:row 19/10106 | talisman-audit-gv1.11.801.csv:row 35/10206 | talisman-audit-gv1.11.801.csv:row 36/10206 | talisman-audit-gv1.11.801.csv:row 37/10206 | talisman-audit-gv1.11.801.csv:row 6/10006 | talisman-audit-gv1.11.801.csv:row 7/10006",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-193"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-sharp-adventurers-talisman",
+    "item": "talisman-sharp-adventurers-talisman: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_CP_6_07; C3.1/C4/C5/C6; C5 실제 치명 판정/자동 공격 자격 및 D6 체인 정책; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-sharp-adventurers-talisman | talisman-audit-gv1.11.801.csv:row 49/10997",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-194"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-tacticians-charm",
+    "item": "전술가: 상성 자원 지급",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_OOPART_AP_4_01 | BID_OOPART_AP_5_01 | BID_OOPART_AP_6_01 | D3 원본 장비 트리거; C7.3 공식 피해 사건 조회 / SKILL_START 및 정산 단위 미확정; AP 10/15/20/30 원본 보존, 타격 후/대상마다 지급하지 않음; 근거 ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:보류/전술가 | resource-auto-action-d5-gv1.11.801.csv:row 25/talisman-tacticians-charm | talisman-audit-gv1.11.801.csv:row 102/95051 | talisman-audit-gv1.11.801.csv:row 103/95051 | talisman-audit-gv1.11.801.csv:row 112/95061 | talisman-audit-gv1.11.801.csv:row 113/95061 | talisman-audit-gv1.11.801.csv:row 122/95071 | talisman-audit-gv1.11.801.csv:row 123/95071 | talisman-audit-gv1.11.801.csv:row 132/95081 | talisman-audit-gv1.11.801.csv:row 133/95081 | talisman-audit-gv1.11.801.csv:row 20/10107 | talisman-audit-gv1.11.801.csv:row 38/10207 | talisman-audit-gv1.11.801.csv:row 39/10207 | talisman-audit-gv1.11.801.csv:row 52/95001 | talisman-audit-gv1.11.801.csv:row 53/95001 | talisman-audit-gv1.11.801.csv:row 62/95011 | talisman-audit-gv1.11.801.csv:row 63/95011 | talisman-audit-gv1.11.801.csv:row 72/95021 | talisman-audit-gv1.11.801.csv:row 73/95021 | talisman-audit-gv1.11.801.csv:row 8/10007 | talisman-audit-gv1.11.801.csv:row 82/95031 | talisman-audit-gv1.11.801.csv:row 83/95031 | talisman-audit-gv1.11.801.csv:row 92/95041 | talisman-audit-gv1.11.801.csv:row 93/95041",
+    "uncertainty": "engine; 자연 및 강제 우위, 광역 혼합, 자동 행동의 실제 지급량과 스킬 시작 경계; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-195"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-team-option",
+    "item": "전체 탈리스만: 조립·문서 공급",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 미기록; C3.1 equipment / assembled stat source; 팀 주옵션 전파·비중첩·선택과 조립 우선순위; 근거 talisman-audit-gv1-11-801.md:팀원 전파",
+    "uncertainty": "engine; 팀 중복 장착과 조립/수동 입력 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-196"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-undertakers-charm",
+    "item": "talisman-undertakers-charm: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_AP_4_05 | BID_OOPART_AP_5_05 | BID_OOPART_AP_6_05; C3.1/C4/C5/C6; C5 부가 피해·자동 공격·처치 원인 문맥; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-undertakers-charm | talisman-audit-gv1.11.801.csv:row 100/95045 | talisman-audit-gv1.11.801.csv:row 101/95045 | talisman-audit-gv1.11.801.csv:row 110/95055 | talisman-audit-gv1.11.801.csv:row 111/95055 | talisman-audit-gv1.11.801.csv:row 12/10011 | talisman-audit-gv1.11.801.csv:row 120/95065 | talisman-audit-gv1.11.801.csv:row 121/95065 | talisman-audit-gv1.11.801.csv:row 130/95075 | talisman-audit-gv1.11.801.csv:row 131/95075 | talisman-audit-gv1.11.801.csv:row 140/95085 | talisman-audit-gv1.11.801.csv:row 141/95085 | talisman-audit-gv1.11.801.csv:row 24/10111 | talisman-audit-gv1.11.801.csv:row 46/10211 | talisman-audit-gv1.11.801.csv:row 47/10211 | talisman-audit-gv1.11.801.csv:row 60/95005 | talisman-audit-gv1.11.801.csv:row 61/95005 | talisman-audit-gv1.11.801.csv:row 70/95015 | talisman-audit-gv1.11.801.csv:row 71/95015 | talisman-audit-gv1.11.801.csv:row 80/95025 | talisman-audit-gv1.11.801.csv:row 81/95025 | talisman-audit-gv1.11.801.csv:row 90/95035 | talisman-audit-gv1.11.801.csv:row 91/95035",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-197"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-talisman-vanguards-charm",
+    "item": "talisman-vanguards-charm: 등급·발동 단계 전체",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID BID_OOPART_AP_4_04 | BID_OOPART_AP_5_04 | BID_OOPART_AP_6_04; C3.1/C4/C5/C6; C4/D4 동적 범위, C5 방어자 종료 문맥/자동 행동; 근거 resource-auto-action-d5-gv1.11.801.csv:row 29/talisman-vanguards-charm | talisman-audit-gv1.11.801.csv:row 108/95054 | talisman-audit-gv1.11.801.csv:row 109/95054 | talisman-audit-gv1.11.801.csv:row 11/10010 | talisman-audit-gv1.11.801.csv:row 118/95064 | talisman-audit-gv1.11.801.csv:row 119/95064 | talisman-audit-gv1.11.801.csv:row 128/95074 | talisman-audit-gv1.11.801.csv:row 129/95074 | talisman-audit-gv1.11.801.csv:row 138/95084 | talisman-audit-gv1.11.801.csv:row 139/95084 | talisman-audit-gv1.11.801.csv:row 23/10110 | talisman-audit-gv1.11.801.csv:row 44/10210 | talisman-audit-gv1.11.801.csv:row 45/10210 | talisman-audit-gv1.11.801.csv:row 58/95004 | talisman-audit-gv1.11.801.csv:row 59/95004 | talisman-audit-gv1.11.801.csv:row 68/95014 | talisman-audit-gv1.11.801.csv:row 69/95014 | talisman-audit-gv1.11.801.csv:row 78/95024 | talisman-audit-gv1.11.801.csv:row 79/95024 | talisman-audit-gv1.11.801.csv:row 88/95034 | talisman-audit-gv1.11.801.csv:row 89/95034 | talisman-audit-gv1.11.801.csv:row 98/95044 | talisman-audit-gv1.11.801.csv:row 99/95044",
+    "uncertainty": "observation; 장착/미장착 및 성급·강화·자동기/체인 구간 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-198"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-titia-boss-pen",
+    "item": "티티아: S3 보스 관통",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000122_3_2; 기존 요청별 pierce_rate; 보스 대상 S3 피해 관통, 다른 대상 유지; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-13",
+    "uncertainty": "none; 고방어 보스와 일반 적 실제 HP; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-199"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-titia-ee-damage",
+    "item": "티티아: 전용장비 지속성 피해",
+    "targets": [
+      "RULE-DAMAGE",
+      "RULE-SOURCES"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID BID_CEQUIP_2000122; 장착 패시브 범위 + 요청별 damage_rate; 장비 기본/+10 공용 상태로 일반 스킬 피해에만 가산; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-12",
+    "uncertainty": "none; 지속성/수속성 실제 HP, +10 중복 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-200"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-viella-auto-pierce",
+    "item": "gnosis-viella: piercing-pleasure",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 10901 | 10902 | 10903 | 10919 | 10920 | 10921; C4 피해 정책; 자동 행동 및 실계정 관통은 별도 확인; 근거 damage-policy-audit-gv1.11.801.csv:row 794/10901 | damage-policy-audit-gv1.11.801.csv:row 795/10902 | damage-policy-audit-gv1.11.801.csv:row 796/10903 | damage-policy-audit-gv1.11.801.csv:row 804/10919 | damage-policy-audit-gv1.11.801.csv:row 805/10920 | damage-policy-audit-gv1.11.801.csv:row 806/10921",
+    "uncertainty": "observation; 단일·광역·형태·반응의 실제 실행 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-201"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-viella-b3-policy",
+    "item": "그노시스 비엘라: S1 B3 × 초월 정책",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 미기록; C4 damage_policy_patch; 버스트 범위와 초월 마스크를 독립 합성한 D4 범위 유지; 근거 content-completion-gv1.11.801.md:버스트와 초월 정책 합성",
+    "uncertainty": "none; 고정 원본과 조건별 Native 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-202"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-viella-chain-policy-evidence",
+    "item": "gnosis-viella: chain-strike",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 10905 | 10906 | 10909 | 10910; C4 피해 정책; 공식 6성 문구만으로 자동/체인 적용 범위 확정 불가; 근거 damage-policy-audit-gv1.11.801.csv:row 798/10905 | damage-policy-audit-gv1.11.801.csv:row 799/10906 | damage-policy-audit-gv1.11.801.csv:row 802/10909 | damage-policy-audit-gv1.11.801.csv:row 803/10910",
+    "uncertainty": "observation; 단일·광역·형태·반응의 실제 실행 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-203"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-vlada-boss-pierce",
+    "item": "demiurge-vlada: 5★+ S3 destruction-blade",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 7503 | 7503 / trancendent_8_2000075_1 | 7521; C3 초월 / C4 피해 요청별 pierce_rate; 원본 SKT_ULTIMATE 및 TARGET_IS_BOSS 확인. S3 보스 관통 +30%p만 적용; 근거 damage-policy-audit-gv1.11.801.csv:row 493/7503 | damage-policy-audit-gv1.11.801.csv:row 503/7521 | demiurge-vlada.md:trancendent_8_2000075_1",
+    "uncertainty": "none; VladaTests: 혼합 광역, 4/5/6★, 조립 입력, S1 B3와 징벌 랩터 분리; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-204"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-vlada-punish-rate",
+    "item": "demiurge-vlada: 선택 S1 및 B1–B3의 기존 징벌 중 피해 보정",
+    "targets": [
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000075_2_2 | 2000075_2_2 / 2000075_2_6; 기존 상태 조건 / 피해 요청별 damage_rate; 이미 징벌인 선택 S1/B1–B3에 +100‰; D4.1 랩터 보존, 다른 자동·체인은 미확정; 근거 damage-policy-audit-gv1.11.801.csv:row 492/rate | demiurge-vlada.md:D8 | remaining-source-audit-d41-gv1.11.801.csv:D41-03",
+    "uncertainty": "observation; VladaTests: S1 및 3단계 버스트 실제 피해의 징벌 유무 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-205"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-vlada-raptor-clip",
+    "item": "데미우르고스 블라다: 징벌 랩터",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 7502 | 7502 / Skill2 / 2000075_Skill_2_1…3 / 2000075_2_7; 기존 integer_damage 및 with_damage_policy; 징벌 랩터 정량화, 세 반응 억제와 원래 WG·후속 순서 보존; 근거 damage-policy-audit-gv1.11.801.csv:row 492/7502 | remaining-source-audit-d41-gv1.11.801.csv:D41-02",
+    "uncertainty": "none; 5단계·징벌 유무 실제 피해/정책/WG 및 Native/WASM 독립 랩터; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-206"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0002-evidence-and-model-hypotheses.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "근거 등급과 테스트의 한계",
+    "targets": [
+      "G-RESEARCH"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "Confirmed/SourceDerived/Hypothesis/Unknown/Contradicted, 의미 사건과 진단 구분",
+    "uncertainty": "Fixture 범위와 실제 규칙 승격 기준",
+    "domain": "rules",
+    "id": "RULES-207"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0003-data-provenance-and-import.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "공개 정적 자료·관측·개인 원본 분리",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "수동 정의 보존, 고정 버전, 인증 데이터 수집 금지",
+    "uncertainty": "Steam 읽기 전용 수집 방향의 실제 게임 및 정책 적합성은 미확인",
+    "domain": "rules",
+    "id": "RULES-208"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0004-exact-gauge-scheduling.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "Rational 및 최소 준비 시점과 실제 게임의 불일치 가능성",
+    "targets": [
+      "RULE-TURN"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "공유 GaugeSchedule, 정확 수치 동치",
+    "uncertainty": "Tick, 초기 게이지 분포, 우선순위 및 초과분 미확인",
+    "domain": "rules",
+    "id": "RULES-209"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/adr/0005-battle-settlement-and-events.md",
+    "section": "Decision / Unresolved Questions",
+    "item": "지연 정산, 오버킬과 전투 종료, 반응",
+    "targets": [
+      "RULE-LIFE",
+      "RULE-REACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "사용자 관측과 모델 사건 경계 재현",
+    "uncertainty": "HP 0 일반 회복, 특수 보스·소환·반응 순서",
+    "domain": "rules",
+    "id": "RULES-210"
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/project_spec.md",
+    "section": "프로젝트 목적 · 게임 규칙과 모델 연구",
+    "item": "플레이 관측을 통해 전투 규칙을 추론하고 계산 모델과 대조",
+    "targets": [
+      "GOAL-RULES",
+      "G-RESEARCH"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "규칙별 근거 등급 및 회귀를 분리",
+    "uncertainty": "최초 문서의 연구 방향이지 모든 실제 규칙이 확인됐다는 주장이 아님",
+    "domain": "rules",
+    "id": "RULES-001"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ARCHITECTURE.md",
+    "section": "코어 설계 및 검증",
+    "item": "전투 모델의 명시성·재현성, 모델 근거와 실제 게임의 구별",
+    "targets": [
+      "G-RESEARCH"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "GUIDE·공개 원본·실측·회귀를 별도로 연결",
+    "uncertainty": "초기 아키텍처 제안을 실제 관측으로 취급하지 않음",
+    "domain": "rules",
+    "id": "RULES-002"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/217795fc907e24d15dd02f23ce4a07dbb5145478/docs/ROADMAP.md",
+    "section": "데이터 분석 및 규칙 검증",
+    "item": "전투 규칙 조사·가설 수립·데이터 검증 및 계산 모델 갱신",
+    "targets": [
+      "G-RESEARCH",
+      "RULE-CALIBRATE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "순방향 규칙 실험과 역추정을 구분",
+    "uncertainty": "실제 계정 관측 확보 조건",
+    "domain": "rules",
+    "id": "RULES-003"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "행동 게이지",
+    "item": "유효 속도, 시작 시점 난수, 100 도달·초과분, 동률 처리 및 재입장",
+    "targets": [
+      "RULE-TURN"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "현재 rational/tick 시뮬레이터 및 D27 비교",
+    "uncertainty": "실게임 우선순위, 초과분, readiness 그룹 및 최초 도달 추정",
+    "domain": "rules",
+    "id": "RULES-004"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "전투 턴의 수명",
+    "item": "턴 시작 DoT, 추가 턴, 상태 만료 및 CT의 처리 경계",
+    "targets": [
+      "RULE-TURN",
+      "RULE-STATUS"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "모델의 실행 순서와 실험 설계",
+    "uncertainty": "행동 정산과 턴 종료를 인게임에서 모두 관찰했다고 볼 수 없음",
+    "domain": "rules",
+    "id": "RULES-005"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D27_GAUGE_SCHEDULING.md",
+    "section": "E1–E7 친선전 실험",
+    "item": "개별 스킬 선택/반응 트랜잭션, 자격 상실, 재진입, 빙결",
+    "targets": [
+      "RULE-TURN",
+      "RULE-REACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "실제 콘텐츠 및 합성 시작 게이지의 재현 Fixture, OBS-GAUGE 남은 관측",
+    "uncertainty": "실험 설계와 실제 실행을 분리; 모델 도달 실패는 게임에서 불가능하다는 뜻이 아님",
+    "domain": "rules",
+    "id": "RULES-006"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "행동 사이클과 생명 주기",
+    "item": "HP 하한, 분담·사망·부활, 동시 전멸, 소환 수명",
+    "targets": [
+      "RULE-LIFE",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "사망/부활 및 HP 처리 모델과 회귀",
+    "uncertainty": "모드별 승패·동시 사망·소환기의 실제 세부 순서",
+    "domain": "rules",
+    "id": "RULES-007"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "버프/디버프",
+    "item": "유효 스탯, 고정/비율, 지속/중첩·자연 만료/제거 및 면역",
+    "targets": [
+      "RULE-STATUS"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "규칙 문서와 상태 실행 계약",
+    "uncertainty": "스냅샷 시점·부여자 사망·지속성 팀 옵션",
+    "domain": "rules",
+    "id": "RULES-008"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/STATUS_APPLICATION.md",
+    "section": "효과 적용과 명중",
+    "item": "효과 적중·저항·면역·공격 명중 연계; 직접 적용 예외",
+    "targets": [
+      "RULE-STATUS",
+      "G-RESEARCH"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "공식 정보와 채택한 적용 계산을 구분",
+    "uncertainty": "일부 확률 계산·예외의 실게임 근거 부족",
+    "domain": "rules",
+    "id": "RULES-009"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/DAMAGE_FORMULA.md",
+    "section": "증감 종류와 공식",
+    "item": "증가·감소 상쇄, 피해 감소 상한, 기본 방어·관통·상성 층",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "공식 2026년 2월 단계와 구현 계산 비교",
+    "uncertainty": "공식 70% 상한과 별개인 일부 방어식 상수·최종 반올림 미확정",
+    "domain": "rules",
+    "id": "RULES-010"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/DAMAGE_FORMULA.md",
+    "section": "피해식 보정 및 측정",
+    "item": "방어 상수 K, 치명·속성 및 난수 가설을 통제 입력으로 검증",
+    "targets": [
+      "RULE-CALIBRATE",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "대조용 엔진 계산 및 공개 수치",
+    "uncertainty": "실측 없음에서 모델의 정합성 입증 불가",
+    "domain": "rules",
+    "id": "RULES-011"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "실험 및 검증",
+    "item": "통제 피해와 행동 실험으로 가설을 반증하고 회귀 Fixture로 연결",
+    "targets": [
+      "G-RESEARCH",
+      "RULE-CALIBRATE",
+      "RULE-TURN"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "관측 템플릿 및 D27 시나리오 재사용",
+    "uncertainty": "관측 버전/입력 조건에 한정",
+    "domain": "rules",
+    "id": "RULES-012"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "행동 종류 · 선택 스킬",
+    "item": "행동 및 후속 예약, 일반/버스트 스킬·대상 자격·턴 소비",
+    "targets": [
+      "RULE-ACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "스킬 변형·추가 실행 계약",
+    "uncertainty": "버스트 단계 조합, 조건부 대상 정책",
+    "domain": "rules",
+    "id": "RULES-013"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "턴 외 행동",
+    "item": "협공·반격·복수·신속·추가 공격의 정산 순서 및 억제",
+    "targets": [
+      "RULE-REACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "선택과 예약, 피해 정책 독립 회귀",
+    "uncertainty": "효과별 예외와 실게임 처리 경계",
+    "domain": "rules",
+    "id": "RULES-014"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D7_FOLLOWUP.md",
+    "section": "자원·반응 및 체인",
+    "item": "C1~C6 이후 불명확한 모드별 AP/CP 및 역할별 실행",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-CHAIN",
+      "RULE-REACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "D1/D2/D5/D6 및 blocker 교차 링크",
+    "uncertainty": "모드·직업별 미확인 지급량은 기본값 아님",
+    "domain": "rules",
+    "id": "RULES-015"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D8_ENGINE_HANDOFF.md",
+    "section": "엔진 인계",
+    "item": "활성 Break 읽기, 동적 궁극기 및 정확한 상성 읽기",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-CHAIN"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "D8 원본 인계 + D9 이후 표현 가능 부분이 소비됨",
+    "uncertainty": "탈리스만의 지급 단위와 조건 경계는 읽기 계약으로 해결되지 않음",
+    "domain": "rules",
+    "id": "RULES-016"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D19_CONTENT_CONTRACT_HANDOFF.md",
+    "section": "6개 재현 계약 후보",
+    "item": "지속 팀 패시브, 상태 계열, 소유자 생명, 자원 발동 경계",
+    "targets": [
+      "RULE-STATUS",
+      "RULE-DAMAGE",
+      "RULE-RESOURCE",
+      "RULE-REACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "D19 실제 콘텐츠 재현 및 관측 구분",
+    "uncertainty": "기존 표현 가능한 개별 효과가 스냅샷 수명 전체를 보장하지 않음",
+    "domain": "rules",
+    "id": "RULES-017"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/game/GAME_RULES.md",
+    "section": "전투 진입과 종료",
+    "item": "웨이브 간 상태/자원/행동 승계, 보스 분노·특수 우선권",
+    "targets": [
+      "RULE-MODES",
+      "RULE-RESOURCE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "문서에 고정된 전환 가설과 실제 효과 예시",
+    "uncertainty": "첫 웨이브/매 웨이브/전투당 발동 구분 및 모드별 실제 검증",
+    "domain": "rules",
+    "id": "RULES-018"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D7_FOLLOWUP.md",
+    "section": "피해 상한 및 정책",
+    "item": "45% 상한, 비공격 억제, 취소 시점과 팀 피해 효과",
+    "targets": [
+      "RULE-DAMAGE",
+      "RULE-REACTION"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "근거 있는 개별 효과 및 공개 관측 분리",
+    "uncertainty": "상한 공유 단위/반응 사건 범위 및 예외를 추정으로 구성하지 않음",
+    "domain": "rules",
+    "id": "RULES-019"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D71_COVERAGE.md",
+    "section": "지원 현황의 분모",
+    "item": "선언·알려진 효과·실행 검증·실게임 검증의 분리",
+    "targets": [
+      "RULE-ASSURANCE",
+      "G-CONTENT"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "D7 기존 지표와 D7.1 분리 지표",
+    "uncertainty": "신뢰 가능한 관측 집계가 마련될 때까지 실게임 완전성 null",
+    "domain": "rules",
+    "id": "RULES-020"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ARCHITECTURE.md",
+    "section": "콘텐츠 데이터 레이어",
+    "item": "원본/정규화/생성/큐레이션/정의/보정/관측의 분리",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "공통 데이터와 수동 보정, 버전 및 ID 출처 추적",
+    "uncertainty": "콘텐츠 사용권한과 실제 범위는 자료별로 다름",
+    "domain": "rules",
+    "id": "RULES-021"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/ROADMAP.md",
+    "section": "OUTERPLANE 구현 및 검증 범위",
+    "item": "스킬·버스트·초월·전용장비·탈리스만·체인의 도움말과 실제 적용",
+    "targets": [
+      "G-CONTENT",
+      "RULE-SOURCES",
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "D0~D15 기술/원본 감사 및 캐릭터별 회귀",
+    "uncertainty": "등록/컴파일을 효과 또는 전체 게임 지원으로 간주하지 않음",
+    "domain": "rules",
+    "id": "RULES-022"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/docs/OUTERPLANE_D7_FOLLOWUP.md",
+    "section": "후속 관측",
+    "item": "표식 귀속, 체인 종료·치명·빗나감·클립 및 역할 예외",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "mapped_scope",
+    "evidence": "확인한 역할 및 범용 계약 이관",
+    "uncertainty": "다중 표식 우선순위 및 체인 치명 규칙은 미확정",
+    "domain": "rules",
+    "id": "RULES-023"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-akari-reaction-chance",
+    "item": "아카리: S3 Lv1–4",
+    "targets": [
+      "RULE-REACTION",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 6403 | 6403 / 2000064_3_1; C4 action damage policy; 행동당/요청당 난수, 피해 외 사건 포함 여부; 근거 content-completion-gv1.11.801.md:확률형 반응 억제 | damage-policy-audit-gv1.11.801.csv:row 56/6403 | damage-policy-audit-gv1.11.801.csv:row 57/6403 | remaining-source-audit-d41-gv1.11.801.csv:D41-09",
+    "uncertainty": "engine; 회귀 유지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-024"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ame-mandala-wg",
+    "item": "삼장법사 아메: 선택과 만다라 자원 분기",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 11001; 공식 2025-12-16/30; C1/C3/C5 자원·자동 행동; 선택 WG; S2 B3 팀 CP +10 유지; 근거 resource-auto-action-d5-gv1.11.801.csv:row 13",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-025"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-anarky-auto-order",
+    "item": "anarky: freedom-of-expression",
+    "targets": [
+      "RULE-REACTION",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 11601 | 11602 | 11603 | 11609 | 11610 | 11619 | 11620 | 11621; C4 피해 정책; S1/B3 대표 정량 검증. 나머지 피해 경로는 동일 보정식, 자동 세부 순서는 미실측; 근거 damage-policy-audit-gv1.11.801.csv:row 108/11601 | damage-policy-audit-gv1.11.801.csv:row 109/11602 | damage-policy-audit-gv1.11.801.csv:row 110/11603 | damage-policy-audit-gv1.11.801.csv:row 115/11609 | damage-policy-audit-gv1.11.801.csv:row 116/11610 | damage-policy-audit-gv1.11.801.csv:row 117/11619 | damage-policy-audit-gv1.11.801.csv:row 118/11620 | damage-policy-audit-gv1.11.801.csv:row 119/11621",
+    "uncertainty": "observation; 단일·광역·형태·반응의 실제 실행 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-026"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ap-attacker",
+    "item": "공통: 공격형 종료 AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID ATTACKER_PASSIVE_1; C1/C3/C5 자원·자동 행동; 버스트와 자동·특수 턴 경계; 근거 resource-auto-action-d5-gv1.11.801.csv:row 3",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-027"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ap-defender",
+    "item": "공통: 방어형 피격 종료 AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID DEFENDER_PASSIVE_1; C1/C3/C5 자원·자동 행동; 보호막 무적과 지속/자동 피해; 근거 resource-auto-action-d5-gv1.11.801.csv:row 4",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-028"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ap-healer",
+    "item": "공통: 회복형 아군 피격 종료 AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID PRIEST_PASSIVE_1; C1/C3/C5 자원·자동 행동; 본인과 보호막 무적 및 자동 피해; 근거 resource-auto-action-d5-gv1.11.801.csv:row 5",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-029"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ap-mage",
+    "item": "공통: 마법형 스킬별 AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID MAGE_PASSIVE_1 / GainAP; C1/C3/C5 자원·자동 행동; 비용 결제 순서와 자동/버스트 경계; 근거 resource-audit-gv1.11.801.md:마법형의 내재 `GainAP` | resource-auto-action-d5-gv1.11.801.csv:row 6",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-030"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ap-normal-nonranger",
+    "item": "공통: 비속도형 일반 턴 AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID COMMON_CLASS_PASSIVE; C1/C3/C5 자원·자동 행동; +5 opt-in; 101종; 근거 resource-auto-action-d5-gv1.11.801.csv:row 1",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-031"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ap-normal-ranger",
+    "item": "공통: 속도형 일반 턴 AP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID RANGER_PASSIVE_1; C1/C3/C5 자원·자동 행동; +20 opt-in; 31종; 근거 resource-auto-action-d5-gv1.11.801.csv:row 2",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-032"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-assist-clip-selection",
+    "item": "27개 협공 후보 중 14종: 전용 협공 공중/지상",
+    "targets": [
+      "RULE-REACTION",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 미기록; assist_skill; 같은 계정 랭크·적 조건에서 자세와 타격 구성 분리 검사; 근거 content-completion-gv1.11.801.md:협공 분기와 랭크",
+    "uncertainty": "observation; 고정 원본과 조건별 Native 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-033"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-assist-import-rank",
+    "item": "전용 협공 사용자: Import 협공 랭크",
+    "targets": [
+      "RULE-REACTION",
+      "RULE-SOURCES"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 미기록; C3.1 / stat_source assembled; 실계정 협공 스킬 레벨/일반 슬롯과 상속 여부 비교; 근거 content-completion-gv1.11.801.md:협공 분기와 랭크",
+    "uncertainty": "observation; 고정 원본과 조건별 Native 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-034"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-bell-nonattack-suppression",
+    "item": "벨 크라넬: 비공격 S2 Lv5",
+    "targets": [
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 9502 | 9502 / 2000095_2_4; C3 action_kind / C4 response scope; 레벨별 비공격 행동 보호 계약; 근거 content-completion-gv1.11.801.md:비공격 효과 발동 뒤 반응 억제 | damage-policy-audit-gv1.11.801.csv:row 135/9502 | damage-policy-audit-gv1.11.801.csv:row 136/9502 | remaining-source-audit-d41-gv1.11.801.csv:D41-10",
+    "uncertainty": "engine; 회귀 유지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-035"
+  }
+]

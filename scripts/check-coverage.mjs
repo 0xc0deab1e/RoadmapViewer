@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const text = x => typeof x === 'string' && x.trim().length > 0;
@@ -30,11 +30,27 @@ export function verifyCoverage(catalog, snapshot) {
     return errors;
 }
 
+export async function loadCoverage(file) {
+    const data=JSON.parse(await readFile(file,'utf8'));
+    if(!data.parts)return data;
+    if(!Array.isArray(data.parts)||!data.parts.length)throw Error('Invalid coverage parts');
+    const seen=new Set(),rows=[];
+    for(const part of data.parts){
+        if(typeof part?.file !== 'string' || !/^[a-z][a-z0-9-]+\.json$/.test(part.file) || seen.has(part.file))
+            throw Error('Invalid or duplicate coverage part');
+        seen.add(part.file);
+        const selected=JSON.parse(await readFile(resolve(dirname(file),part.file),'utf8'));
+        if(!Array.isArray(selected)||selected.length!==part.count)throw Error('Coverage part count mismatch: '+part.file);
+        rows.push(...selected);
+    }
+    return {...data,rows};
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])) {
     try {
         const [snap,catalog]=process.argv.slice(2);
         if(!snap||!catalog) throw Error('Usage: node scripts/check-coverage.mjs SNAPSHOT CATALOG');
-        const input=JSON.parse(await readFile(catalog,'utf8'));
+        const input=await loadCoverage(catalog);
         const errs=verifyCoverage(input,JSON.parse(await readFile(snap,'utf8')));
         if(errs.length)throw Error(errs.join('\n'));
         console.log(`Scope coverage: ${input.rows.length} source requirements / candidates, all target references verified.`);

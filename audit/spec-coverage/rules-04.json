@@ -1,0 +1,503 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-tio",
+    "item": "tio: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3605; 3606; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 125/tio:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-106"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-valentine",
+    "item": "valentine: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 1205; 1206; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 127/valentine:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-107"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-veronica",
+    "item": "veronica: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 3705; 3706; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 129/veronica:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-108"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-clip-yuri",
+    "item": "yuri: chain-strike 변형",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2605; 2606; integer_damage / C6 체인 실행; 누락·불일치 클립과 판정 근거를 확보한 변형만 정량화; 근거 chain-audit-gv1.11.801.csv:row 132/yuri:clip",
+    "uncertainty": "observation; 레벨별 실제 HP·타격·접촉 대상 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-109"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-common-opener",
+    "item": "공통 체인: 개시/실행",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 미기록; C6 chain_opener / enable_chain; 명시적으로 로드하는 PvE 공통 예제; 근거 chain-audit-gv1-11-801.md:정식 콘텐츠·일반 시나리오 빌더·계정 Import의 개시 미지원",
+    "uncertainty": "none; 수동 순서·비용·종료와 모드별 실전 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-110"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-hit-selection",
+    "item": "공통 체인: 개시/실행",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 미기록; C2/C6 순서 및 실행; 공중/지상 트리거와 치명·빗나감 판정의 선택 조건 구분; 근거 chain-audit-gv1-11-801.md:지상/공중 애니메이션의 실제 선택",
+    "uncertainty": "observation; 수동 순서·비용·종료와 모드별 실전 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-111"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-mode-eligibility",
+    "item": "공통 체인: 개시/실행",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 미기록; C6 requires_action / normal_turn_only; 모드별 허용·비용과 행동 불가 관측; 근거 chain-audit-gv1-11-801.md:일반 아레나 미지원",
+    "uncertainty": "observation; 수동 순서·비용·종료와 모드별 실전 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-112"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-opener-autoload",
+    "item": "공통 체인: 빌더·Import의 명시 공급 및 활성화",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-SOURCES"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 미기록; C8.2 라이브러리 문서 / C6 enable_chain; 카탈로그에서 선택 공급하는 경로와 수동 공급의 전체 실행이 동치. 모드별 자동 활성화 보류; 근거 ../../../../docs/OUTERPLANE_D112_SHARED_SUPPLY.md:공통 체인 개시 | chain-audit-gv1-11-801.md:구성 계약",
+    "uncertainty": "observation; d11-shared-supply: 개시 50 CP, 4인 순서, 실제 AP·CP·WG 사건; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-113"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-ais-wallenstein",
+    "item": "ais-wallenstein: 원본 자기 치명 피해 +30%p / 확률 +50%p",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000096_chain_1_1 | 2000096_chain_1_1 / 2000002_chain_1_1 | 9605 | 9606; C2/C6 chain_finished·상태 수명; 관측: 해당 체인에 실제 적용되는 치명·빗나감 또는 예외 판정; 근거 chain-audit-gv1.11.801.csv:row 3/ais-wallenstein:role | chain-completion-d6-gv1.11.801.csv:row 19/ais-wallenstein | damage-policy-audit-gv1.11.801.csv:row 32/9605 | damage-policy-audit-gv1.11.801.csv:row 33/9606",
+    "uncertainty": "observation; 실행 의미를 바꾸는 새로운 자료 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-114"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-alice",
+    "item": "alice: 원본 상태 식별 및 클립 분기 미확인",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000020_chain_1_1 | 원본 OWNER_HAS_BUFF 9996; C2/C6 chain_finished·상태 수명; 관측: 실제 9996 상태에 해당하는 동작과 클립 식별; 근거 chain-audit-gv1.11.801.csv:row 6/alice:role | chain-completion-d6-gv1.11.801.csv:row 23/alice",
+    "uncertainty": "observation; 실행 의미를 바꾸는 새로운 자료 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-115"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-anarky",
+    "item": "anarky: Companion",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000116_0; 2000116_chain_1_1 | 2000116_chain_1_1 | D2 원본 궁극기 조작 효과; C7.2 equipped_ultimate; 참가 공격 뒤 아군 각자의 등록 궁극기만 CT -1; 형태·사망 아군 게임 경계는 미확인; 근거 ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:구현/아나키 | chain-audit-gv1.11.801.csv:row 9/anarky:role | chain-completion-d6-gv1.11.801.csv:row 24/anarky",
+    "uncertainty": "none; AnarkyGv801Tests: 슬롯이 다른 궁극기, 미정의 및 비참가 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-116"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-beth",
+    "item": "beth: 첫 위치 공격 전 ~ ON_SKILL_CHAIN_FINISH",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000025_chain_1_1; C2/C6 chain_finished·상태 수명; 본인 2505/2506 클립 선택은 별개; 근거 chain-audit-gv1.11.801.csv:row 12/beth:role | chain-completion-d6-gv1.11.801.csv:row 3/beth",
+    "uncertainty": "none; 레이 500→588; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-117"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-bryn",
+    "item": "bryn: 첫 위치 공격 전 ~ ON_SKILL_CHAIN_FINISH",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000076_chain_1_1; C2/C6 chain_finished·상태 수명; 인게임 표본 미대조; 근거 chain-audit-gv1.11.801.csv:row 14/bryn:role | chain-completion-d6-gv1.11.801.csv:row 4/bryn",
+    "uncertainty": "none; 첫 위치 레이 588, 그 외 500; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-118"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-core-fusion-snow",
+    "item": "core-fusion-snow: 원본 참가 상성 우위와 미확정 클립",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000019_2_1 / 2700003_chain_1_1 | 2700003_1; 2700003_chain_1_1 | 355 | 356; C2/C6 chain_finished·상태 수명; 관측: 지상/공중 선택/피해 결과; 접촉에 선언만 추가하지 않음; 근거 chain-audit-gv1.11.801.csv:row 24/core-fusion-snow:role | chain-completion-d6-gv1.11.801.csv:row 22/core-fusion-snow | damage-policy-audit-gv1.11.801.csv:row 317/355 | damage-policy-audit-gv1.11.801.csv:row 318/356",
+    "uncertainty": "observation; 실행 의미를 바꾸는 새로운 자료 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-119"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-dahlia",
+    "item": "dahlia: Starter 상태 부여",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000068_chain_1_1; C7.1 조회 가능 / 원본 시작과 공개 공격 후 충돌; 다른 체인 역할로 받은 상태의 정량 소비만 지원. 자신의 부여 시점은 미구현; 근거 ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:보류/달리아·엡실론 | chain-audit-gv1.11.801.csv:row 26/dahlia:role | chain-completion-d6-gv1.11.801.csv:row 7/dahlia",
+    "uncertainty": "source_conflict; 첫 참가자 본인 타격과 첫 후속 참가 타격의 활성 Break 피해를 각각 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-120"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-demiurge-astei",
+    "item": "demiurge-astei: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000059_chain_1_1; C2/C6 체인 순번·수명; 일반 참가: 지상·공중 타격 구성이 다르거나 원본 클립/선택 조건이 불완전해 비정량 접촉을 사용함.; 2000059_chain_1_1: source +5 WG, after the attack per tooltip. Included in the attack’s single target-level WG settlement instead of a second engine event (D1 dedup).; 원본 START 역할 WG를 D1의 대상별 단일 정산과 합산. 기존 브레이크 경계를 유지했으며 별도의 공격 전 WG 정산은 보류.; 근거 chain-audit-gv1.11.801.csv:row 28/demiurge-astei:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-121"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-dianne",
+    "item": "dianne: 첫 참가 공격 완료",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000074_chain_1_1; C8.3 공통 상태 damage_rate_modifier + C7.1 is_break_active; 정상 역할이 부여한 상태를 모든 보유자의 정수 피해에 적용. 부여 경계 유지; 근거 ../../../../docs/OUTERPLANE_D113_FIND_WEAKNESS.md:공통 피해율 | ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:구현/Find Weakness | chain-audit-gv1.11.801.csv:row 36/dianne:role | chain-completion-d6-gv1.11.801.csv:row 8/dianne",
+    "uncertainty": "none; 실제 상태 수신자·활성 Break·회복, 기존 7종과 신규 수신자의 피해, 중복 방지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-122"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-epsilon",
+    "item": "epsilon: Starter 상태 부여",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000070_chain_1_1; C7.1 조회 가능 / 원본 시작과 공개 공격 후 충돌; 다른 체인 역할로 받은 상태의 정량 소비만 지원. 자신의 부여 시점은 미구현; 근거 ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:보류/달리아·엡실론 | chain-audit-gv1.11.801.csv:row 42/epsilon:role | chain-completion-d6-gv1.11.801.csv:row 9/epsilon",
+    "uncertainty": "source_conflict; 첫 참가자 본인 타격과 첫 후속 참가 타격의 활성 Break 피해를 각각 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-123"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-eris",
+    "item": "eris: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000117_chain_1_1; C2/C6 체인 순번·수명; 2000117_chain_1_1: source +5 WG, after the attack per tooltip. Included in the attack’s single target-level WG settlement instead of a second engine event (D1 dedup).; 원본 START 역할 WG를 D1의 대상별 단일 정산과 합산. 기존 브레이크 경계를 유지했으며 별도의 공격 전 WG 정산은 보류.; 근거 chain-audit-gv1.11.801.csv:row 43/eris:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-124"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-eternal",
+    "item": "eternal: Companion 참가 공격 완료",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000043_chain_1_1; C8.3 공통 상태 damage_rate_modifier + C7.1 is_break_active; 정상 역할이 부여한 상태를 모든 보유자의 정수 피해에 적용. 부여 경계 유지; 근거 ../../../../docs/OUTERPLANE_D113_FIND_WEAKNESS.md:공통 피해율 | ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:구현/Find Weakness | chain-audit-gv1.11.801.csv:row 44/eternal:role | chain-completion-d6-gv1.11.801.csv:row 10/eternal",
+    "uncertainty": "none; 실제 상태 수신자·활성 Break·회복, 기존 7종과 신규 수신자의 피해, 중복 방지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-125"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-hanbyul-lee",
+    "item": "hanbyul-lee: 마지막 Finisher 타격 완료",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000021_chain_1_1; C8.3 공통 상태 damage_rate_modifier + C7.1 is_break_active; 정상 역할이 부여한 상태를 모든 보유자의 정수 피해에 적용. 부여 경계 유지; 근거 ../../../../docs/OUTERPLANE_D113_FIND_WEAKNESS.md:공통 피해율 | ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:구현/Find Weakness | chain-audit-gv1.11.801.csv:row 59/hanbyul-lee:role | chain-completion-d6-gv1.11.801.csv:row 11/hanbyul-lee",
+    "uncertainty": "none; 실제 상태 수신자·활성 Break·회복, 기존 7종과 신규 수신자의 피해, 중복 방지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-126"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-kanon",
+    "item": "kanon: 참가 공격 전 ~ ON_SKILL_CHAIN_FINISH",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000071_1_1; 2000071_chain_1_1 | 2000071_chain_1_1 / 2000071_1_1; C2/C6 chain_finished·상태 수명; 별도 장비·반응은 현 상태 유지; 근거 chain-audit-gv1.11.801.csv:row 67/kanon:role | chain-completion-d6-gv1.11.801.csv:row 5/kanon",
+    "uncertainty": "none; 자기 195/260; 마지막 참가 후 일반 방어 버프와 구분해 제거; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-127"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-kate",
+    "item": "kate: 2 보유자 턴, ON_TURN_END; 적용 시점 자료 충돌",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000030_chain_1_1; C2/C6 chain_finished·상태 수명; 관측: 공격 전후 실제 발동; 근거 chain-audit-gv1.11.801.csv:row 69/kate:role | chain-completion-d6-gv1.11.801.csv:row 25/kate",
+    "uncertainty": "observation; 기존 실제 통계/턴 만료 회귀; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-128"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-leo",
+    "item": "leo: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000042_chain_1_1; C2/C6 체인 순번·수명; 일반 참가: 지상·공중 타격 구성이 다르거나 원본 클립/선택 조건이 불완전해 비정량 접촉을 사용함.; 2000042_chain_1_1: raw CHAIN_STARTER_START vs published description explicitly after attacking; the effect is positioned after the starter’s attack, matching the player-facing description. Exact native start/finish ordering relative to scheduled reactions is unverified.; 근거 chain-audit-gv1.11.801.csv:row 75/leo:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-129"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-lily",
+    "item": "lily: Companion 2턴 표식",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000011_chain_1_1; C8.1 선택 DSL / 기존 marked 피해 단계; 유일한 생존·실접촉 대상에서만 부여; 요타 체인 및 페스케트 선택 S1만 소비; 근거 ../../../../docs/OUTERPLANE_D111_MARKED.md:체인 역할 | chain-audit-gv1.11.801.csv:row 76/lily:role | chain-completion-d6-gv1.11.801.csv:row 14/lily",
+    "uncertainty": "observation; 생존/복수/면역 조건과 실제 표적·피해·WG·반응의 귀속 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-130"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-lisha",
+    "item": "lisha: 첫 위치 공격 전 ~ ON_SKILL_CHAIN_FINISH",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000005_chain_1_1; C2/C6 chain_finished·상태 수명; 본인 505/506 정량 클립은 별개; 근거 chain-audit-gv1.11.801.csv:row 78/lisha:role | chain-completion-d6-gv1.11.801.csv:row 1/lisha",
+    "uncertainty": "none; 레이 500→650; 재개 체인 재부여; 사이 일반 공격 500; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-131"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-mero",
+    "item": "mero: Companion 2턴 표식",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000040_chain_1_1; C8.1 선택 DSL / 기존 marked 피해 단계; 유일한 생존·실접촉 대상에서만 부여; 요타 체인 및 페스케트 선택 S1만 소비; 근거 ../../../../docs/OUTERPLANE_D111_MARKED.md:체인 역할 | chain-audit-gv1.11.801.csv:row 85/mero:role | chain-completion-d6-gv1.11.801.csv:row 15/mero",
+    "uncertainty": "observation; 생존/복수/면역 조건과 실제 표적·피해·WG·반응의 귀속 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-132"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-monad-eva",
+    "item": "monad-eva: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000084_chain_1_1; C2/C6 체인 순번·수명; 2000084_chain_1_1: source +5 WG, after the attack per tooltip. Included in the attack’s single target-level WG settlement instead of a second engine event (D1 dedup).; 원본 START 역할 WG를 D1의 대상별 단일 정산과 합산. 기존 브레이크 경계를 유지했으며 별도의 공격 전 WG 정산은 보류.; 근거 chain-audit-gv1.11.801.csv:row 87/monad-eva:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-133"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-monad-iota",
+    "item": "monad-iota: Companion 2턴 표식",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000111_chain_1_1; C8.1 선택 DSL / 기존 marked 피해 단계; 유일한 생존·실접촉 대상에서만 부여; 요타 체인 및 페스케트 선택 S1만 소비; 근거 ../../../../docs/OUTERPLANE_D111_MARKED.md:체인 역할 | chain-audit-gv1.11.801.csv:row 88/monad-iota:role | chain-completion-d6-gv1.11.801.csv:row 16/monad-iota",
+    "uncertainty": "observation; 생존/복수/면역 조건과 실제 표적·피해·WG·반응의 귀속 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-134"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-pesketh",
+    "item": "pesketh: Companion 2턴 표식",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000041_chain_1_1; C8.1 선택 DSL / 기존 marked 피해 단계; 유일한 생존·실접촉 대상에서만 부여; 요타 체인 및 페스케트 선택 S1만 소비; 근거 ../../../../docs/OUTERPLANE_D111_MARKED.md:체인 역할 | chain-audit-gv1.11.801.csv:row 97/pesketh:role | chain-completion-d6-gv1.11.801.csv:row 17/pesketh",
+    "uncertainty": "observation; 생존/복수/면역 조건과 실제 표적·피해·WG·반응의 귀속 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-135"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-primine",
+    "item": "primine: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000113_chain_1_1; C2/C6 체인 순번·수명; 2000113_chain_1_1: source +5 WG, after the attack per tooltip. Included in the attack’s single target-level WG settlement instead of a second engine event (D1 dedup).; 원본 START 역할 WG를 D1의 대상별 단일 정산과 합산. 기존 브레이크 경계를 유지했으며 별도의 공격 전 WG 정산은 보류.; 근거 chain-audit-gv1.11.801.csv:row 100/primine:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-136"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-rey",
+    "item": "rey: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000087_chain_1_1; C2/C6 체인 순번·수명; 2000087_chain_1_1: raw CHAIN_STARTER_START vs published description explicitly after attacking; the effect is positioned after the starter’s attack, matching the player-facing description. Exact native start/finish ordering relative to scheduled reactions is unverified.; 근거 chain-audit-gv1.11.801.csv:row 105/rey:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-137"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-rhona",
+    "item": "rhona: 첫 위치 공격 전 ~ ON_SKILL_CHAIN_FINISH",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000008_1_4; 2000008_chain_1_1; 2000008_passive_4 | 2000008_chain_1_1; C2/C6 chain_finished·상태 수명; 본인 805/806 클립과 다른 피해층 중첩 실측; 근거 chain-audit-gv1.11.801.csv:row 106/rhona:role | chain-completion-d6-gv1.11.801.csv:row 2/rhona",
+    "uncertainty": "none; 레이 500→650; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-138"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-rin",
+    "item": "rin: 원본 참가 상성 우위와 미확정 클립",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 1905 | 1906 | 2000019_2_1 | 2000019_2_1 / 2700003_chain_1_1; C2/C6 chain_finished·상태 수명; 관측: 지상/공중 선택/피해 결과; 접촉에 선언만 추가하지 않음; 근거 chain-audit-gv1.11.801.csv:row 108/rin:role | chain-completion-d6-gv1.11.801.csv:row 21/rin | damage-policy-audit-gv1.11.801.csv:row 1491/1905 | damage-policy-audit-gv1.11.801.csv:row 1492/1906",
+    "uncertainty": "observation; 실행 의미를 바꾸는 새로운 자료 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-139"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-sigma",
+    "item": "sigma: Companion 참가 공격 완료",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000052_chain_1_1; C8.3 공통 상태 damage_rate_modifier + C7.1 is_break_active; 정상 역할이 부여한 상태를 모든 보유자의 정수 피해에 적용. 부여 경계 유지; 근거 ../../../../docs/OUTERPLANE_D113_FIND_WEAKNESS.md:공통 피해율 | ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:구현/Find Weakness | chain-audit-gv1.11.801.csv:row 115/sigma:role | chain-completion-d6-gv1.11.801.csv:row 12/sigma",
+    "uncertainty": "none; 실제 상태 수신자·활성 Break·회복, 기존 7종과 신규 수신자의 피해, 중복 방지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-140"
+  }
+]

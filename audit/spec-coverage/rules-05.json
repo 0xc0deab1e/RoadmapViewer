@@ -1,0 +1,474 @@
+[
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-sterope",
+    "item": "sterope: Starter",
+    "targets": [
+      "RULE-CHAIN"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000057_chain_1_1; C2/C6 체인 순번·수명; 일반 참가: 지상·공중 타격 구성이 다르거나 원본 클립/선택 조건이 불완전해 비정량 접촉을 사용함.; 2000057_chain_1_1: raw CHAIN_STARTER_START vs published description explicitly after attacking; the effect is positioned after the starter’s attack, matching the player-facing description. Exact native start/finish ordering relative to scheduled reactions is unverified.; 근거 chain-audit-gv1.11.801.csv:row 120/sterope:role",
+    "uncertainty": "observation; 실행 역할·비동일 위치·후속 피해/자원 원인 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-141"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-tamara",
+    "item": "tamara: Companion 2턴 표식",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000060_chain_1_1; C8.1 선택 DSL / 기존 marked 피해 단계; 유일한 생존·실접촉 대상에서만 부여; 요타 체인 및 페스케트 선택 S1만 소비; 근거 ../../../../docs/OUTERPLANE_D111_MARKED.md:체인 역할 | chain-audit-gv1.11.801.csv:row 123/tamara:role | chain-completion-d6-gv1.11.801.csv:row 18/tamara",
+    "uncertainty": "observation; 생존/복수/면역 조건과 실제 표적·피해·WG·반응의 귀속 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-142"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-vera",
+    "item": "vera: 원본 자기 치명 피해 +30%p / 확률 +50%p",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE",
+      "RULE-STATUS",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000002_chain_1_1 | 2000096_chain_1_1 / 2000002_chain_1_1 | 205 | 206; C2/C6 chain_finished·상태 수명; 관측: 해당 체인에 실제 적용되는 치명·빗나감 또는 예외 판정; 근거 chain-audit-gv1.11.801.csv:row 128/vera:role | chain-completion-d6-gv1.11.801.csv:row 20/vera | damage-policy-audit-gv1.11.801.csv:row 1760/205 | damage-policy-audit-gv1.11.801.csv:row 1761/206",
+    "uncertainty": "observation; 실행 의미를 바꾸는 새로운 자료 없음; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-143"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-chain-role-viella",
+    "item": "viella: 첫 참가 공격 완료",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-RESOURCE",
+      "RULE-DAMAGE",
+      "RULE-STATUS"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000108_chain_1_1; C8.3 공통 상태 damage_rate_modifier + C7.1 is_break_active; 정상 역할이 부여한 상태를 모든 보유자의 정수 피해에 적용. 부여 경계 유지; 근거 ../../../../docs/OUTERPLANE_D113_FIND_WEAKNESS.md:공통 피해율 | ../../../../docs/OUTERPLANE_D9_C7_CONTENT.md:구현/Find Weakness | chain-audit-gv1.11.801.csv:row 130/viella:role | chain-completion-d6-gv1.11.801.csv:row 13/viella",
+    "uncertainty": "none; 실제 상태 수신자·활성 Break·회복, 기존 7종과 신규 수신자의 피해, 중복 방지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-144"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-cp-burst",
+    "item": "공통: 내재 버스트 CP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID GainCP (D1 CSV); C1/C3/C5 자원·자동 행동; 지급/차감 순서와 공통 CP 관계; 근거 resource-audit-gv1.11.801.md:내재 `GainCP` | resource-auto-action-d5-gv1.11.801.csv:row 10",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-145"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-cp-isolated",
+    "item": "공통: 관측 고립 속성 CP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID GameWith PvE 화면; C1/C3/C5 자원·자동 행동; 다른 조건과 모드에 일반화 금지; 근거 resource-auto-action-d5-gv1.11.801.csv:row 7",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-146"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-cp-same-team",
+    "item": "공통: 그 외 팀 속성 CP",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID GameWith 및 Game8; C1/C3/C5 자원·자동 행동; 생존·추가 턴·모드별 실제 값; 근거 resource-auto-action-d5-gv1.11.801.csv:row 8",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-147"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-delta-counter-wg",
+    "item": "일반 델타: 자신 반격 WG",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-REACTION"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_CEQUIP_2000099; C1/C3/C5 자원·자동 행동; 홀수 WG 정수화와 다른 보정 순서; 근거 resource-audit-gv1.11.801.md:일반 델타 EE | resource-auto-action-d5-gv1.11.801.csv:row 16",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-148"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-dot-chain-damage-cap",
+    "item": "DoT·추가 피해 사용자: 다중 출처/폭발 피해 상한",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 미기록; C4 damage application; 상한 바구니의 원본 스코프와 리셋 증거 후 합산 계약 검토; 근거 content-completion-gv1.11.801.md:다중 DoT/추가타 합산 피해 상한",
+    "uncertainty": "engine; 고정 원본과 조건별 Native 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-149"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-ee-rank-stages",
+    "item": "전용장비: 강화·기존 별칭·Import 정적 스탯",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000021 / 2100021; 2700021 / 2710021 | 2000041 / 2100041; BID_CEQUIP_MAIN_DMG_EARTH | 2000102 / 2100112 / 2100061 / 2100084 / 2100063 / 2100089; C8.5 equipment_family / stat_source assembled; D12의 정적 HP·방어력 예외 6종을 같은 장비 계열로 정리; 페스케트는 독립 반영; 근거 ../../../../docs/OUTERPLANE_D10_EQUIPMENT_RANKS.md:변경 대상 원본 ID | ../../../../docs/OUTERPLANE_D12_EQUIPMENT_EXCEPTIONS.md:보완 | ../../../../docs/OUTERPLANE_D13_STATIC_EQUIPMENT.md:검증 | content-completion-gv1.11.801.md:강화 +0~+9 | hanbyul-lee.md:D8 전용장비 강화 단계 | pesketh.md:D13 독립 적용: 전용장비 +10 | resonance-hanbyul-lee.md:D8 전용장비 강화 단계",
+    "uncertainty": "content; 기본 ID·명시 +0/+9/+10·별칭·동시 입력 전투 초기화 및 Native/WASM 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-150"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-epsilon-ee-gauge",
+    "item": "엡실론: 광역 피격 EE 행동 게이지",
+    "targets": [
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID BID_CEQUIP_2000070; attack_hit + event_area + after_turn_settlement + 장착자 제한; 미산정/완전 흡수 피격 예외는 관측 별도; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-11",
+    "uncertainty": "none; 1적 광역/단일, 다중 타격과 실제 게이지; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-151"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-equipment-doc-autoload",
+    "item": "전체 탈리스만: 빌더·Import의 명시 공급 및 조립 보존",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 미기록; C8.2 sharedEquipment / 라이브러리 의존성; 기존 장비 ID와 조립을 보존하고 공통 장비 문서를 선택 공급; 미선택 문서는 자동 장착하지 않음; 근거 ../../../../docs/OUTERPLANE_D112_SHARED_SUPPLY.md:공통 장비 | talisman-audit-gv1-11-801.md:일반 빌더나 Import에서 장비 문서를 자동",
+    "uncertainty": "engine; ImportTests의 sharedEquipment 출력과 Native/WASM 명시 문서 공급 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-152"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-iota-dark-assist-wg",
+    "item": "모나드 요타: 암속성 협공 WG",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-REACTION"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000111_1_3; 공식 1/27; C1/C3/C5 자원·자동 행동; 자신의 S1 계열 요청과 양수 기본 WG에만 +1; 근거 resource-audit-gv1.11.801.md:모나드 요타의 암속 협공 WG | resource-auto-action-d5-gv1.11.801.csv:row 14",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-153"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-lisha-ee-penetration",
+    "item": "일반·코어 융합 리샤: S3 일반 전용장비 +10",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID BID_CEQUIP_2000005_1_ADD / _2_ADD; C4 행동 시작 대상 수 조건; 두 S3 모두 적 전체 선택; 융합 Import의 일반 브러시 ID 선택은 별도; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-07",
+    "uncertainty": "none; 미장착/기본/+10 및 적 1/2, 융합용 별도 ID 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-154"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-lisha-s2-clip",
+    "item": "일반 리샤: S2 / B1 / B2",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 502 / 519 / 520 / 2000005_Skill_2_2 / 521; 완전한 클립 필요; 누락된 Hit 1, 정확한 애니메이션 이벤트와 타격 연결; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-04",
+    "uncertainty": "source; 정량/비정량 기존 경계 보존; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-155"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-luna-water-assist-wg",
+    "item": "일반 루나: 수속성 협공 WG",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-REACTION"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_CEQUIP_2000103; C1/C3/C5 자원·자동 행동; 기본 WG 1/2 실제 감소; 근거 resource-audit-gv1.11.801.md:일반 루나 EE | resource-auto-action-d5-gv1.11.801.csv:row 15",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-156"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-polar-s3-clip",
+    "item": "데미우르고스 루나: 극야 S3",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 11903 | 12003 | 2000119→2000120 / 12003 / 2000120_Skill_3 / _1…_6; 기존 integer_damage/행동 시작 형태 정책; 극야만 전용 계수·클립으로 수정; 백야·반응·대상/CT/WG 유지; 근거 damage-policy-audit-gv1.11.801.csv:row 426/11903 | damage-policy-audit-gv1.11.801.csv:row 439/12003 | remaining-source-audit-d41-gv1.11.801.csv:D41-01",
+    "uncertainty": "none; 5단계 실제 HP/타격 수 및 Native/WASM 시나리오; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-157"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-polar-s3-policy",
+    "item": "데미우르고스 루나: 극야 S3 범위·+10 정책",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 미기록; C4 damage_policy_patch; D4의 형태별 광역 분류와 반응 억제 합성 유지; 근거 content-completion-gv1.11.801.md:형태별 광역 정책",
+    "uncertainty": "none; 고정 원본과 조건별 Native 재생; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-158"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-resource-entry-cap",
+    "item": "공통: 입장과 자원 상한",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID D1 고정 자료; C1/C3/C5 자원·자동 행동; 전투 모드별 입장/상한; 근거 resource-auto-action-d5-gv1.11.801.csv:row 9",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-159"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-rey-assist-ap",
+    "item": "레이: 상성 AP와 협공 AP",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-REACTION"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000087_1_2 / 2000087_backup_1_1; C1/C3/C5 자원·자동 행동; 자동 재사용에 선택 AP 미전파; 근거 resource-auto-action-d5-gv1.11.801.csv:row 18",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-160"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-rey-mode-tag",
+    "item": "레이: 전용장비 +10 WG",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID BID_CEQUIP_2000087_ADD / 4089002; C4 combat_tag / scenario scope; 적 상태의 유효 게임 매핑; 근거 resource-audit-gv1.11.801.md:상태 4089002 | resource-auto-action-d5-gv1.11.801.csv:row 17",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-161"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-saeran-burst-wg",
+    "item": "데미우르고스 세이란: 선택 S1 B1/B2 및 변신하지 않는 B3 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 12919/12920/12921 | 12921 / 13021; C5 실제 행동·버스트 분기; 12921은 반동 후 생존 경로에서 WG 1/2/2/3/3; HP 0 및 별도 13021 형태의 정산은 보류; 근거 demiurge-saeran.md:12921 | resource-audit-gv1.11.801.csv:row 33 | resource-audit-gv1.11.801.md:데미우르고스 세이란의 다른 형태 | resource-auto-action-d5-gv1.11.801.csv:row 20",
+    "uncertainty": "observation; OuterplaneD5Tests: 5레벨 비치명 반동 및 기존 B0/B1/B2/HP 0 경계; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-162"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-saeran-s3-cooldown-version",
+    "item": "saeran: S3 CT",
+    "targets": [
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2303; 기존 레벨별 cooldown; GV801 수치 6/6/6/5/5와 2025-10-23 공식 패치 및 공개 표기 5/5/5/4/4의 대응 버전 미확인; 근거 resource-audit-gv1.11.801.csv:unit saeran",
+    "uncertainty": "source_conflict; 동일 버전 원본·공식 및 회귀 실행; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-163"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-santa-auto-wg",
+    "item": "산타 걸프렌드 루나: 선택과 자동 S1 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID D1 GV1.11.801; 12/8 공식; C1/C3/C5 자원·자동 행동; 상자 자동 S1의 실제 지급; 근거 resource-auto-action-d5-gv1.11.801.csv:row 21",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-164"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-santa-ee-first",
+    "item": "산타 걸프렌드 루나: 전용장비 +10 최초 시점",
+    "targets": [
+      "RULE-SOURCES"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000125 / EE +10; 장착 자체는 가능, 첫 발동 규칙을 고정할 수 없음; 웨이브 시작 및 추가 턴 포함 여부 직접 확인; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-17",
+    "uncertainty": "observation; 등록/원본 검증; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-165"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-santa-s2-target",
+    "item": "산타 걸프렌드 루나: 6성 S2 후속 S1 대상",
+    "targets": [
+      "RULE-ASSURANCE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000125 6★ / S2; 조건이 확인될 때까지 임의 최저 HP 선택 금지; 여러 적으로 S2 후속의 원래 타깃 결정 실측; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-18",
+    "uncertainty": "observation; 등록/원본 검증; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-166"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-santa-turn-damage-cap",
+    "item": "산타 걸프렌드 루나: 턴당 피해 상한",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 2000125 / 45% cap; C4 damage application / C5 direct parent; 아군 턴·추가 턴·협공에서 피해 합산 및 리셋 경계; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-19",
+    "uncertainty": "engine; 등록/원본 검증; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-167"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-selected-basic-wg",
+    "item": "플레이어블 132종: 선택 무버스트 S1 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 3801:1,2,2,2,2 | D1 로스터 CSV; C3/C5 선택 B0 + wg_bonus; D7의 슈 적용으로 D5의 대상별 선택 B0 정산 132/132; 자동기에는 미상속; 근거 resource-audit-gv1.11.801.md:일반 S1과 기본기 협공 | resource-auto-action-d5-gv1.11.801.csv:row 11 | selected-s1-wg-audit-d5-gv1.11.801.csv:row 114/shu",
+    "uncertainty": "none; 캐릭터 S1 레벨별 및 자동/장비 WG 회귀; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-168"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-shu-s1-ee-wg",
+    "item": "shu: S1 일반/버스트 및 EE WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 3801,3819,3820,3821; BID_CEQUIP_2000038; C3 실제 행동 및 C5 wg_bonus; 선택 S1 WG와 단계·장비 보정 합성; 기존 버스트 경계 보존; 근거 selected-s1-wg-audit-d5-gv1.11.801.csv:row 114/shu",
+    "uncertainty": "none; 선택 기본기·버스트·별칭 및 자동 행동 WG 변화 확인; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-169"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-skadi-auto-wg",
+    "item": "미드나잇 러시 스카디: 선택 및 협공 WG",
+    "targets": [
+      "RULE-RESOURCE",
+      "RULE-REACTION"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID D1 GV1.11.801; 12/8 공식; C1/C3/C5 자원·자동 행동; 자동/전용장비 상속 추가 관측; 근거 resource-auto-action-d5-gv1.11.801.csv:row 22",
+    "uncertainty": "observation; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-170"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-skadi-boss-rate",
+    "item": "미드나잇 러시 스카디: S3 일반 보스 피해",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 2000114_3_3; combat_tag boss + damage_rate; 레벨별 일반 보스 보정 반영; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-14",
+    "uncertainty": "none; 일반/보스, Lv1/4/5 실제 피해 및 WG; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-171"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-skadi-chain-start-policy",
+    "item": "midnight-rush-skadi: hit-and-hit",
+    "targets": [
+      "RULE-CHAIN",
+      "RULE-DAMAGE"
+    ],
+    "disposition": "open_or_conditioned",
+    "evidence": "D7 기준 open; 원본 ID 11401 | 11402 | 11403 | 11405 | 11406 | 11419 | 11420 | 11421; C4 피해 정책; 체인 SKILL_START 자격·치명타는 보류; 근거 damage-policy-audit-gv1.11.801.csv:row 1185/11401 | damage-policy-audit-gv1.11.801.csv:row 1186/11402 | damage-policy-audit-gv1.11.801.csv:row 1187/11403 | damage-policy-audit-gv1.11.801.csv:row 1189/11405 | damage-policy-audit-gv1.11.801.csv:row 1190/11406 | damage-policy-audit-gv1.11.801.csv:row 1195/11419 | damage-policy-audit-gv1.11.801.csv:row 1196/11420 | damage-policy-audit-gv1.11.801.csv:row 1197/11421",
+    "uncertainty": "observation; 단일·광역·형태·반응의 실제 실행 비교; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-172"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-skadi-mode-tag",
+    "item": "미드나잇 러시 스카디: S3 특정 모드 피해",
+    "targets": [
+      "RULE-DAMAGE"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000114_3_5/_3_6 / 4089002 / 4089003; C4 combat_tag / scenario scope; 해당 모드에서 어떤 적과 상태에 적용되는지 실측; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-16",
+    "uncertainty": "engine; 원본 및 공식만 확인; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-173"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-skadi-s3-stack",
+    "item": "미드나잇 러시 스카디: S1→S3 증폭 중첩",
+    "targets": [
+      "RULE-STATUS"
+    ],
+    "disposition": "partially_supported",
+    "evidence": "D7 기준 partial; 원본 ID 2000114_1_2_1 / _1_2_2 / BT_GROUP 159; 소모 및 수명이 확정되면 기존 상태 DSL 가능; S1 반복→S3 연속으로 소모·잔존 확인; 근거 remaining-source-audit-d41-gv1.11.801.csv:D41-15",
+    "uncertainty": "observation; 원본 및 공식만 확인; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-174"
+  },
+  {
+    "source": "https://github.com/0xc0deab1e/BattleLab/blob/fc435a616a643a7afdd35ded20e8d6a7f8ed41ef/content/packs/outerplane/observations/d7-blocker-registry.csv",
+    "section": "OPB-sterope-parent-wg",
+    "item": "스테로페: 버스트가 요청한 추가타 WG",
+    "targets": [
+      "RULE-RESOURCE"
+    ],
+    "disposition": "implemented_scoped",
+    "evidence": "D7 기준 resolved; 원본 ID 5701/5719–5721; 2000057_u_1_1; C1/C3/C5 자원·자동 행동; 직접 버스트 부모 일치에만 WG +1; 근거 resource-audit-gv1.11.801.md:스테로페 추가타 | resource-auto-action-d5-gv1.11.801.csv:row 12",
+    "uncertainty": "none; 원본 행동 원인과 등급을 고정하고 실제 AP/CP/WG 변화 대조; 최신 main/실게임에서 독립 재판정한 것은 아님",
+    "domain": "rules",
+    "id": "RULES-175"
+  }
+]
