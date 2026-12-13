@@ -159,3 +159,17 @@ test('credential fallback uses public verification and does not broadcast header
     assert.ok(seen.every(([url])=>url.startsWith('https://api.github.com/')));
     assert.ok(seen.some(([,auth])=>auth===null));
 });
+
+test('goal scope documents independent candidate disposition without changing readiness or goal assessment', () => {
+    const achieved={state:'achieved',evidence:'Committed reference path reproduced',unmet:[]};
+    const goal=make(1,'GOAL',{kind:'goal',status:'in_progress',achievement:achieved,scopeType:'committed',
+        scopeItems:[{title:'Optional search algorithm',type:'research',state:'unmet',note:'Selection not approved'},
+                    {title:'Old path',type:'superseded',state:'needs_verification',note:'Replaced by the verified path'}]});
+    const view=buildSnapshot(repository,[goal,make(2,'WORK',{parent:'GOAL',status:'planned'})]);
+    assert.equal(get(view,'GOAL').achievement.state,'achieved');
+    assert.equal(get(view,'GOAL').scopeItems[0].type,'research');
+    assert.equal(get(view,'GOAL').readiness,'n_a');
+    assert.equal(get(view,'WORK').readiness,'ready');
+    assert.throws(()=>parseIssue(make(3,'Bad',{scopeType:'promised'}),repository),/invalid scope type/);
+    assert.throws(()=>parseIssue(make(3,'Bad',{scopeItems:[{title:'x',type:'research',state:'unmet',note:'reason'}]}),repository),/belong to goals/);
+});

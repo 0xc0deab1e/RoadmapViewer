@@ -12,6 +12,7 @@ function isDate(value) {
         canonical.slice(0, 19) === value.slice(0, 19);
 }
 const validId = x => typeof x === 'string' && idPattern.test(x);
+export const scopeTypes = ['committed', 'research', 'conditional', 'deferred', 'superseded'];
 const goalStates = ['unmet', 'partial', 'achieved', 'needs_verification'];
 const conditionKinds = ['user_input', 'requirements', 'observation', 'external_data', 'other'];
 const conditionStates = ['met', 'unmet', 'unknown'];
@@ -47,6 +48,13 @@ export function validateRecord(data, fallbackTitle) {
         && conditionStates.includes(x.state) && (x.evidence == null || nonempty(x.evidence))
         && (x.state !== 'met' || nonempty(x.evidence))) ||
         new Set(conditions.map(x => x.id)).size !== conditions.length) throw Error('invalid external conditions');
+    const scopeType = data.scopeType ?? 'committed';
+    if (!scopeTypes.includes(scopeType)) throw Error('invalid scope type');
+    const scopeItems = data.scopeItems ?? [];
+    if (!list(scopeItems, x => x && nonempty(x.title) && scopeTypes.includes(x.type) &&
+        goalStates.includes(x.state) && nonempty(x.note)) ||
+        new Set(scopeItems.map(x => x.title)).size !== scopeItems.length) throw Error('invalid scope items');
+    if (scopeItems.length && data.kind !== 'goal') throw Error('scope items belong to goals');
     const achievement = data.achievement;
     if (achievement != null && (data.kind !== 'goal' || !goalStates.includes(achievement.state) ||
         !nonempty(achievement.evidence) || !list(achievement.unmet, nonempty) ||
@@ -63,6 +71,8 @@ export function validateRecord(data, fallbackTitle) {
         links: data.links.map(({ label, url }) => ({ label, url })),
         uncertainty: data.uncertainty ?? '', completedAt: data.completedAt ?? null,
         ...(data.completionEvidence ? {completionEvidence: data.completionEvidence} : {}),
+        ...(data.scopeType != null ? {scopeType} : {}),
+        ...(scopeItems.length ? {scopeItems: scopeItems.map(({title,type,state,note}) => ({title,type,state,note}))} : {}),
         ...(achievement ? {achievement: {state: achievement.state, evidence: achievement.evidence, unmet: achievement.unmet}} : {}) };
 }
 

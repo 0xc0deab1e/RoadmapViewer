@@ -1,4 +1,4 @@
-import {statuses, achievements, conditionStates, conditionKinds, normalize, normalizeIndex, strings, groupOf, selectTasks} from './model.mjs';
+import {statuses, achievements, conditionStates, conditionKinds, normalize, normalizeIndex, strings, groupOf, selectTasks, scopeTypes, goalWork, ancestors} from './model.mjs';
 const $ = id => document.getElementById(id);
 const catalog = $('explorer');
 const collator = new Intl.Collator(['ko', 'en'], {numeric:true});
@@ -7,7 +7,7 @@ const legacyCacheKey = 'roadmap-viewer:v1:' + new URL('./roadmap.json', location
 const projectParam = () => new URL(location.href).searchParams.get('project');
 const selectedParam = () => new URLSearchParams(location.hash.slice(1)).get('task');
 const initialView = () => matchMedia('(max-width: 760px)').matches ? 'board' : 'graph';
-const state = {view:initialView(), selected:null, zoom:1, hidden:new Set(), width:0, height:0};
+const state = {view:initialView(), selected:null, zoom:1, hidden:new Set(), expanded:new Set(), collapsed:new Set(), width:0, height:0};
 const savedViews = new Map();
 let model, index, activeProject, lastAttempt=0, inflight, controller, generation=0;
 let projectStatus = null;
@@ -35,6 +35,7 @@ function httpsLink(label,url,cls) {
 }
 function badge(status) { return el('span', 'status ' + status, statuses[status]); }
 const spanTitle = t => t.id + ' · ' + t.title;
+const scopeBadge = type => el('span','scope-tag scope-'+type,scopeTypes[type]);
 const readyLabel = {ready:'착수 가능', conditional:'조건부 착수 가능', blocked:'선행 작업 대기', n_a:''};
 function note(container, title, contents, cls) {
   const lines = strings(contents);
@@ -53,7 +54,7 @@ function taskList(title, ids) {
   for (const id of ids) {
     const li = el('li');
     const t = model.byId.get(id);
-    if (t) li.append(button(spanTitle(t), () => select(id,true), 'ref'));
+    if (t) li.append(button(spanTitle(t), () => t.kind==='goal' ? openGoal(t.id) : select(id,true), 'ref'));
     else li.textContent = id + ' · 확인 필요';
     ul.append(li);
   }
@@ -69,11 +70,15 @@ function detail() {
   }
   const tags = el('div','tagline');
   tags.append(el('strong',null,t.id),t.kind==='goal' ? el('span','achievement',achievements[t.achievement?.state] ?? '검증 필요') : badge(t.status),el('span',null,t.area));
+  tags.append(scopeBadge(t.scopeType));
   if (readyLabel[t.readiness]) tags.append(el('span',null,readyLabel[t.readiness]));
   target.append(tags,el('h2',null,t.title));
   const nav = el('div','detail-actions');
   const issue = httpsLink('Issue' + (t.issue ? ' #' + t.issue : '') + ' ↗',t.url);
   if (issue) nav.append(issue);
+  if(t.kind==='goal' && state.view!=='goals')nav.append(button('목표 계층에서 보기',()=>openGoal(t.id),'crosslink'));
+  if(t.kind!=='goal' && state.view!=='graph')nav.append(button('의존 관계에서 보기',()=>openGraph(t.id),'crosslink'));
+  if(t.kind!=='goal' && t.parent)nav.append(button('상위 목표에서 보기',()=>openGoal(t.parent),'crosslink'));
   nav.append(button('상세 닫기', () => {
     const old = state.selected;
     select(null);
@@ -86,6 +91,7 @@ function detail() {
   if (t.kind==='goal') {
     note(target,'달성 판단 근거',t.achievement?.evidence ?? '확인된 달성 판단이 없습니다. 작업 개수로 판정하지 않습니다.','muted');
     note(target,'미충족 조건',t.achievement?.unmet,'concern');
+    if(t.scopeItems.length)target.append(scopePanel(t.scopeItems));
   }
   if (t.externalConditions.length) {
     const ul=el('ul','external');
@@ -98,10 +104,11 @@ function detail() {
   note(target,'불확실성',t.uncertainty,'concern');
   if (t.readiness === 'blocked') note(target, '아직 완료되지 않은 선행 작업', t.waitingFor.join(', ') || '상세 선행 조건 확인 필요', 'concern');
   if (model.unresolved.has(t.id)) note(target, '정렬 진단', '순환 의존 또는 그 영향을 받는 작업입니다.', 'concern');
-  if (t.parent) taskList('상위 목표',[t.parent]);
+  if (t.parent) taskList(model.byId.get(t.parent)?.kind==='goal'?'상위 목표':'상위 작업',[t.parent]);
   taskList('하위 목표',model.tasks.filter(x=>x.kind==='goal'&&x.parent===t.id).map(x=>x.id));
   taskList('관련 목표',t.relatedGoals.filter(x=>x!==t.parent));
-  taskList(t.kind==='goal'?'기여 작업':'하위 작업',model.tasks.filter(x=>x.kind!=='goal'&&(x.parent===t.id || x.relatedGoals.includes(t.id))).map(x=>x.id));
+  if(t.kind==='goal')goalPanels(target,t);
+  else taskList('하위 작업',(model.children.get(t.id)??[]).filter(x=>x.kind!=='goal').map(x=>x.id));
   taskList('선행 작업',t.dependsOn);
   taskList('후속 작업',model.next.get(t.id).map(x=>x.id));
   const links = t.links.map(x => httpsLink(x.label + ' ↗',x.url)).filter(Boolean);
@@ -110,6 +117,29 @@ function detail() {
     for (const link of links) {const li=el('li');li.append(link);ul.append(li);}
     target.append(el('h3',null,'관련 PR · 기술 문서'),ul);
   }
+}
+function clearCrossFilters() {
+  for(const id of ['search','area','status','scope'])$(id).value='';
+  $('hide-done').checked=false;
+}
+function openGoal(id) {
+  const target=model.byId.get(id);
+  const goal=target?.kind==='goal'?target:ancestors(model,id).find(x=>x.kind==='goal');
+  if(!goal)return;
+  clearCrossFilters();state.view='goals';
+  for(const a of ancestors(model,goal.id)) {
+    state.collapsed.delete(a.id);state.expanded.add(a.id);
+  }
+  select(goal.id);render();
+  const head=[...$('goal-tree').querySelectorAll('.goal-title')].find(n=>n.dataset.task===goal.id);
+  head?.scrollIntoView({block:'nearest'});
+  $('detail').focus({preventScroll:true});
+}
+function openGraph(id) {
+  clearCrossFilters();state.view='graph';state.hidden.clear();
+  $('only-path').checked=true;select(id);
+  const node=[...$('graph').querySelectorAll('[data-task]')].find(n=>n.dataset.task===id);
+  node?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function select(id, focus = false) {
   state.selected = id;
@@ -300,40 +330,109 @@ function listing(tasks) {
   }
   list.append(board);
 }
+function revealBox(label,cls,content) {
+  const box=el('details',cls);
+  box.append(el('summary',null,label));
+  box.addEventListener('toggle',()=>{if(box.open&&box.childElementCount===1)box.append(content());});
+  return box;
+}
+function scopePanel(items) {
+  const box=el('section','scope-panel'), ul=el('ul','scope-list');
+  box.append(el('h3',null,'요구사항 · 연구 범위'));
+  for(const item of items) {
+    const row=el('li');
+    row.append(el('strong',null,item.title),scopeBadge(item.type),
+      el('span','achievement '+(item.state??'needs_verification'),achievements[item.state]??'검증 필요'));
+    if(item.note)row.append(el('p','muted',item.note));
+    ul.append(row);
+  }
+  box.append(ul);return box;
+}
+function relatedList(tasks) {
+  const links=el('ul','goal-work-list'), arranged=[...tasks].sort(ordered);
+  for(const t of arranged) {
+    const row=el('li');
+    row.append(button(spanTitle(t),()=>select(t.id,true),'ref'),badge(t.status));
+    if(readyLabel[t.readiness])row.append(el('span','muted',readyLabel[t.readiness]));
+    links.append(row);
+  }
+  return links;
+}
+function goalPanels(container,t,{compact=false}={}) {
+  const directly=goalWork(model,t.id), all=goalWork(model,t.id,true);
+  const directSet=new Set(directly.map(x=>x.id));
+  const downstream=all.filter(x=>!directSet.has(x.id));
+  const remaining=all.filter(x=>!['done','canceled'].includes(x.status));
+  if(directly.length)container.append(revealBox('기여 작업 '+directly.length+'개','contributions',()=>relatedList(directly)));
+  if(downstream.length&&!compact)container.append(revealBox('하위 목표의 기여 작업 '+downstream.length+'개','contributions',()=>relatedList(downstream)));
+  if(remaining.length)container.append(revealBox('남은 작업 '+remaining.length+'개','contributions remaining',()=>relatedList(remaining)));
+}
 function goals(tasks) {
   const tree=$('goal-tree');
+  const focusID=tree.contains(document.activeElement)?document.activeElement.dataset.branch:null;
   tree.replaceChildren(el('p','goal-notice','목표는 자체 달성 조건과 근거로 판정합니다. 하위 작업의 완료율은 달성도를 나타내지 않습니다.'));
-  const ids=new Set(tasks.map(t=>t.id)), drawn=new Set();
-  function branch(t) {
-    if(drawn.has(t.id)) return null;
+  const filtering=['search','scope','area','status'].some(id=>Boolean($(id).value)) || $('hide-done').checked;
+  const all=new Map(tasks.map(t=>[t.id,t]));
+  for(const t of tasks)for(const p of ancestors(model,t.id))if(p.kind==='goal')all.set(p.id,p);
+  const drawn=new Set(), visible=[...all.values()];
+  const orderGoals=(a,b)=> {
+    const priority=['GOAL-PLAY','GOAL-RULES','GOAL-TECH'];
+    const rank=x=>priority.includes(x.id)?priority.indexOf(x.id):priority.length;
+    return rank(a)-rank(b)||ordered(a,b);
+  };
+  function branch(t,level=0) {
+    if(drawn.has(t.id))return null;
     drawn.add(t.id);
-    const li=el('li','goal-card');
+    const li=el('li','goal-card'), header=el('div','goal-card-head');
+    const kids=(model.children.get(t.id)??[]).filter(x=>x.kind==='goal'&&all.has(x.id)).sort(orderGoals);
     const head=button(spanTitle(t),()=>select(t.id,true),'goal-title');
     head.dataset.task=t.id;
-    li.append(head,el('span','achievement '+(t.achievement?.state??'needs_verification'),achievements[t.achievement?.state]??'검증 필요'));
-    if(t.purpose) li.append(el('p','goal-purpose',t.purpose));
-    const related=model.tasks.filter(x=>x.kind!=='goal'&&(x.parent===t.id || x.relatedGoals.includes(t.id)));
-    note(li,'달성 조건',t.acceptance);
-    note(li,'판단 근거',t.achievement?.evidence,'muted');
-    note(li,'미충족 조건',t.achievement?.unmet,'concern');
-    if(related.length){
-      const box=el('details','contributions');
-      box.append(el('summary',null,'기여 작업 '+related.length+'개'));
-      const links=el('ul');
-      for(const x of related.sort(ordered)){const row=el('li');row.append(button(spanTitle(x),()=>select(x.id,true),'ref'));links.append(row);}
-      box.append(links);li.append(box);
+    const tags=el('div','goal-card-tags');
+    tags.append(scopeBadge(t.scopeType),el('span','achievement '+(t.achievement?.state??'needs_verification'),
+      achievements[t.achievement?.state]??'검증 필요'));
+    if(kids.length) {
+      const expanded=state.expanded.has(t.id)||(filtering&&!state.collapsed.has(t.id));
+      const toggle=button(expanded?'−':'+',()=>{
+        if(expanded){state.expanded.delete(t.id);state.collapsed.add(t.id);}
+        else{state.collapsed.delete(t.id);state.expanded.add(t.id);}
+        render();
+      },'branch-toggle');
+      toggle.setAttribute('aria-expanded',String(expanded));
+      toggle.setAttribute('aria-label',t.title+' 하위 목표');
+      toggle.dataset.branch=t.id;
+      header.append(toggle);
+      tags.append(el('small','muted','하위 목표 '+kids.length+'개'));
+      if(expanded) {
+        const ul=el('ul','goal-branches'+(level>=2?' compact-depth':''));
+        for(const child of kids){const card=branch(child,level+1);if(card)ul.append(card);}
+        if(ul.childElementCount)li.append(ul);
+      }
     }
-    const kids=tasks.filter(x=>x.parent===t.id);
-    if(kids.length){
-      const ul=el('ul','goal-branches');for(const child of kids){const card=branch(child);if(card)ul.append(card);}
-      if(ul.childElementCount)li.append(ul);
+    header.append(head,tags);li.prepend(header);
+    const unmet=strings(t.achievement?.unmet);
+    const teaser=unmet.length?el('p','goal-teaser',unmet[0]+(unmet.length>1?' 외 '+(unmet.length-1)+'개':'')):null;
+    if(teaser)header.after(teaser);
+    if(t.purpose)header.after(el('p','goal-purpose',t.purpose));
+    if(t.scopeItems.length) {
+      const listed=t.scopeItems.filter(x=>!$('scope').value||x.type===$('scope').value);
+      if(listed.length)li.insertBefore(revealBox('요구사항 · 연구 범위 '+listed.length+'개','contributions',()=>scopePanel(listed)),li.querySelector(':scope > .goal-branches'));
     }
+    const panel=el('div','goal-work-panel');goalPanels(panel,t,{compact:true});
+    if(panel.childElementCount)li.insertBefore(panel,li.querySelector(':scope > .goal-branches'));
     return li;
   }
   const list=el('ul','goal-branches');
-  for(const t of tasks.filter(t=>!ids.has(t.parent)).concat(tasks)){const li=branch(t);if(li)list.append(li);}
+  const roots=visible.filter(t=>!all.has(t.parent)).sort(orderGoals);
+  // Unattached cycles have no root; render one safe entry for each such component.
+  const reachable=new Set(), stack=roots.map(x=>x.id);
+  while(stack.length){const id=stack.pop();if(reachable.has(id))continue;reachable.add(id);
+    for(const c of model.children.get(id)??[])if(c.kind==='goal'&&all.has(c.id))stack.push(c.id);}
+  for(const t of roots.concat(visible.filter(t=>!reachable.has(t.id)).sort(orderGoals))) {
+    const li=branch(t);if(li)list.append(li);
+  }
   tree.append(list);
-  if(!tasks.length) tree.append(el('p','empty','조건에 맞는 목표가 없습니다.'));
+  if(!tasks.length)tree.append(el('p','empty','조건에 맞는 목표가 없습니다.'));
+  if(focusID)[...tree.querySelectorAll('[data-branch]')].find(n=>n.dataset.branch===focusID)?.focus({preventScroll:true});
 }
 function render() {
   if(!model) return;
@@ -344,7 +443,7 @@ function render() {
   $('listing').hidden=graphVisible||goalsVisible;
   $('goal-tree').hidden=!goalsVisible;
   const path=chain(state.selected);
-  let tasks=selectTasks(model,{view:state.view,query:$('search').value,area:$('area').value,status:$('status').value,hideDone:$('hide-done').checked});
+  let tasks=selectTasks(model,{view:state.view,query:$('search').value,area:$('area').value,status:$('status').value,scope:$('scope').value,hideDone:$('hide-done').checked});
   if(graphVisible && $('only-path').checked && path.all.size) tasks=tasks.filter(t=>path.all.has(t.id));
   const kind=goalsVisible?'목표':'작업';
   const total=model.tasks.filter(t=>goalsVisible?(t.kind==='goal'):(t.kind!=='goal')).length;
@@ -389,16 +488,18 @@ function initialize(raw,cached=false,first=false) {
   for (const [label,n] of counts) {const card=el('div','stat');card.append(el('b',null,String(n)),el('span',null,label));$('counts').append(card);}
   fillOptions('area','모든 영역',[...new Set(model.tasks.map(t=>t.area))].sort(collator.compare).map(area=>[area,area]));
   fillOptions('status','모든 상태',Object.entries(statuses));
+  fillOptions('scope','모든 범위',Object.entries(scopeTypes));
   $('legend').replaceChildren(...Object.keys(statuses).map(badge));
   $('diagnostics').hidden=!model.diagnostics.length;
   $('warnings').replaceChildren(...model.diagnostics.map(issue=>el('li',null,issue)));
   if (first && selectedParam() && model.byId.has(selectedParam())) state.selected=selectedParam();
   if(state.selected && !model.byId.has(state.selected)) state.selected=null;
+  if(first&&state.selected&&state.view==='goals')for(const a of ancestors(model,state.selected))state.expanded.add(a.id);
   catalog.hidden=false;
   render();
 }
 for (const n of $('modes').querySelectorAll('button')) n.addEventListener('click',()=>{state.view=n.dataset.view;render();});
-for (const id of ['area','status','group','hide-done','only-path']) $(id).addEventListener('change',()=>{if(id==='group') state.hidden.clear();render();});
+for (const id of ['area','status','scope','group','hide-done','only-path']) $(id).addEventListener('change',()=>{if(id==='group') state.hidden.clear();render();});
 $('search').addEventListener('input',()=>render());
 $('zoom-out').addEventListener('click',()=>scale(Math.max(.4,Math.round((state.zoom-.15)*100)/100)));
 $('zoom-in').addEventListener('click',()=>scale(Math.min(1.75,Math.round((state.zoom+.15)*100)/100)));
@@ -422,13 +523,13 @@ window.addEventListener('hashchange',()=>{
   state.selected=model.byId.has(id)?id:null;
   if($('only-path').checked && state.view==='graph') render(); else renderSelection();
 });
-const controls=['area','status','group','search','hide-done','only-path'];
+const controls=['area','status','scope','group','search','hide-done','only-path'];
 const cacheKey = project => project ? legacyCacheKey+':'+project.id+':'+project.repository.toLowerCase() : legacyCacheKey;
 const getStored = key => {try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
 const setStored = (key,value) => {try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 function remember() {
   if(!activeProject||!model)return;
-  savedViews.set(activeProject,{...state,hidden:new Set(state.hidden),scroll:[viewport.scrollLeft,viewport.scrollTop],
+  savedViews.set(activeProject,{...state,hidden:new Set(state.hidden),expanded:new Set(state.expanded),collapsed:new Set(state.collapsed),scroll:[viewport.scrollLeft,viewport.scrollTop],
     inputs:controls.map(id=>($(id).type==='checkbox'?$(id).checked:$(id).value))});
 }
 function restoreView(id) {

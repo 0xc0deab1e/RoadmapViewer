@@ -1,3 +1,5 @@
+export const scopeTypes = Object.freeze({committed:'확정 범위',research:'기술·연구 후보',conditional:'조건부 도입',deferred:'유보·미결정',superseded:'대체·폐기'});
+const scopeOf = value => Object.hasOwn(scopeTypes,value) ? value : 'committed';
 export const statuses = Object.freeze({
   planned: '미착수', in_progress: '진행 중', in_review: '검수 중',
   done: '완료', on_hold: '보류', canceled: '취소', unknown: '미확인',
@@ -71,7 +73,21 @@ export function normalize(snapshot) {
       : (t.waitingFor.length || unresolved.has(t.id) || t.readiness === 'blocked') ? 'blocked' : t.externalWaiting.length || t.readiness === 'conditional' ? 'conditional' : 'ready';
     t.links = list(t.links).filter(x => x && typeof x.label === 'string' && typeof x.url === 'string');
   }
-  return { ...snapshot, tasks, byId, next, depth, unresolved, diagnostics: [...new Set(diagnostics)] };
+  const children=new Map(), contributions=new Map();
+  function add(index,key,task) {
+    if (!key) return;
+    if (!index.has(key)) index.set(key,[]);
+    index.get(key).push(task);
+  }
+  for (const t of tasks) {
+    t.scopeType=scopeOf(t.scopeType);
+    t.scopeItems=list(t.scopeItems).filter(x=>typeof x?.title==='string'&&x.title.trim())
+      .map(x=>({...x,type:scopeOf(x.type)}));
+    add(children,t.parent,t);
+    if(t.kind!=='goal')for(const goal of t.relatedGoals)add(contributions,goal,t);
+  }
+  return { ...snapshot, tasks, byId, next, depth, unresolved, children, contributions,
+    diagnostics: [...new Set(diagnostics)] };
 }
 export function groupOf(task, model, mode) {
   if (mode === 'none') return '전체 작업';
@@ -83,13 +99,14 @@ export function groupOf(task, model, mode) {
   if (mode === 'series') return task.id.match(/^[A-Za-z]+(?=\d)/)?.[0].toUpperCase() ?? '계열 미지정';
   return task.area;
 }
-export function selectTasks(model, { query = '', area = '', status = '', hideDone = false, view = 'graph' } = {}) {
+export function selectTasks(model, { query = '', area = '', status = '', hideDone = false, scope = '', view = 'graph' } = {}) {
   const terms = query.trim().toLowerCase().split(/\s+/u).filter(Boolean);
   return model.tasks.filter(t => {
     if (view === 'goals' ? t.kind !== 'goal' : t.kind === 'goal') return false;
     if (area && t.area !== area || status && t.status !== status || hideDone && t.status === 'done') return false;
+    if (scope && t.scopeType !== scope && !(view==='goals' && t.scopeItems.some(x=>x.type===scope))) return false;
     if ((view === 'ready' || view === 'blocked' || view === 'conditional') && t.readiness !== view) return false;
-    const search = [t.id, t.title, t.area, '#' + t.issue, ...strings(t.purpose), ...t.externalConditions.map(c=>c.description), ...strings(t.achievement?.evidence)].join(' ').toLowerCase();
+    const search = [t.id, t.title, t.area, '#' + t.issue, ...strings(t.purpose), ...t.externalConditions.map(c=>c.description), ...strings(t.achievement?.evidence), ...t.scopeItems.flatMap(x=>[x.title,...strings(x.note)])].join(' ').toLowerCase();
     return terms.every(q => search.includes(q));
   });
 }
@@ -109,4 +126,30 @@ export function normalizeIndex(raw) {
   }
   if (!items.has(raw.defaultProject)) throw new Error('기본 프로젝트가 없습니다.');
   return {items, defaultProject:raw.defaultProject};
+}
+
+// Containment and cross-goal contribution are not prerequisites. Traversal is bounded by
+// the snapshot's IDs, even when an old or malformed snapshot contains a hierarchy cycle.
+export function goalWork(model,id,deep=false) {
+  const result=new Map(), visited=new Set(), stack=[id];
+  while(stack.length) {
+    const parent=stack.pop();
+    if(visited.has(parent))continue;
+    visited.add(parent);
+    for(const item of model.contributions.get(parent)??[])result.set(item.id,item);
+    for(const child of model.children.get(parent)??[]) {
+      if(child.kind!=='goal')result.set(child.id,child);
+      if(deep)stack.push(child.id);
+    }
+  }
+  return [...result.values()];
+}
+export function ancestors(model,id) {
+  const result=[], seen=new Set([id]);
+  for(let t=model.byId.get(id);t?.parent&&!seen.has(t.parent);t=model.byId.get(t.parent)) {
+    seen.add(t.parent);
+    const parent=model.byId.get(t.parent);
+    if(parent)result.push(parent);
+  }
+  return result;
 }

@@ -47,3 +47,11 @@
 `planned` 작업에 한해 선행 완료 및 모든 외부 조건 충족이면 `ready`, 선행 완료 후 외부 조건만 남으면 `conditional`, 선행 미완료나 관계 무결성 문제가 있으면 `blocked`다. 양쪽 사유는 동시에 보존한다. 목표·진행 중·보류·미확인·종료 작업은 `n_a`이다.
 
 `projects.json`은 프로젝트의 ID, 공개 저장소, 상대 스냅샷 경로와 성공 시점, 수집 상태(`ok/stale/error`)를 가진다. 각 `data/<id>.json`에는 `schemaVersion:1`, `repository`, `generatedAt`, `tasks`, `diagnostics`가 있다. 공개 작업 행에는 Issue 번호·URL, `readiness`, `blockingPrerequisites`가 추가된다. 이전 주소 `roadmap.json`도 기본 프로젝트로 제공한다. 동일 ID라도 프로젝트가 다르면 별개다. 본문 전체, 댓글, 작성자나 인증 자료는 수집 결과에 넣지 않는다.
+
+## 프로젝트 범위의 성격
+
+기존 v1 마커에 선택 필드 `scopeType`을 둘 수 있다. 생략하면 `committed`다. 다른 값은 `research`(실험·연구 후보), `conditional`(필요 또는 전제 발생 시 검토), `deferred`(현시점 유보·미결정), `superseded`(명시적으로 대체되거나 종료된 범위)다. 문서의 축약이나 기존 작업 미발견만으로 `superseded`로 바꾸지 않는다.
+
+목표의 `scopeItems`는 독립 Issue로 관리할 필요가 없는 명세·후보를 함께 보여주는 목록이다. 각 행에는 고유한 `title`, 해당 행의 `type`, `state`(`unmet`, `partial`, `achieved`, `needs_verification`), 근거·적용 한계·조건을 담은 `note`를 넣는다. 행의 달성 상태는 명시한 실험 범위에만 적용한다. 예를 들어 합성 성능 실험이 완료됐다고 생산 실행 경로에 적용했다는 뜻은 아니다. `scopeItems`는 작업이나 외부 착수 조건이 아니며 개수·상태로 상위 목표 달성이나 작업 착수를 계산하지 않는다.
+
+목표 계층은 임의 깊이를 허용한다. 작업은 `parent`로 주 기여 목표에 두고 `relatedGoals`로 부 기여 목표를 연결한다. 선행 작업 관계와 외부 조건은 그대로 유지한다. 대체 범위를 기록했다는 이유로 새 실행 작업이나 대기열 항목을 만들지 않는다.

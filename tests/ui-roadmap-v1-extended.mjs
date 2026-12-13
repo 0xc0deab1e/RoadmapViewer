@@ -7,6 +7,9 @@ const {chromium}=await import(pw);
 const task=(id,title,status,dependsOn=[],extra={})=>({id,title,status,dependsOn,area:'engine',...extra});
 const alphaInitial=[task('G','100번 실게임 목표','in_progress',[],{kind:'goal',acceptance:['독립 목표 기준'],
   achievement:{state:'partial',evidence:'현재 관측 두 건',unmet:['실게임 재검증']}}),
+task('G2','탐색 기술', 'in_progress',[],{kind:'goal',parent:'G'}),
+task('G3','연구 기법', 'in_progress',[],{kind:'goal',parent:'G2',scopeType:'research',scopeItems:[{title:'MCTS',type:'research',state:'needs_verification',note:'연구만 검토'}]}),
+task('HIST','기존 탐색 연구 구현','done',[],{parent:'G3'}),
 task('X','알파 구현','done',[],{parent:'G'}),
 task('Y','외부 조건 검증','planned',['X'],{parent:'G',externalConditions:[{id:'obs',kind:'observation',description:'실제 화면 기록',state:'unmet'}]}),
 task('Z','동시 차단 검증','planned',['Y'],{parent:'G',externalConditions:[{id:'input',kind:'user_input',description:'첨부 파일 입력',state:'unknown'}]})];
@@ -43,6 +46,24 @@ try{
   const tree=page.locator('#goal-tree');
   await tree.getByText('부분 달성',{exact:true}).waitFor();
   await tree.getByText('실게임 재검증',{exact:true}).waitFor();
+  assert.equal(await tree.getByText('G2 · 탐색 기술',{exact:true}).count(),0);
+  assert.equal(await tree.getByText('기존 탐색 연구 구현',{exact:false}).count(),0);
+  await tree.getByRole('button',{name:'100번 실게임 목표 하위 목표'}).click();
+  await tree.getByRole('button',{name:'탐색 기술 하위 목표'}).click();
+  await tree.getByRole('button',{name:'G3 · 연구 기법',exact:true}).click();
+  await page.locator('#detail').getByText('MCTS',{exact:true}).waitFor();
+  await page.locator('#scope').selectOption('research');
+  await tree.getByRole('button',{name:'G3 · 연구 기법',exact:true}).waitFor();
+  await page.locator('#scope').selectOption('');
+  await tree.locator('.goal-card').filter({has:page.getByRole('button',{name:'G3 · 연구 기법',exact:true})})
+    .last().getByText('기여 작업 1개',{exact:true}).click();
+  await tree.getByRole('button',{name:'HIST · 기존 탐색 연구 구현'}).click();
+  await page.locator('#detail').getByRole('button',{name:'의존 관계에서 보기'}).click();
+  await page.locator('#graph [data-task="HIST"]').waitFor();
+  await page.locator('#detail').getByRole('button',{name:'상위 목표에서 보기'}).click();
+  await tree.getByRole('button',{name:'G3 · 연구 기법',exact:true}).waitFor();
+  await tree.getByRole('button',{name:'탐색 기술 하위 목표'}).click();
+
   await page.getByRole('button',{name:'조건부 착수',exact:true}).click();
   await page.locator('#listing [data-task=Y]').getByText('실제 화면 기록',{exact:true}).waitFor();
   await page.getByRole('button',{name:'선행 작업 대기',exact:true}).click();

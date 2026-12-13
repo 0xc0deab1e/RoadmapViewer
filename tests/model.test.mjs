@@ -26,3 +26,19 @@ test('supports queue, area, status and issue search without treating done as rea
   assert.deepEqual(selectTasks(model,{area:'Engine',status:'done',hideDone:true}),[]);
   assert.throws(()=>normalize({repository:'a/b',tasks:[],schemaVersion:2}),/지원하지 않는/);
 });
+
+test('arbitrary goal depth, nested scope filtering, and contribution deduplication', async () => {
+  const {goalWork,ancestors}=await import('../site/model.mjs');
+  const snapshot={schemaVersion:1,repository:'sample/roadmap',tasks:[
+    {id:'R',title:'Root',kind:'goal',status:'in_progress'},
+    {id:'S',title:'Search',kind:'goal',parent:'R',status:'in_progress'},
+    {id:'T',title:'Algorithms',kind:'goal',parent:'S',status:'in_progress',
+      scopeItems:[{title:'MCTS',type:'research',state:'needs_verification',note:'Candidate, not a requirement'}]},
+    {id:'A',title:'Implementation',kind:'task',parent:'T',status:'planned',relatedGoals:['R']},
+    {id:'B',title:'Evidence',kind:'task',parent:'A',status:'done'}]};
+  const model=normalize(snapshot);
+  assert.deepEqual(ancestors(model,'B').map(x=>x.id),['A','T','S','R']);
+  assert.deepEqual(goalWork(model,'R').map(x=>x.id),['A']);
+  assert.deepEqual(goalWork(model,'R',true).map(x=>x.id).sort(),['A','B']);
+  assert.deepEqual(selectTasks(model,{view:'goals',scope:'research',query:'MCTS'}).map(x=>x.id),['T']);
+});
