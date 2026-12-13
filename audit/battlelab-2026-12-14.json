@@ -1,0 +1,2301 @@
+{
+  "summary": {
+    "main": 314,
+    "commitRefs": 40,
+    "prRefs": 153,
+    "badCommit": [],
+    "nonReach": [
+      179,
+      24,
+      25,
+      37,
+      83,
+      90,
+      78,
+      80
+    ],
+    "issues": 145,
+    "goals": 7,
+    "work": 138,
+    "originalEdges": 196,
+    "retained": 161,
+    "removed": 35,
+    "added": 13,
+    "acceptanceRewritten": 123,
+    "statusChanges": 0,
+    "patchCount": 133
+  },
+  "edgeDecisions": [
+    {
+      "id": "A2.1",
+      "dep": "D17",
+      "decision": "remove_history",
+      "reason": "#177 updates D17 regressions, but the added named tri-state diagnostics are based on A1/A2, not the D17 empirical report."
+    },
+    {
+      "id": "A4",
+      "dep": "D17",
+      "decision": "retain",
+      "reason": "#182 benchmarks the actual registered D17 fixtures (as well as D16 and the synthetic coin); dependency applies to reproducing this specific recorded benchmark."
+    },
+    {
+      "id": "A4.1",
+      "dep": "A3.1",
+      "decision": "retain",
+      "reason": "#193 explicitly stacks both #191 and #192; benchmarks call both independent Runtime operations rather than only using the gear result."
+    },
+    {
+      "id": "A5",
+      "dep": "D24",
+      "decision": "retain",
+      "reason": "#192 embeds D24's synthetic request/response as a concrete required acceptance fixture; implementation contract depends separately on A3.1."
+    },
+    {
+      "id": "A6",
+      "dep": "A5",
+      "decision": "retain",
+      "reason": "#213 explicitly reuses A3.1/A5 Seed/Exact evaluation contracts."
+    },
+    {
+      "id": "C1",
+      "dep": "L-CHAIN",
+      "decision": "retain",
+      "reason": "AP/CP application uses existing team CP resource and engine transitions; opt-in does not mean the underlying CP support is optional."
+    },
+    {
+      "id": "C3",
+      "dep": "L-WG",
+      "decision": "retain",
+      "reason": "WG bonus and normalized break application use existing explicit WG handling."
+    },
+    {
+      "id": "C4",
+      "dep": "L-DAMAGE",
+      "decision": "retain",
+      "reason": "Dynamic patches compose existing damage policy properties and property defaults."
+    },
+    {
+      "id": "C4",
+      "dep": "L-REACTION",
+      "decision": "retain",
+      "reason": "#137 composes existing suppressions with damage policy properties; preserve independent triggered-reaction limits."
+    },
+    {
+      "id": "C5",
+      "dep": "C3.1",
+      "decision": "retain",
+      "reason": "#141 explicitly reuses common Trigger-plan-style composition and rank handling; independent WG handling also relies on existing C2/C3/C4 behaviors."
+    },
+    {
+      "id": "C7.1",
+      "dep": "L-WG",
+      "decision": "retain",
+      "reason": "Active Break distinguishes WG depletion from an active break window."
+    },
+    {
+      "id": "C7.2",
+      "dep": "L-ACTION",
+      "decision": "unverified",
+      "reason": "Existing skill model prerequisite is real, but this historical grouped action item is not the explicit dynamic-slot contract consumed by #151."
+    },
+    {
+      "id": "C8.1",
+      "dep": "L-ACTION",
+      "decision": "unverified",
+      "reason": "#153 uses the existing DSL filtered selectors and target-count/fallback, not a demonstrated dependency on the grouped silence/taunt deliverable."
+    },
+    {
+      "id": "C8.2",
+      "dep": "C3.1",
+      "decision": "retain",
+      "reason": "#154 closes scenario dependency graph for selectively authoring shared equipment docs along with rules and opener."
+    },
+    {
+      "id": "C8.3",
+      "dep": "P3",
+      "decision": "retain",
+      "reason": "#158 adds modifiers through existing per-mille damage_rate calculation."
+    },
+    {
+      "id": "D0",
+      "dep": "L-ROSTER-801",
+      "decision": "retain",
+      "reason": "#130 audits and patches the 132 registered definitions under GV 1.11.801."
+    },
+    {
+      "id": "D1",
+      "dep": "D0",
+      "decision": "remove_history",
+      "reason": "D1 addresses resource effects under C1; #130 explicitly did not change WG, CP or chain. D0 scope is independent."
+    },
+    {
+      "id": "D2",
+      "dep": "D1",
+      "decision": "retain",
+      "reason": "#135 names C2 and D1 as dependencies and preserves verified AP/CP and WG behaviors."
+    },
+    {
+      "id": "D3",
+      "dep": "C3.1",
+      "decision": "retain",
+      "reason": "Common EquipmentDefinition and explicit dependencies use shared equipment composition."
+    },
+    {
+      "id": "D4",
+      "dep": "L-ROSTER-801",
+      "decision": "retain",
+      "reason": "#140's 132-unit audit expects the fixed registered roster and C4 policy support."
+    },
+    {
+      "id": "D4.1",
+      "dep": "D4",
+      "decision": "retain",
+      "reason": "#142 directly consumes the policy/composition contracts in restored separate polar/night clips and retains D4's reaction policy."
+    },
+    {
+      "id": "D4.1",
+      "dep": "P2",
+      "decision": "unverified",
+      "reason": "Audit includes external model/animation/Hit references, but a dependency on the earlier converter deliverable is not established by scope."
+    },
+    {
+      "id": "D5",
+      "dep": "D1",
+      "decision": "retain",
+      "reason": "#144 expands prior D1 resource mapping without replacing its ordinary-vs-automatic distinction."
+    },
+    {
+      "id": "D6",
+      "dep": "D5",
+      "decision": "retain",
+      "reason": "#145 validates D5 AP/observed CP in combined selected configuration; separate from C6 lifecycle."
+    },
+    {
+      "id": "D7",
+      "dep": "D0",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D7",
+      "dep": "D1",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D7",
+      "dep": "D2",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D7",
+      "dep": "D3",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D7",
+      "dep": "D4",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D7",
+      "dep": "D5",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D7",
+      "dep": "D6",
+      "decision": "retain",
+      "reason": "D7 consolidates D0–D6 audit artifacts as direct input; dependency is on source evidence, not chronology."
+    },
+    {
+      "id": "D9",
+      "dep": "D8",
+      "decision": "retain",
+      "reason": "#152 defines C7 handoff targets that #155 evaluates in content; D9 scope explicitly consumes this shortlist."
+    },
+    {
+      "id": "D10",
+      "dep": "C3",
+      "decision": "retain",
+      "reason": "#156 compares explicit equipment rank versus legacy alias under ranked equipment DSL."
+    },
+    {
+      "id": "D11.1",
+      "dep": "D2",
+      "decision": "retain",
+      "reason": "#159 updates hidden chain-role definitions introduced in D2."
+    },
+    {
+      "id": "D11.2",
+      "dep": "C8.2",
+      "decision": "retain",
+      "reason": "#157 documents and verifies explicit shared document resolution from C8.2."
+    },
+    {
+      "id": "D11.3",
+      "dep": "D9",
+      "decision": "retain",
+      "reason": "#164 replaces D9's 119 local Find Weakness terms under inherited role behavior."
+    },
+    {
+      "id": "D12",
+      "dep": "D10",
+      "decision": "retain",
+      "reason": "#160 audits remaining dedicated-equipment exceptions left by D10; does not rewrite mapped regular cases."
+    },
+    {
+      "id": "D13",
+      "dep": "D12",
+      "decision": "retain",
+      "reason": "#169 resolves six D12 deferred static-equipment mismatches; Pesketh branch scope remains separate."
+    },
+    {
+      "id": "D13",
+      "dep": "D11.1",
+      "decision": "retain",
+      "reason": "#162 directly exercises marked-target redirection from D11.1 when verifying Pesketh +10 equivalence."
+    },
+    {
+      "id": "D14",
+      "dep": "D11.3",
+      "decision": "remove_history",
+      "reason": "#166 reuses the C8.3 modifier contract with Notia and distinct EE definitions, not the D11.3 Find Weakness content."
+    },
+    {
+      "id": "D14",
+      "dep": "D11.4",
+      "decision": "remove_history",
+      "reason": "Other prior equipment-damage applications are precedent, not an input of #166's distinct characters."
+    },
+    {
+      "id": "D15",
+      "dep": "D14",
+      "decision": "remove_history",
+      "reason": "#166 identified Fortuna as pending, but #170 applies the pre-existing C8.3 mechanism and preserves D11.4 Ember team-boss behavior; D14 changes on Notia are independent."
+    },
+    {
+      "id": "D17",
+      "dep": "D16",
+      "decision": "retain",
+      "reason": "#172 exercises real registered D16 lineup cases in the specified scenario validation."
+    },
+    {
+      "id": "D18",
+      "dep": "D16",
+      "decision": "remove_history",
+      "reason": "#174 registers independent Cases, not a required input from D16 suite for that independent work."
+    },
+    {
+      "id": "D19",
+      "dep": "D7",
+      "decision": "retain",
+      "reason": "#173 compares unresolved contracts against the D7 integrated registry."
+    },
+    {
+      "id": "D19",
+      "dep": "D15",
+      "decision": "retain",
+      "reason": "Documents the still-unimplemented team HP/speed behaviors after D15 and reproduces relevant fixtures; D15 is specific audit evidence."
+    },
+    {
+      "id": "D21",
+      "dep": "D18",
+      "decision": "retain",
+      "reason": "#183 directly uses D18 lineups and also the registered D16 definitions."
+    },
+    {
+      "id": "D22",
+      "dep": "D20",
+      "decision": "remove_history",
+      "reason": "UX inquiry #187 traces existing declarative Runtime, not D20 validation deliverables."
+    },
+    {
+      "id": "D22",
+      "dep": "D21",
+      "decision": "remove_history",
+      "reason": "#187 uses existing Native inverse APIs, not D21's validation write-up or authored tests."
+    },
+    {
+      "id": "D23",
+      "dep": "D22",
+      "decision": "retain",
+      "reason": "#187 explicitly hands the specific UI requirements to D23; keep as scope specification input."
+    },
+    {
+      "id": "D23",
+      "dep": "A2.3",
+      "decision": "retain",
+      "reason": "Initial #188 deliberately did not support stack metrics, but task also covers separate follow-up PR #190 that depends on A2.3."
+    },
+    {
+      "id": "D24",
+      "dep": "D18",
+      "decision": "retain",
+      "reason": "#186 executes actual D18 Santa/Delta lineup boundary setups using synthetic inventory."
+    },
+    {
+      "id": "D25",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "#185 compares existing public-format and Import behavior; original project spec is intent, not a technical predecessor."
+    },
+    {
+      "id": "D26",
+      "dep": "D23",
+      "decision": "retain",
+      "reason": "#194 connects stat inversion to the builder's preexisting goal analysis."
+    },
+    {
+      "id": "D29",
+      "dep": "A5",
+      "decision": "retain",
+      "reason": "#203 calls actual A5 optimize_gear and includeInventory Runtime."
+    },
+    {
+      "id": "D30",
+      "dep": "D23",
+      "decision": "retain",
+      "reason": "#205 extends goal composition and explanation in D23 goal UI."
+    },
+    {
+      "id": "D30",
+      "dep": "D26",
+      "decision": "retain",
+      "reason": "#205 passes shared goals/constraints/depth to the D26 inverse search UI."
+    },
+    {
+      "id": "D31",
+      "dep": "D28",
+      "decision": "retain",
+      "reason": "#204 persists actual D28 comparison artifacts, not merely adjacent work."
+    },
+    {
+      "id": "D32",
+      "dep": "D31",
+      "decision": "retain",
+      "reason": "#207 extends D31 IndexedDB workspace with optional S2 storage using the same interface."
+    },
+    {
+      "id": "D33",
+      "dep": "S3",
+      "decision": "retain",
+      "reason": "#214 connects the actual common browser/server execution client introduced by #212."
+    },
+    {
+      "id": "D36",
+      "dep": "D30",
+      "decision": "retain",
+      "reason": "#211 round-trips and shares existing AST/goal and constraint editor rather than replacing it."
+    },
+    {
+      "id": "D37",
+      "dep": "D36",
+      "decision": "retain",
+      "reason": "#215 explicitly reuses D36 text goal input when applying goals."
+    },
+    {
+      "id": "D38",
+      "dep": "D37",
+      "decision": "remove_history",
+      "reason": "D37 is one previous supported user flow; design #216 does not require the D37 implementation specifically to exist before all design can begin."
+    },
+    {
+      "id": "D39",
+      "dep": "D38",
+      "decision": "retain",
+      "reason": "#217 uses approved D38 UX design as requirement."
+    },
+    {
+      "id": "D40",
+      "dep": "D38",
+      "decision": "retain",
+      "reason": "#218 implements D38 candidate-space and preset design."
+    },
+    {
+      "id": "D41",
+      "dep": "D38",
+      "decision": "retain",
+      "reason": "#221 implements explicit D38 experiment workflow and input controls."
+    },
+    {
+      "id": "D42",
+      "dep": "D38",
+      "decision": "remove_transitive",
+      "reason": "The actual five prerequisite feature branches each already depend on D38; #222 integration does not need a duplicate arc to their shared design."
+    },
+    {
+      "id": "D43",
+      "dep": "D38",
+      "decision": "retain",
+      "reason": "#220 implements D38 account and roster card design."
+    },
+    {
+      "id": "D44",
+      "dep": "D29",
+      "decision": "retain",
+      "reason": "#219 preserves the existing owned-equipment candidate editing/evaluation flow."
+    },
+    {
+      "id": "D44",
+      "dep": "D37",
+      "decision": "retain",
+      "reason": "#219 extends the existing party candidate configuration callbacks."
+    },
+    {
+      "id": "D44",
+      "dep": "D38",
+      "decision": "retain",
+      "reason": "#219 explicitly says it is D38-based but independent of D39–D43."
+    },
+    {
+      "id": "E-ENGINE-CORE",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Initial requirements/architecture are evidence and goals, not a software task that the scheduling code imports."
+    },
+    {
+      "id": "E-IMPORT",
+      "dep": "E-WEB",
+      "decision": "retain",
+      "reason": "Early delivery scope is Web form connection and preserving the assembled stats, not separate normalization alone."
+    },
+    {
+      "id": "E-LIBRARY",
+      "dep": "E-SCENARIOS",
+      "decision": "retain",
+      "reason": "Compilation/verification of registered definitions and scenarios needs the playable scenario contract."
+    },
+    {
+      "id": "E-SEARCH",
+      "dep": "E-SCENARIOS",
+      "decision": "retain",
+      "reason": "Search consumes legal actions and advances scenario state."
+    },
+    {
+      "id": "E-VERIFICATION",
+      "dep": "E-SCENARIOS",
+      "decision": "retain",
+      "reason": "Transition properties and fixtures exercise actual scenario scope."
+    },
+    {
+      "id": "E-WASM",
+      "dep": "E-SCENARIOS",
+      "decision": "retain",
+      "reason": "WASM Runtime exposes existing battle commands and scenarios, not a different engine."
+    },
+    {
+      "id": "L-ACTION",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Initial specification does not implement the engine contracts used by #19–37."
+    },
+    {
+      "id": "L-AFFINITY",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "Attack element override is consumed by the explicit integer damage policy and attack contact."
+    },
+    {
+      "id": "L-AUDIT",
+      "dep": "L-ROSTER",
+      "decision": "retain",
+      "reason": "Audits require the registered starting roster and authored observations."
+    },
+    {
+      "id": "L-BOUNDARY",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "#112 tests unquantified vs additive zero and integer settlement semantics."
+    },
+    {
+      "id": "L-CHAIN",
+      "dep": "L-ACTION",
+      "decision": "retain",
+      "reason": "Chain participants are explicit selected/reserved actions and reuse action legality and resolution."
+    },
+    {
+      "id": "L-CONDITIONS",
+      "dep": "L-BOUNDARY",
+      "decision": "retain",
+      "reason": "#129 uses distinct observed/unobserved and missing numeric damage boundary behavior."
+    },
+    {
+      "id": "L-CONTACT",
+      "dep": "L-ACTION",
+      "decision": "retain",
+      "reason": "Explicit hit/contact follows actual selected/automatic resolved action semantics."
+    },
+    {
+      "id": "L-DAMAGE",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "The grouped damage settlement extensions are exercises/changes of the underlying opt-in numeric damage contract."
+    },
+    {
+      "id": "L-QUANT",
+      "dep": "L-ROSTER",
+      "decision": "retain",
+      "reason": "Initial quantified attack additions extend registered characters, not a standalone dataset."
+    },
+    {
+      "id": "L-QUANT",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "Quantified skills use integer formula."
+    },
+    {
+      "id": "L-REACTION",
+      "dep": "L-STATUS",
+      "decision": "retain",
+      "reason": "Existing status/debuff instancing supports source-aware DoT and reaction conditions in that grouped scope."
+    },
+    {
+      "id": "L-REACTION",
+      "dep": "P3",
+      "decision": "retain",
+      "reason": "Grouped support includes periodic damage arithmetic and rounding in P3."
+    },
+    {
+      "id": "L-ROADMAP",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Roadmap edits refer to project spec, but spec creation is not a technical dependency to actionable docs work."
+    },
+    {
+      "id": "L-ROSTER",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Original project spec documents intent, no runtime/compilation artifact."
+    },
+    {
+      "id": "L-ROSTER-801",
+      "dep": "L-ROSTER",
+      "decision": "retain",
+      "reason": "Root roster is incrementally extended to 132 in the imported fixed GV snapshot."
+    },
+    {
+      "id": "L-ROSTER-801",
+      "dep": "P2",
+      "decision": "retain",
+      "reason": "Fixed external attack coefficients use the converter boundary and advice."
+    },
+    {
+      "id": "L-ROSTER-801",
+      "dep": "L-AFFINITY",
+      "decision": "retain",
+      "reason": "Midnight Rush Skadi registration depends on forced advantage behavior; #119 connected to that character scope."
+    },
+    {
+      "id": "L-STATUS",
+      "dep": "L-ACTION",
+      "decision": "retain",
+      "reason": "Status timing and source depend on execution action contract."
+    },
+    {
+      "id": "L-WG",
+      "dep": "P0",
+      "decision": "unverified",
+      "reason": "WG/Break is independent of integer HP damage where contacts and data boundaries are explicit; a strict dependency for WG work is unsupported."
+    },
+    {
+      "id": "O1",
+      "dep": "CI",
+      "decision": "retain",
+      "reason": "CI wait helper requires actual GitHub run/check conventions it observes."
+    },
+    {
+      "id": "O3",
+      "dep": "O2",
+      "decision": "retain",
+      "reason": "#176's scope applies workflow improvements measured with O2."
+    },
+    {
+      "id": "O4",
+      "dep": "O3",
+      "decision": "retain",
+      "reason": "#180 only defines a comparison procedure for adopting O3; no claim that study outcome measured improvement."
+    },
+    {
+      "id": "P0",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Design spec is provenance, not exact numeric formula implementation."
+    },
+    {
+      "id": "P2",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Initial project spec recommends extraction; actual converter source process is independent."
+    },
+    {
+      "id": "P3",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "Conditional/periodic damage expands the existing integer damage formula."
+    },
+    {
+      "id": "S1",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Initial design provides boundaries; implementation #202 exposes existing Runtime."
+    },
+    {
+      "id": "S2",
+      "dep": "S1",
+      "decision": "retain",
+      "reason": "#206 names S1 first and adds persistence atop its API."
+    },
+    {
+      "id": "S3",
+      "dep": "S1",
+      "decision": "retain",
+      "reason": "#212 consumes S1 endpoint/session/allowlist; D32 separately supplies loopback dev proxy reused in integration."
+    },
+    {
+      "id": "CI",
+      "dep": "BASE",
+      "decision": "remove_history",
+      "reason": "Initial architecture docs are historical, not an executable CI prerequisite."
+    },
+    {
+      "id": "BL-CHAIN",
+      "dep": "D2",
+      "decision": "remove_transitive",
+      "reason": "D6 directly depends on D2 and consolidates documented remaining chain mode/clip boundary."
+    },
+    {
+      "id": "BL-DAMAGE-CAP",
+      "dep": "D19",
+      "decision": "remove_history",
+      "reason": "D19 documents this missing behavior; observe the gameplay boundary regardless of documentation task's completion."
+    },
+    {
+      "id": "BL-DAMAGE-CAP",
+      "dep": "C5",
+      "decision": "unverified",
+      "reason": "No evidence C5 common AP/CP/WG proc is a prerequisite for deciding the target damage-cap action boundary."
+    },
+    {
+      "id": "BL-DAMAGE-CAP",
+      "dep": "C6",
+      "decision": "unverified",
+      "reason": "Chain observation may use C6, but no documented requirement for the live observation itself; gate on actual measurements."
+    },
+    {
+      "id": "BL-MARK",
+      "dep": "D19",
+      "decision": "remove_history",
+      "reason": "The audit/reproduction is source evidence, not a prerequisite on obtaining actual marked priority/consumption evidence."
+    },
+    {
+      "id": "BL-PROFILE",
+      "dep": "D6",
+      "decision": "retain",
+      "reason": "Automatic supply needs proven explicit chain opener definition from D6."
+    },
+    {
+      "id": "BL-REACTION",
+      "dep": "D7",
+      "decision": "remove_history",
+      "reason": "Consolidated registry labels remaining work, but the uncertainty is an external observation, not work blocked by D7 report."
+    },
+    {
+      "id": "BL-STATUS",
+      "dep": "D19",
+      "decision": "remove_history",
+      "reason": "D19 describes observations; no executable relation to obtaining actual source evidence."
+    },
+    {
+      "id": "BL-TALISMAN",
+      "dep": "D19",
+      "decision": "remove_history",
+      "reason": "D19 scopes the unknown timing and stacking. It is evidence not a predecessor for checking the actual trigger."
+    },
+    {
+      "id": "BL-TEAM-RATE",
+      "dep": "D19",
+      "decision": "remove_history",
+      "reason": "D19 identifies owner-death behavior; actual verification is external and does not depend on the report."
+    },
+    {
+      "id": "DATA-SNAPSHOT",
+      "dep": "D25",
+      "decision": "remove_history",
+      "reason": "Local compatibility investigation informs this possible feature; the release gate is confirmed supported policy and source format, not investigation task status."
+    },
+    {
+      "id": "DATA-SNAPSHOT",
+      "dep": "D35",
+      "decision": "remove_history",
+      "reason": "Static snapshot diff concerns separately versioned shared data, not a prerequisite for safe account data collection."
+    },
+    {
+      "id": "INFRA-SCALE",
+      "dep": "S2",
+      "decision": "retain",
+      "reason": "Current optional hosted storage/long job candidate retains S2 persistence base."
+    },
+    {
+      "id": "OBS-DAMAGE",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "The experimental baseline compares the current numeric damage model against actual observations."
+    },
+    {
+      "id": "OBS-DAMAGE",
+      "dep": "P1",
+      "decision": "retain",
+      "reason": "Candidate comparison includes damage settlement and hit granularity of actual multi-hit attacks."
+    },
+    {
+      "id": "OBS-GAUGE",
+      "dep": "D27",
+      "decision": "retain",
+      "reason": "The proposed real test follows experiment definitions and controls specified in D27 #200."
+    },
+    {
+      "id": "RUNTIME-COST",
+      "dep": "A4.1",
+      "decision": "retain",
+      "reason": "Scope is separating previously combined hot-path costs using A4.1 structure."
+    },
+    {
+      "id": "A1",
+      "dep": "L-CONDITIONS",
+      "decision": "retain",
+      "reason": "PR #167 adds Nth event ranges and checkpoint conditions to the existing declarative condition model (PR #129)."
+    },
+    {
+      "id": "A2",
+      "dep": "A1",
+      "decision": "retain",
+      "reason": "The failure reports project measured condition truth and checkpoint evidence from A1."
+    },
+    {
+      "id": "A2.1",
+      "dep": "A2",
+      "decision": "retain",
+      "reason": "#177 preserves tri-state evidence through the A2 diagnostic/report projection."
+    },
+    {
+      "id": "A2.2",
+      "dep": "A2.1",
+      "decision": "retain",
+      "reason": "#178 exposes already implemented named tri-state diagnostic and excluded/unknown mass through Runtime."
+    },
+    {
+      "id": "A2.3",
+      "dep": "A2.2",
+      "decision": "retain",
+      "reason": "#179 and #189 extend the A2.2 Runtime AST with status instance/stack/internal value expressions."
+    },
+    {
+      "id": "A3",
+      "dep": "A1",
+      "decision": "retain",
+      "reason": "#181 builds search goal evaluation on the same typed declarative predicates."
+    },
+    {
+      "id": "A3.1",
+      "dep": "A3",
+      "decision": "retain",
+      "reason": "#191 adds a Runtime bridge to the actual Native inverse grid, not another solver."
+    },
+    {
+      "id": "A3.1",
+      "dep": "A2.2",
+      "decision": "retain",
+      "reason": "#191 uses the Runtime AST/policy API contracts shared by inverse search."
+    },
+    {
+      "id": "A4.1",
+      "dep": "A4",
+      "decision": "retain",
+      "reason": "#193 extends the A4 measurement harness and includes comparison to its original case."
+    },
+    {
+      "id": "A4.1",
+      "dep": "A5",
+      "decision": "retain",
+      "reason": "#193 explicitly names #192 and benchmarks the optimize_gear operation."
+    },
+    {
+      "id": "A5",
+      "dep": "A3.1",
+      "decision": "retain",
+      "reason": "#192 expressly requests merging #191 first and reuses its Runtime/policy tools."
+    },
+    {
+      "id": "BL-CHAIN",
+      "dep": "D6",
+      "decision": "retain",
+      "reason": "Follow-up correctness cases reuse the current opt-in D6 opener and chain-finish behavior as the baseline."
+    },
+    {
+      "id": "BL-MARK",
+      "dep": "D11.1",
+      "decision": "retain",
+      "reason": "Tests to distinguish one and several marked target cases use the currently bounded marked-target rules."
+    },
+    {
+      "id": "BL-PROFILE",
+      "dep": "D11.2",
+      "decision": "retain",
+      "reason": "New supply mode would reuse and preserve the existing explicit shared-document supply contract."
+    },
+    {
+      "id": "BL-REACTION",
+      "dep": "C4",
+      "decision": "retain",
+      "reason": "Proposed support must preserve current attack policy composition and is tested against the existing C4 boundary."
+    },
+    {
+      "id": "BL-RESOURCE",
+      "dep": "D5",
+      "decision": "retain",
+      "reason": "Experiments compare existing opt-in class/team resource and parent-action WG cases against actual live timing."
+    },
+    {
+      "id": "BL-RESOURCE",
+      "dep": "D9",
+      "decision": "remove_history",
+      "reason": "D9 is a different Break/slot/advantage content slice; its completion does not enable measuring AP/CP/WG grant units."
+    },
+    {
+      "id": "BL-TALISMAN",
+      "dep": "C7.3",
+      "decision": "retain",
+      "reason": "Any source-backed selected advantage award would consume resolved-event affinity, not raw character element."
+    },
+    {
+      "id": "BL-TALISMAN",
+      "dep": "D11.4",
+      "decision": "retain",
+      "reason": "Any new team option must preserve existing modeled conditional equipment effects and avoid double stacking."
+    },
+    {
+      "id": "BL-TEAM-RATE",
+      "dep": "C8.3",
+      "decision": "retain",
+      "reason": "Hypotheses compare existing C8.3 owner/recipient modifier lifetime with the actual game."
+    },
+    {
+      "id": "C2",
+      "dep": "L-CHAIN",
+      "decision": "retain",
+      "reason": "#133 builds on earlier explicit scheduled chain order semantics."
+    },
+    {
+      "id": "C3.1",
+      "dep": "C3",
+      "decision": "retain",
+      "reason": "#136 composes shared equipment into explicit rank/effect rules introduced by C3."
+    },
+    {
+      "id": "C5",
+      "dep": "C1",
+      "decision": "retain",
+      "reason": "#141's actual automatic resource mutations reuse C1 AP/CP settlement."
+    },
+    {
+      "id": "C6",
+      "dep": "C2",
+      "decision": "retain",
+      "reason": "#143 adds global chain lifecycle and completion to existing C2 member ordering/async execution."
+    },
+    {
+      "id": "C7.3",
+      "dep": "L-AFFINITY",
+      "decision": "retain",
+      "reason": "Resolved damage-event affinity needs the actual damage resolver including forced advantage/overrides."
+    },
+    {
+      "id": "C8.3",
+      "dep": "C4",
+      "decision": "retain",
+      "reason": "#158 reads actual performer/target/options from the scoped damage request path."
+    },
+    {
+      "id": "C8.4",
+      "dep": "C7.1",
+      "decision": "retain",
+      "reason": "#161 validates exact active Break lifetime after recovery, death and restart provided by C7.1."
+    },
+    {
+      "id": "C8.4",
+      "dep": "C7.2",
+      "decision": "retain",
+      "reason": "#161 tests dynamic slot edge behavior provided by C7.2."
+    },
+    {
+      "id": "C8.5",
+      "dep": "C3.1",
+      "decision": "retain",
+      "reason": "#165 extends shared equipment/rank composition to stat families, not new general stat behavior."
+    },
+    {
+      "id": "D1",
+      "dep": "C1",
+      "decision": "retain",
+      "reason": "#132 explicitly applies C1 opt-in AP/CP resource semantics."
+    },
+    {
+      "id": "D2",
+      "dep": "C2",
+      "decision": "retain",
+      "reason": "#135 directly notes C2 and uses its hidden participation/action contract."
+    },
+    {
+      "id": "D2",
+      "dep": "L-ROSTER-801",
+      "decision": "retain",
+      "reason": "Applying 132 hidden participant definitions requires the exact registered roster."
+    },
+    {
+      "id": "D4",
+      "dep": "C4",
+      "decision": "retain",
+      "reason": "#140 applies C4 attribute-level policy to the existing 132 definitions."
+    },
+    {
+      "id": "D5",
+      "dep": "C5",
+      "decision": "retain",
+      "reason": "#144 uses common C5 resource Trigger and parent automatic-action WG correction."
+    },
+    {
+      "id": "D6",
+      "dep": "D2",
+      "decision": "retain",
+      "reason": "#145 extends the direct existing D2 132-character chain participation content."
+    },
+    {
+      "id": "D6",
+      "dep": "C6",
+      "decision": "retain",
+      "reason": "#145 implements five effects using C6 global chain-finish boundary and opener composition."
+    },
+    {
+      "id": "D7.1",
+      "dep": "D7",
+      "decision": "retain",
+      "reason": "Coverage tool directly consumes D7 registry structure; removal of fabricated observations does not remove that dependency."
+    },
+    {
+      "id": "D8",
+      "dep": "D7",
+      "decision": "retain",
+      "reason": "#152 audits D7's residual 155 entries and regenerates its 183-entry table."
+    },
+    {
+      "id": "D9",
+      "dep": "C7.1",
+      "decision": "retain",
+      "reason": "#155 packages active Break filters."
+    },
+    {
+      "id": "D9",
+      "dep": "C7.2",
+      "decision": "retain",
+      "reason": "#155 packages dynamic cooldown slot references."
+    },
+    {
+      "id": "D9",
+      "dep": "C7.3",
+      "decision": "retain",
+      "reason": "#155 packages resolved element advantage predicates."
+    },
+    {
+      "id": "D11.1",
+      "dep": "C8.1",
+      "decision": "retain",
+      "reason": "#159 uses C8.1 target selection/actual hit authored pattern."
+    },
+    {
+      "id": "D11.3",
+      "dep": "C8.3",
+      "decision": "retain",
+      "reason": "#164 migrates to the common C8.3 damage modifier."
+    },
+    {
+      "id": "D11.4",
+      "dep": "D3",
+      "decision": "retain",
+      "reason": "#163 modifies specific existing gear and shared talisman definitions registered by D3."
+    },
+    {
+      "id": "D11.4",
+      "dep": "C8.3",
+      "decision": "retain",
+      "reason": "#163 composes owner/team conditional damage through new shared contract."
+    },
+    {
+      "id": "D13",
+      "dep": "C8.5",
+      "decision": "retain",
+      "reason": "#169 explicitly waits for #165 equipment_family; independent Pesketh #162 branch does not."
+    },
+    {
+      "id": "D17",
+      "dep": "A1",
+      "decision": "retain",
+      "reason": "Tests directly evaluate A1 tri-state AST as well as separate A2 diagnostics; not only a transitive build link."
+    },
+    {
+      "id": "D17",
+      "dep": "A2",
+      "decision": "retain",
+      "reason": "#172 exercises repeated execution and diagnostic failure trace behavior implemented by A2."
+    },
+    {
+      "id": "D20",
+      "dep": "A2.3",
+      "decision": "retain",
+      "reason": "#184 validates real status-stack/internal-value and diagnostic contract."
+    },
+    {
+      "id": "D20",
+      "dep": "D18",
+      "decision": "retain",
+      "reason": "#184 uses D18 documented real-lineup synthetic boundary inputs."
+    },
+    {
+      "id": "D21",
+      "dep": "A3",
+      "decision": "retain",
+      "reason": "#183 directly uses Native inverse grid."
+    },
+    {
+      "id": "D24",
+      "dep": "A3",
+      "decision": "retain",
+      "reason": "#186 directly uses Native A3 finite gear comparisons before A5 solver."
+    },
+    {
+      "id": "D26",
+      "dep": "A3.1",
+      "decision": "retain",
+      "reason": "#194 provides browser interface to the existing inverse Runtime contract."
+    },
+    {
+      "id": "D32",
+      "dep": "S2",
+      "decision": "retain",
+      "reason": "#207 persists workspace using S2 HTTP/SQLite and ETag semantics."
+    },
+    {
+      "id": "D37",
+      "dep": "A6",
+      "decision": "retain",
+      "reason": "#215 calls required A6 optimize_party operation."
+    },
+    {
+      "id": "D37",
+      "dep": "D33",
+      "decision": "retain",
+      "reason": "#215 executes through D33 selectable WASM/HTTP Native client."
+    },
+    {
+      "id": "D40",
+      "dep": "D26",
+      "decision": "retain",
+      "reason": "#218 updates candidate controls in existing D26 inverse search."
+    },
+    {
+      "id": "D42",
+      "dep": "D39",
+      "decision": "retain",
+      "reason": "#222 explicitly integrates standalone #217 name/diagnostic behavior."
+    },
+    {
+      "id": "D42",
+      "dep": "D40",
+      "decision": "retain",
+      "reason": "#222 explicitly integrates #218 inverse grid preset controls."
+    },
+    {
+      "id": "D42",
+      "dep": "D41",
+      "decision": "retain",
+      "reason": "#222 explicitly integrates #221 dummy, skill and virtual stat controls."
+    },
+    {
+      "id": "D42",
+      "dep": "D43",
+      "decision": "retain",
+      "reason": "#222 uses shared account and roster surfaces from #220."
+    },
+    {
+      "id": "D42",
+      "dep": "D44",
+      "decision": "retain",
+      "reason": "#222 retains candidate prompts/callbacks from #219."
+    },
+    {
+      "id": "E-EFFECTS",
+      "dep": "E-ENGINE-CORE",
+      "decision": "retain",
+      "reason": "Initial statuses/effects attach to the state machine and events implemented by the first engine milestone."
+    },
+    {
+      "id": "E-IMPORT",
+      "dep": "E-LIBRARY",
+      "decision": "retain",
+      "reason": "Account metadata resolves through earlier registered character/content identity."
+    },
+    {
+      "id": "E-OPT-POLICY",
+      "dep": "E-PROBABILITY",
+      "decision": "retain",
+      "reason": "Expectimax/Expectiminimax choices reuse explicit chance branches and expected evaluations."
+    },
+    {
+      "id": "E-PROBABILITY",
+      "dep": "E-SEARCH",
+      "decision": "retain",
+      "reason": "Seed and exact search use behavior/policy/input graph from the existing search."
+    },
+    {
+      "id": "E-REPLAY",
+      "dep": "E-WEB",
+      "decision": "retain",
+      "reason": "Initial UI web replay and timeline extend the interactive browser simulation."
+    },
+    {
+      "id": "E-SCENARIOS",
+      "dep": "E-EFFECTS",
+      "decision": "retain",
+      "reason": "Build and execute DSL-configured live scenario by compiling existing effects and events."
+    },
+    {
+      "id": "E-WEB",
+      "dep": "E-WASM",
+      "decision": "retain",
+      "reason": "First browser simulation uses engine through the browser Worker."
+    },
+    {
+      "id": "INFRA-SCALE",
+      "dep": "S3",
+      "decision": "retain",
+      "reason": "Any actual hosted Native path needs existing execution contract and current access boundary."
+    },
+    {
+      "id": "O-CI-IMPACT",
+      "dep": "CI",
+      "decision": "retain",
+      "reason": "#224 must preserve existing Build and verify job and checks."
+    },
+    {
+      "id": "P1",
+      "dep": "P0",
+      "decision": "retain",
+      "reason": "Multi-hit changes evaluate and settle existing integer damage."
+    },
+    {
+      "id": "S3",
+      "dep": "D32",
+      "decision": "retain",
+      "reason": "#212 explicitly reuses D32 loopback proxy and SQLite client."
+    },
+    {
+      "id": "C5",
+      "dep": "C2",
+      "decision": "add",
+      "reason": "#141 explicitly uses ordered member/automatic execution context when resolving parent-action WG."
+    },
+    {
+      "id": "C5",
+      "dep": "C4",
+      "decision": "add",
+      "reason": "#141 uses C4 actual area/multihit damage events for causal trigger decisions."
+    },
+    {
+      "id": "C8.2",
+      "dep": "D5",
+      "decision": "add",
+      "reason": "#154 registers existing class AP and observed CP definitions from D5 as selectable common resources."
+    },
+    {
+      "id": "C8.2",
+      "dep": "D6",
+      "decision": "add",
+      "reason": "#154 registers the observed explicit chain opener already delivered in D6."
+    },
+    {
+      "id": "D11.2",
+      "dep": "D3",
+      "decision": "add",
+      "reason": "#157 verifies shared talisman selection and equipment reference coverage using D3's actual library."
+    },
+    {
+      "id": "D14",
+      "dep": "C8.3",
+      "decision": "add",
+      "reason": "#166 applies the shared status and equipment conditional damage-rate modifiers to existing character-local formulas."
+    },
+    {
+      "id": "D15",
+      "dep": "D11.4",
+      "decision": "add",
+      "reason": "#170 explicitly preserves the existing Ember equipment team's boss-damage effect while adding rank-specific target-element modifiers."
+    },
+    {
+      "id": "D25",
+      "dep": "E-IMPORT",
+      "decision": "add",
+      "reason": "#185 compares actual local snapshot compatibility through the existing OUTERPLANE Import contract."
+    },
+    {
+      "id": "D28",
+      "dep": "E-REPLAY",
+      "decision": "add",
+      "reason": "#195 compares two real replay artifacts, branches and checkpoints built by the initial Web kifu."
+    },
+    {
+      "id": "D29",
+      "dep": "D23",
+      "decision": "add",
+      "reason": "#203 connects optimize_gear to the pre-existing goals, constraints and builder context rather than replacing them."
+    },
+    {
+      "id": "D34",
+      "dep": "E-IMPORT",
+      "decision": "add",
+      "reason": "#208 compares the actual existing Import/StatAssembly output with separate observations."
+    },
+    {
+      "id": "D35",
+      "dep": "D1",
+      "decision": "add",
+      "reason": "#209 explicitly matches changed numeric rows against the existing D1 raw-ID source mapping."
+    },
+    {
+      "id": "D36-GRAPH",
+      "dep": "E-REPLAY",
+      "decision": "add",
+      "reason": "#210 traverses the current branch and selected kifu observation boundary."
+    }
+  ],
+  "issueAudit": [
+    {
+      "id": "A1",
+      "issue": 290,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A2",
+      "issue": 289,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A2.1",
+      "issue": 291,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A2.2",
+      "issue": 292,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A2.3",
+      "issue": 294,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#179는 스택 브랜치 병합만으로 main에 없었고, #189가 7파일 패치를 main으로 복원했습니다. 인스턴스 수, 스택 합, 선택 값과 상태 변경 사건을 구분하는 테스트가 근거입니다."
+    },
+    {
+      "id": "A3",
+      "issue": 293,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A3.1",
+      "issue": 295,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A4",
+      "issue": 296,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A4.1",
+      "issue": 299,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A5",
+      "issue": 298,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "A6",
+      "issue": 300,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "BASE",
+      "issue": 229,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "BL-CHAIN",
+      "issue": 360,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-DAMAGE-CAP",
+      "issue": 346,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-MARK",
+      "issue": 363,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-PROFILE",
+      "issue": 355,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-REACTION",
+      "issue": 344,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-RESOURCE",
+      "issue": 357,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-STATUS",
+      "issue": 362,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-TALISMAN",
+      "issue": 359,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "BL-TEAM-RATE",
+      "issue": 364,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "C1",
+      "issue": 255,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C2",
+      "issue": 254,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C3",
+      "issue": 253,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C3.1",
+      "issue": 256,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C4",
+      "issue": 259,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C5",
+      "issue": 260,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C6",
+      "issue": 258,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C7.1",
+      "issue": 257,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C7.2",
+      "issue": 263,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C7.3",
+      "issue": 264,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C8.1",
+      "issue": 262,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C8.2",
+      "issue": 261,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C8.3",
+      "issue": 265,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C8.4",
+      "issue": 266,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "C8.5",
+      "issue": 267,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "CI",
+      "issue": 235,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D0",
+      "issue": 268,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D1",
+      "issue": 269,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D2",
+      "issue": 270,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "이 작업은 132개 체인 등록과 검증 가능한 역할 효과를 반영했습니다. #135 당시 완전 50·부분 82로 전수 실측, 일반 PvP 및 전체 공통 클립 완성을 뜻하지 않습니다."
+    },
+    {
+      "id": "D3",
+      "issue": 272,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "실행 기준 완전 0·부분 13·미구현 2였던 15개 계열의 감사와 제한 구현입니다. 자동 공급·팀 주옵션은 별도이며 후속 구현과 구분합니다."
+    },
+    {
+      "id": "D4",
+      "issue": 271,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "원본 GV 1.11.801의 피해 정책 감사와 확인된 교정입니다. 확률형 반응 억제와 비공격·자동 반응 경계는 후속 관측/계약 대상입니다."
+    },
+    {
+      "id": "D4.1",
+      "issue": 273,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "기존 차단 항목 20건을 검토했고 8개는 미해결로 남았습니다. 명확한 확인 범위만 수정했습니다."
+    },
+    {
+      "id": "D5",
+      "issue": 274,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "선택 S1 WG와 좁은 PvE CP 규칙은 실행 검증했습니다. 직업별 AP 및 모든 자동행동 청구 단위를 확정하지 않았습니다."
+    },
+    {
+      "id": "D6",
+      "issue": 276,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "명시 PvE 체인 개시 및 완료 상태 5건의 구현 완료이며, 모든 체인 모드·역할의 정확한 게임 판정을 뜻하지 않습니다."
+    },
+    {
+      "id": "D7",
+      "issue": 275,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D7.1",
+      "issue": 277,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "매핑·실행 재현과 실제 게임 동치는 다른 지표입니다. 신뢰 가능한 관측 집계가 없는 항목은 실게임 완료 수로 표시하지 않습니다."
+    },
+    {
+      "id": "D8",
+      "issue": 278,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D9",
+      "issue": 280,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D10",
+      "issue": 279,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D11.1",
+      "issue": 281,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D11.2",
+      "issue": 283,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D11.3",
+      "issue": 282,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D11.4",
+      "issue": 284,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D12",
+      "issue": 286,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D13",
+      "issue": 287,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#162 Pesketh의 명시 강화 alias와 #169 장비 가족 6종을 따로 확인했습니다. #169 집중 Native 118/118은 정적 효과 및 중복 제약 검증 근거입니다."
+    },
+    {
+      "id": "D14",
+      "issue": 285,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D15",
+      "issue": 288,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D16",
+      "issue": 297,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D17",
+      "issue": 302,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "실제 콘텐츠 정의와 합성 실행으로 진단을 검증했습니다. 인게임 전투 동치를 주장하지 않습니다."
+    },
+    {
+      "id": "D18",
+      "issue": 303,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D19",
+      "issue": 304,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#173 재현과 근거 인계 문서가 main에 남아 있습니다. 모델 계약 구현 및 인게임 경계 확정은 완료 책임에 포함되지 않습니다."
+    },
+    {
+      "id": "D20",
+      "issue": 301,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D21",
+      "issue": 305,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D22",
+      "issue": 307,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D23",
+      "issue": 306,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D24",
+      "issue": 308,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D25",
+      "issue": 310,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "Gear Solver 공개 스냅샷·정적 형식 오프라인 검토입니다. 실제 수집기 실행이나 허용 여부는 별도입니다."
+    },
+    {
+      "id": "D26",
+      "issue": 312,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D27",
+      "issue": 311,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#200과 OUTERPLANE_D27_GAUGE_SCHEDULING.md에 분리 가설, 친선전 통제 변수와 합성 입력이 있습니다. 실제 측정 데이터는 이 근거에 없습니다."
+    },
+    {
+      "id": "D28",
+      "issue": 309,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D29",
+      "issue": 313,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D30",
+      "issue": 314,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D31",
+      "issue": 316,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D32",
+      "issue": 315,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D33",
+      "issue": 320,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D34",
+      "issue": 318,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "비교 UI 구현과 합성 스탯 검증만 완료. 비교 가능한 실제 계정의 검증된 짝 데이터는 PR #208에서 확보하지 못했습니다."
+    },
+    {
+      "id": "D35",
+      "issue": 319,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#209에서 서로 다른 공개 GV 비교, 혼합 버전 거부, 동일 버전 무변경을 검증했습니다. 자동 갱신/적용의 근거는 아닙니다."
+    },
+    {
+      "id": "D36",
+      "issue": 317,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D36-GRAPH",
+      "issue": 322,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D37",
+      "issue": 323,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D38",
+      "issue": 324,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "개편 설계 문서 완료. 변경 후 실제 사용자 평가와 설계 잔여점은 별도입니다."
+    },
+    {
+      "id": "D39",
+      "issue": 321,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D40",
+      "issue": 325,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D41",
+      "issue": 328,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D42",
+      "issue": 327,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "통합 UI와 후속 검수 구현 완료. 두 번째 Dogfooding은 증거가 없으므로 목표 수준의 실사용 달성으로 연결하지 않습니다."
+    },
+    {
+      "id": "D43",
+      "issue": 326,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "D44",
+      "issue": 329,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "DATA-SNAPSHOT",
+      "issue": 365,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "E-EFFECTS",
+      "issue": 341,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-ENGINE-CORE",
+      "issue": 343,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-IMPORT",
+      "issue": 354,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-LIBRARY",
+      "issue": 352,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-OPT-POLICY",
+      "issue": 358,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-PROBABILITY",
+      "issue": 351,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-REPLAY",
+      "issue": 356,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-SCENARIOS",
+      "issue": 342,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-SEARCH",
+      "issue": 353,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-VERIFICATION",
+      "issue": 345,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-WASM",
+      "issue": 349,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "E-WEB",
+      "issue": 347,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "G-ANALYSIS",
+      "issue": 227,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "G-CONTENT",
+      "issue": 228,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "G-ENGINE",
+      "issue": 226,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "G-RESEARCH",
+      "issue": 232,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "G-SERVER",
+      "issue": 230,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "G-UX",
+      "issue": 225,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "G-WORKFLOW",
+      "issue": 231,
+      "status": "in_progress",
+      "completionScope": "taxonomy_only",
+      "finding": null
+    },
+    {
+      "id": "INFRA-SCALE",
+      "issue": 368,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "L-ACTION",
+      "issue": 233,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#21이 선택 계약을 제공하고 #37의 통합 회귀 설명을 연결합니다. 현재 main의 Battle.fs 및 DSL 가이드에서 기본 스킬 제한·생존 부여자 강제 선택과 불명 경계를 확인했습니다."
+    },
+    {
+      "id": "L-AFFINITY",
+      "issue": 248,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-AUDIT",
+      "issue": 237,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-BOUNDARY",
+      "issue": 246,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-CHAIN",
+      "issue": 249,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-CONDITIONS",
+      "issue": 252,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-CONTACT",
+      "issue": 236,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-DAMAGE",
+      "issue": 244,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-QUANT",
+      "issue": 242,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-REACTION",
+      "issue": 250,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-ROADMAP",
+      "issue": 245,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-ROSTER",
+      "issue": 234,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-ROSTER-801",
+      "issue": 247,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "L-STATUS",
+      "issue": 243,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#83·#90은 별도 토픽 병합으로 끝나지 않았습니다. main에 포함된 #95가 인스턴스 DoT와 독립 버프 이력 변경을 통합했습니다."
+    },
+    {
+      "id": "L-WG",
+      "issue": 251,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "O-CI-IMPACT",
+      "issue": 339,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "O-LAUNCHER",
+      "issue": 338,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "명령 라우팅/종료 처리를 대체 명령으로 검증했습니다. 기본 병합에서 모든 Windows/실제 브라우저 인터랙션의 검증을 뜻하지 않습니다."
+    },
+    {
+      "id": "O-RESEARCH",
+      "issue": 114,
+      "status": "planned",
+      "completionScope": "planned",
+      "finding": null
+    },
+    {
+      "id": "O1",
+      "issue": 334,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "O2",
+      "issue": 335,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "로컬 JSONL 분석 도구와 합성 테스트의 구현 및 별도 저장소 분리 기록을 확인했습니다. 개인별 측정 자료는 근거에서 제외합니다."
+    },
+    {
+      "id": "O3",
+      "issue": 336,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "조회·대기·변경별 검증 절차와 원복 기준의 공개 변경 이력을 확인했습니다. 개인 집계 및 효과 수치는 포함하지 않습니다."
+    },
+    {
+      "id": "O4",
+      "issue": 333,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "비교 절차 문서의 과거 반영과 별도 저장소 분리를 확인했습니다. 비용 개선의 효과 크기를 확인한 것으로 보지 않습니다."
+    },
+    {
+      "id": "OBS-DAMAGE",
+      "issue": 367,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "OBS-GAUGE",
+      "issue": 361,
+      "status": "planned",
+      "completionScope": "planned",
+      "finding": "D27은 가설·실험 설계와 합성 재현까지 완료했습니다. 실제 항목은 버전과 조건이 확인된 친선전 로그를 받은 뒤 분석할 조건부 작업입니다."
+    },
+    {
+      "id": "P0",
+      "issue": 240,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "P1",
+      "issue": 238,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "토픽 #78의 타격 순서와 정산은 후속 #95가 기본 브랜치에 통합했습니다."
+    },
+    {
+      "id": "P2",
+      "issue": 239,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "P3",
+      "issue": 241,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "토픽 #80의 조건부/주기 피해는 #95 통합 범위에 명시되어 기본 브랜치 반영을 확인했습니다."
+    },
+    {
+      "id": "R1",
+      "issue": 340,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#196의 AST↔IR 합성 비교 연구 산출물입니다. 제품 엔진 lowering 적용의 완료 근거가 아닙니다."
+    },
+    {
+      "id": "R2",
+      "issue": 337,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#197의 상태 구조 비교 보고서입니다. BattleLab 제품의 자료구조를 전환한 근거가 아닙니다."
+    },
+    {
+      "id": "R3",
+      "issue": 350,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#198의 합성 반복 상태 실험입니다. 실제 사용 캐릭터의 스케줄링과 루프 최적화 확정을 뜻하지 않습니다."
+    },
+    {
+      "id": "R4",
+      "issue": 348,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": "#199의 고정 PvP 트리 비교 결과입니다. 제품 탐색 전략 변경은 포함되지 않았습니다."
+    },
+    {
+      "id": "RUNTIME-COST",
+      "issue": 366,
+      "status": "on_hold",
+      "completionScope": "residual_open",
+      "finding": null
+    },
+    {
+      "id": "S1",
+      "issue": 330,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "S2",
+      "issue": 331,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    },
+    {
+      "id": "S3",
+      "issue": 332,
+      "status": "done",
+      "completionScope": "existing_scoped_delivery",
+      "finding": null
+    }
+  ]
+}
