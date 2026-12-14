@@ -18,6 +18,8 @@ let revision=1, fail=new Set(), calls=0, withholdBeta=false;
 const dest= { '/RoadmapViewer/':['index.html','text/html;charset=utf-8'],
   '/RoadmapViewer/style.css':['style.css','text/css'], '/RoadmapViewer/app.mjs':['app.mjs','text/javascript'],
   '/RoadmapViewer/model.mjs':['model.mjs','text/javascript'] };
+for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css'])
+  dest['/RoadmapViewer/'+f]=[f,f.endsWith('.css')?'text/css':'text/javascript'];
 const stable=Date.now()-60000;
 const stamp=rev=>new Date(stable+rev*1000).toISOString();
 const json=(res,data,status=200)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify(data));};
@@ -43,6 +45,7 @@ try{
   const page=await browser.newPage({viewport:{width:1320,height:860}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
+  await page.locator('#roadmap-text').click();
   const tree=page.locator('#goal-tree');
   await tree.getByText('부분 달성',{exact:true}).waitFor();
   await tree.getByText('실게임 재검증',{exact:true}).waitFor();
@@ -61,6 +64,7 @@ try{
   await page.locator('#detail').getByRole('button',{name:'의존 관계에서 보기'}).click();
   await page.locator('#graph [data-task="HIST"]').waitFor();
   await page.locator('#detail').getByRole('button',{name:'상위 목표에서 보기'}).click();
+  await page.locator('#roadmap-text').click();
   await tree.getByRole('button',{name:'G3 · 연구 기법',exact:true}).waitFor();
   await tree.getByRole('button',{name:'탐색 기술 하위 목표'}).click();
 

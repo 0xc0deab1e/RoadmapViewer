@@ -1,3 +1,5 @@
+import {makeHierarchy, newMapState, trail} from './roadmap.mjs';
+import {highlightMap, renderMap} from './roadmap-view.mjs';
 import {statuses, achievements, conditionStates, conditionKinds, normalize, normalizeIndex, strings, groupOf, selectTasks, scopeTypes, goalWork, ancestors} from './model.mjs';
 const $ = id => document.getElementById(id);
 const catalog = $('explorer');
@@ -7,9 +9,10 @@ const legacyCacheKey = 'roadmap-viewer:v1:' + new URL('./roadmap.json', location
 const projectParam = () => new URL(location.href).searchParams.get('project');
 const selectedParam = () => new URLSearchParams(location.hash.slice(1)).get('task');
 const initialView = () => matchMedia('(max-width: 760px)').matches ? 'board' : 'graph';
-const state = {view:initialView(), selected:null, zoom:1, hidden:new Set(), expanded:new Set(), collapsed:new Set(), width:0, height:0};
+const scopeParam = () => new URLSearchParams(location.hash.slice(1)).get('scope');
+const state = {roadmap:newMapState(), view:initialView(), selected:null, zoom:1, hidden:new Set(), expanded:new Set(), collapsed:new Set(), width:0, height:0};
 const savedViews = new Map();
-let model, index, activeProject, lastAttempt=0, inflight, controller, generation=0;
+let model, hierarchy, index, activeProject, lastAttempt=0, inflight, controller, generation=0;
 let projectStatus = null;
 const period = 5*60*1000, minFocusGap = 60*1000;
 function el(name, cls, content) {
@@ -64,8 +67,20 @@ function detail() {
   const target = $('detail');
   target.replaceChildren();
   const t = model.byId.get(state.selected);
+  const virtual=hierarchy?.nodes.get(state.roadmap.scope);
+  if (state.view==='goals' && !state.roadmap.text && virtual?.kind==='scope' && virtual.id===state.selected) {
+    const tags=el('div','tagline');
+    tags.append(scopeBadge(virtual.type),el('span','achievement '+virtual.status,achievements[virtual.status]));
+    target.append(tags,el('h2',null,virtual.title));
+    note(target,'근거 · 남은 범위',virtual.item.note ?? '이 항목의 별도 메모는 없습니다. 상위 목표의 근거를 확인하세요.');
+    target.append(button('상위 목표의 근거 보기',()=>mapActions.focus(virtual.parent),'crosslink'));
+    const issue=httpsLink('상위 목표 Issue ↗',t.url);
+    if(issue)target.append(' ',issue);
+    target.append(' ',button('상세 닫기',()=>{select(null);[...$('roadmap-chart').querySelectorAll('.rm-card')].find(x=>x.dataset.key===virtual.key)?.firstElementChild.focus({preventScroll:true});},'crosslink'));
+    return;
+  }
   if (!t) {
-    target.append(el('p','muted','작업 노드를 선택하면 근거, 선행·후속 작업과 GitHub 링크를 볼 수 있습니다.'));
+    target.append(el('p','muted','노드를 선택하면 근거와 관련 링크를 볼 수 있습니다.'));
     return;
   }
   const tags = el('div','tagline');
@@ -76,7 +91,7 @@ function detail() {
   const nav = el('div','detail-actions');
   const issue = httpsLink('Issue' + (t.issue ? ' #' + t.issue : '') + ' ↗',t.url);
   if (issue) nav.append(issue);
-  if(t.kind==='goal' && state.view!=='goals')nav.append(button('목표 계층에서 보기',()=>openGoal(t.id),'crosslink'));
+  if(t.kind==='goal' && (state.view!=='goals'||state.roadmap.text))nav.append(button('목표 계층에서 보기',()=>openGoal(t.id),'crosslink'));
   if(t.kind!=='goal' && state.view!=='graph')nav.append(button('의존 관계에서 보기',()=>openGraph(t.id),'crosslink'));
   if(t.kind!=='goal' && t.parent)nav.append(button('상위 목표에서 보기',()=>openGoal(t.parent),'crosslink'));
   nav.append(button('상세 닫기', () => {
@@ -126,13 +141,11 @@ function openGoal(id) {
   const target=model.byId.get(id);
   const goal=target?.kind==='goal'?target:ancestors(model,id).find(x=>x.kind==='goal');
   if(!goal)return;
-  clearCrossFilters();state.view='goals';
+  clearCrossFilters();state.view='goals';state.roadmap.text=false;
   for(const a of ancestors(model,goal.id)) {
     state.collapsed.delete(a.id);state.expanded.add(a.id);
   }
-  select(goal.id);render();
-  const head=[...$('goal-tree').querySelectorAll('.goal-title')].find(n=>n.dataset.task===goal.id);
-  head?.scrollIntoView({block:'nearest'});
+  mapActions.focus(hierarchy.find(goal.id));
   $('detail').focus({preventScroll:true});
 }
 function openGraph(id) {
@@ -141,10 +154,18 @@ function openGraph(id) {
   const node=[...$('graph').querySelectorAll('[data-task]')].find(n=>n.dataset.task===id);
   node?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
-function select(id, focus = false) {
+function select(id, focus = false, virtual=null) {
   state.selected = id;
+  state.roadmap.scope=virtual;
+  if(id && state.view==='goals' && !state.roadmap.text) {
+    const selected=hierarchy.nodes.get(virtual)??hierarchy.find(id);
+    if(!mapNode(selected)) {
+      revealMap(selected);
+      render();
+    }
+  }
   const url = new URL(location.href);
-  url.hash = id ? 'task=' + encodeURIComponent(id) : '';
+  url.hash = id ? new URLSearchParams({task:id,...(virtual?{scope:virtual}:{})}).toString() : '';
   if(activeProject && index?.items.size>1) url.searchParams.set('project',activeProject);
   history.replaceState(null,'',url);
   if (state.view==='graph' && $('only-path').checked) render(); else renderSelection();
@@ -175,6 +196,12 @@ function renderSelection() {
     n.classList.toggle('successor',paths.after.has(n.dataset.task));
   }
   catalogueArrows(paths);
+  if(state.view==='goals'&&!state.roadmap.text) {
+    const n=hierarchy.nodes.get(state.roadmap.scope)??hierarchy.find(state.selected)??hierarchy.nodes.get(state.roadmap.focus);
+    highlightMap(n,model.repository.split('/').at(-1),mapActions,hierarchy);
+  }
+  $('detail').hidden=state.view==='goals'&&!state.selected;
+  catalog.classList.toggle('rm-has-detail',state.view==='goals'&&!!state.selected);
   detail();
 }
 function catalogueArrows({before,after}) {
@@ -434,21 +461,63 @@ function goals(tasks) {
   if(!tasks.length)tree.append(el('p','empty','조건에 맞는 목표가 없습니다.'));
   if(focusID)[...tree.querySelectorAll('[data-branch]')].find(n=>n.dataset.branch===focusID)?.focus({preventScroll:true});
 }
+function mapNode(n) {
+  return n && [...$('roadmap-chart').querySelectorAll('.rm-card')].find(x=>x.dataset.key===n.key);
+}
+function revealMap(n) {
+  const focused=hierarchy.nodes.get(state.roadmap.focus);
+  if(focused && !trail(n).includes(focused) && !trail(focused).includes(n)) state.roadmap.focus=null;
+  for(const node of trail(n).slice(0,-1))state.roadmap.overrides.set(node.key,true);
+}
+const mapActions={
+  render:()=>render(),
+  overview:()=>{
+    Object.assign(state.roadmap,newMapState());
+    clearCrossFilters();$('hide-research').checked=false;
+    select(null);render();
+    $('roadmap-viewport').scrollTo(0,0);
+  },
+  focus:n=>{
+    if(!n || n.kind!=='goal')return;
+    state.roadmap.focus=n.key;state.roadmap.zoom=1;
+    state.roadmap.overrides.set(n.key,true);
+    select(n.id);
+    render();
+    mapNode(n)?.scrollIntoView({block:'nearest',inline:'nearest'});
+    mapNode(n)?.firstElementChild.focus({preventScroll:true});
+  },
+  choose:n=>select(n.id,true,n.kind==='scope'?n.key:null),
+};
 function render() {
   if(!model) return;
-  for (const mode of $('modes').querySelectorAll('button')) mode.setAttribute('aria-pressed',String(mode.dataset.view===state.view));
+  for (const mode of $('modes').querySelectorAll('[data-view]')) mode.setAttribute('aria-pressed',String(mode.dataset.view===state.view));
   const graphVisible=state.view==='graph', goalsVisible=state.view==='goals';
   $('group').disabled=!graphVisible;
   $('graph').hidden=!graphVisible;
   $('listing').hidden=graphVisible||goalsVisible;
-  $('goal-tree').hidden=!goalsVisible;
+  const mapVisible=goalsVisible&&!state.roadmap.text;
+  catalog.classList.toggle('rm-mode',goalsVisible);
+  catalog.classList.toggle('rm-map-mode',mapVisible);
+  $('goal-tree').hidden=!goalsVisible||mapVisible;
+  $('roadmap-map').hidden=!mapVisible;
+  $('roadmap-text').hidden=!goalsVisible;
+  $('roadmap-text').setAttribute('aria-pressed',String(state.roadmap.text));
+  $('roadmap-text').textContent=state.roadmap.text?'목표 지도로':'텍스트 트리';
+  $('legend').hidden=mapVisible;
+  $('results').hidden=mapVisible;
+  $('status').closest('label').firstChild.textContent=mapVisible?'목표·작업 상태':'상태';
+  fillOptions('status','모든 상태',mapVisible?[...Object.entries(achievements),...Object.entries(statuses)]:Object.entries(statuses));
   const path=chain(state.selected);
   let tasks=selectTasks(model,{view:state.view,query:$('search').value,area:$('area').value,status:$('status').value,scope:$('scope').value,hideDone:$('hide-done').checked});
   if(graphVisible && $('only-path').checked && path.all.size) tasks=tasks.filter(t=>path.all.has(t.id));
   const kind=goalsVisible?'목표':'작업';
   const total=model.tasks.filter(t=>goalsVisible?(t.kind==='goal'):(t.kind!=='goal')).length;
   $('results').textContent=tasks.length+' / '+total+'개 '+kind+(state.selected&&!tasks.some(t=>t.id===state.selected)?' · 선택한 작업은 현재 보기 밖입니다.':'');
-  if (graphVisible) graph(tasks,$('group').value); else if(goalsVisible) goals(tasks); else listing(tasks);
+  if (graphVisible) graph(tasks,$('group').value); else if(mapVisible) renderMap(hierarchy,state.roadmap,{
+    query:$('search').value,area:$('area').value,status:$('status').value,scope:$('scope').value,
+    hideDone:$('hide-done').checked,hideResearch:$('hide-research').checked,
+  },model.repository.split('/').at(-1),mapActions,hierarchy.nodes.get(state.roadmap.scope)??hierarchy.find(state.selected));
+  else if(goalsVisible) goals(tasks); else listing(tasks);
   renderSelection();
 }
 function freshness(error=false) {
@@ -471,6 +540,7 @@ function fillOptions(id,placeholder,options) {
 }
 function initialize(raw,cached=false,first=false) {
   model=normalize(raw);
+  hierarchy=makeHierarchy(model);
   if(first && model.tasks.some(t=>t.kind==='goal')) state.view='goals';
   const title=model.repository.split('/').at(-1);
   $('heading').textContent=title+' 로드맵';
@@ -487,20 +557,23 @@ function initialize(raw,cached=false,first=false) {
   $('counts').replaceChildren();
   for (const [label,n] of counts) {const card=el('div','stat');card.append(el('b',null,String(n)),el('span',null,label));$('counts').append(card);}
   fillOptions('area','모든 영역',[...new Set(model.tasks.map(t=>t.area))].sort(collator.compare).map(area=>[area,area]));
-  fillOptions('status','모든 상태',Object.entries(statuses));
   fillOptions('scope','모든 범위',Object.entries(scopeTypes));
   $('legend').replaceChildren(...Object.keys(statuses).map(badge));
   $('diagnostics').hidden=!model.diagnostics.length;
   $('warnings').replaceChildren(...model.diagnostics.map(issue=>el('li',null,issue)));
-  if (first && selectedParam() && model.byId.has(selectedParam())) state.selected=selectedParam();
+  if (first && selectedParam() && model.byId.has(selectedParam())) {state.selected=selectedParam();state.roadmap.scope=scopeParam();}
   if(state.selected && !model.byId.has(state.selected)) state.selected=null;
+  if(hierarchy.nodes.get(state.roadmap.scope)?.id!==state.selected)state.roadmap.scope=null;
+  if(!hierarchy.nodes.has(state.roadmap.focus))state.roadmap.focus=null;
+  if(first&&state.selected) revealMap(hierarchy.nodes.get(state.roadmap.scope)??hierarchy.find(state.selected));
   if(first&&state.selected&&state.view==='goals')for(const a of ancestors(model,state.selected))state.expanded.add(a.id);
   catalog.hidden=false;
   render();
 }
-for (const n of $('modes').querySelectorAll('button')) n.addEventListener('click',()=>{state.view=n.dataset.view;render();});
-for (const id of ['area','status','scope','group','hide-done','only-path']) $(id).addEventListener('change',()=>{if(id==='group') state.hidden.clear();render();});
-$('search').addEventListener('input',()=>render());
+for (const n of $('modes').querySelectorAll('[data-view]')) n.addEventListener('click',()=>{state.view=n.dataset.view;render();});
+$('roadmap-text').addEventListener('click',()=>{state.roadmap.text=!state.roadmap.text;render();});
+for (const id of ['area','status','scope','group','hide-done','only-path','hide-research']) $(id).addEventListener('change',()=>{if(id==='group') state.hidden.clear();render();});
+$('search').addEventListener('input',()=>{if(state.view==='goals'&&!state.roadmap.text&&$('search').value.trim())state.roadmap.focus=null;render();});
 $('zoom-out').addEventListener('click',()=>scale(Math.max(.4,Math.round((state.zoom-.15)*100)/100)));
 $('zoom-in').addEventListener('click',()=>scale(Math.min(1.75,Math.round((state.zoom+.15)*100)/100)));
 $('zoom-reset').addEventListener('click',()=>{scale(1,false);$('viewport').scrollTo(0,0);});
@@ -520,21 +593,22 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']) viewport.
 window.addEventListener('hashchange',()=>{
   if (!model) return;
   const id=selectedParam();
-  state.selected=model.byId.has(id)?id:null;
-  if($('only-path').checked && state.view==='graph') render(); else renderSelection();
+  const virtual=hierarchy.nodes.get(scopeParam());
+  select(model.byId.has(id)?id:null,false,virtual?.kind==='scope'&&virtual.id===id?virtual.key:null);
 });
-const controls=['area','status','scope','group','search','hide-done','only-path'];
+const controls=['area','status','scope','group','search','hide-done','only-path','hide-research'];
 const cacheKey = project => project ? legacyCacheKey+':'+project.id+':'+project.repository.toLowerCase() : legacyCacheKey;
 const getStored = key => {try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
 const setStored = (key,value) => {try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 function remember() {
   if(!activeProject||!model)return;
-  savedViews.set(activeProject,{...state,hidden:new Set(state.hidden),expanded:new Set(state.expanded),collapsed:new Set(state.collapsed),scroll:[viewport.scrollLeft,viewport.scrollTop],
+  savedViews.set(activeProject,{...state,roadmap:{...state.roadmap,overrides:new Map(state.roadmap.overrides)},
+    mapScroll:[$('roadmap-viewport').scrollLeft,$('roadmap-viewport').scrollTop],hidden:new Set(state.hidden),expanded:new Set(state.expanded),collapsed:new Set(state.collapsed),scroll:[viewport.scrollLeft,viewport.scrollTop],
     inputs:controls.map(id=>($(id).type==='checkbox'?$(id).checked:$(id).value))});
 }
 function restoreView(id) {
   const saved=savedViews.get(id);
-  Object.assign(state,{view:initialView(),selected:null,zoom:1,hidden:new Set(),width:0,height:0}, saved??{});
+  Object.assign(state,{roadmap:newMapState(),view:initialView(),selected:null,zoom:1,hidden:new Set(),expanded:new Set(),collapsed:new Set(),width:0,height:0}, saved??{});
   for(const [i,input] of controls.entries()){
     const node=$(input), value=saved?.inputs[i];
     if(node.type==='checkbox')node.checked=value??false;
@@ -597,7 +671,7 @@ function refresh({force=false, switchTo}={}) {
           saved=restoreView(next);
           const url=new URL(location.href);
           if(switchTo || projectParam())url.searchParams.set('project',next);
-          if(switchTo)url.hash=saved?.selected?'task='+encodeURIComponent(saved.selected):'';
+          if(switchTo)url.hash=saved?.selected?new URLSearchParams({task:saved.selected,...(saved.roadmap.scope?{scope:saved.roadmap.scope}:{})}).toString():'';
           history.replaceState(null,'',url);
         }
       }
@@ -620,7 +694,7 @@ function refresh({force=false, switchTo}={}) {
       const first=!model;
       if(first || raw.generatedAt!==model.generatedAt) {
         initialize(raw,indexFailed,first&&!saved);
-        if(saved) {viewport.scrollLeft=saved.scroll[0];viewport.scrollTop=saved.scroll[1];}
+        if(saved) {viewport.scrollLeft=saved.scroll[0];viewport.scrollTop=saved.scroll[1];$('roadmap-viewport').scrollTo(...saved.mapScroll);}
       } else freshness(indexFailed);
       setStored(cacheKey(descriptor),raw);
     } catch {
@@ -630,7 +704,7 @@ function refresh({force=false, switchTo}={}) {
       try {
         if(!raw || (descriptor&&raw.repository?.toLowerCase()!==descriptor.repository.toLowerCase()))throw new Error('no cache');
         initialize(raw,true,!saved);
-        if(saved) {viewport.scrollLeft=saved.scroll[0];viewport.scrollTop=saved.scroll[1];}
+        if(saved) {viewport.scrollLeft=saved.scroll[0];viewport.scrollTop=saved.scroll[1];$('roadmap-viewport').scrollTo(...saved.mapScroll);}
       } catch {showUnavailable();}
     } finally {
       if(current()){inflight=null;$('refresh').disabled=false;}

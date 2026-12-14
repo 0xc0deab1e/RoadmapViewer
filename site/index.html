@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RoadmapViewer · 프로젝트 로드맵</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./roadmap.css">
 </head>
 <body>
   <a class="skip" href="#explorer">로드맵으로 건너뛰기</a>
@@ -13,11 +14,13 @@
   </header>
   <main class="shell">
     <section class="overview" aria-labelledby="heading">
-      <p class="eyebrow">PROJECT ROADMAP / 작업 지도</p>
-      <h1 id="heading">프로젝트 로드맵</h1>
-      <p class="lede">작업이 어떻게 이어지는지 보고, 다음에 시작할 일을 찾으세요.</p>
+      <div class="overview-intro">
+        <p class="eyebrow">PROJECT ROADMAP / 작업 지도</p>
+        <h1 id="heading">프로젝트 로드맵</h1>
+        <p class="lede">전체 목표의 달성 현황을 보고, 다음에 발전시킬 범위를 살펴보세요.</p>
+      </div>
       <div class="refresh-tools"><p id="fresh" class="fresh" role="status">로드맵을 불러오는 중입니다.</p><button type="button" id="refresh">새로 확인</button></div>
-      <div id="counts" class="counts" aria-label="작업 집계"></div>
+      <details class="count-summary"><summary>등록 작업 집계</summary><div id="counts" class="counts" aria-label="작업 집계"></div></details>
     </section>
     <section id="explorer" class="explorer" aria-labelledby="explorer-heading" hidden>
       <h2 id="explorer-heading">로드맵 탐색</h2>
@@ -28,6 +31,7 @@
         <button type="button" data-view="ready" aria-pressed="false">착수 가능</button>
         <button type="button" data-view="conditional" aria-pressed="false">조건부 착수</button>
         <button type="button" data-view="blocked" aria-pressed="false">선행 작업 대기</button>
+        <button type="button" id="roadmap-text" aria-pressed="false" hidden>텍스트 트리</button>
       </div>
       <div class="filters">
         <label class="search">검색<input id="search" type="search" placeholder="ID, 제목, 목적 또는 #이슈"></label>
@@ -41,6 +45,22 @@
       <div class="workspace">
         <div class="main-board">
           <div id="results" class="results" aria-live="polite"></div>
+          <section id="roadmap-map" aria-label="프로젝트 목표 지도" hidden>
+            <div class="rm-heading">
+              <div><h2>목표 지도</h2><p>선은 목표의 포함 관계입니다. 작업의 선후 관계는 <b>의존 관계</b>에서 확인하세요.</p></div>
+
+            </div>
+            <div id="roadmap-tools"></div>
+            <div id="roadmap-filters">
+              <label><input type="checkbox" id="hide-research"> 연구·조건부·유보·대체 숨기기</label>
+              <p id="map-caption" aria-live="polite"></p>
+            </div>
+            <div id="roadmap-legend" aria-label="목표와 작업 상태 색상"></div>
+            <nav id="roadmap-trail" aria-label="선택한 노드의 상위 경로"></nav>
+            <div id="roadmap-viewport" tabindex="0" aria-label="계층 지도: 스크롤로 이동">
+              <div id="roadmap-chart"></div>
+            </div>
+          </section>
           <div id="graph">
             <div class="graph-tools">
               <p>왼쪽에서 오른쪽으로 선행 → 후속 관계를 표시합니다. 그룹은 계층이나 분류이며 의존선이 아닙니다.</p>
