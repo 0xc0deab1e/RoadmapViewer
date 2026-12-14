@@ -9,7 +9,7 @@ const snapshot=JSON.parse(await readFile(filename,'utf8'));
 const work=snapshot.tasks.filter(x=>x.kind!=='goal').length;
 const assets={'/RoadmapViewer/':['index.html','text/html'],'/RoadmapViewer/style.css':['style.css','text/css'],
  '/RoadmapViewer/app.mjs':['app.mjs','text/javascript'],'/RoadmapViewer/model.mjs':['model.mjs','text/javascript']};
-for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css'])
+for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css','goal-context.mjs'])
   assets['/RoadmapViewer/'+f]=[f,f.endsWith('.css')?'text/css':'text/javascript'];
 const server=createServer(async (req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;

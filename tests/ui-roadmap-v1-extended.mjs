@@ -18,7 +18,7 @@ let revision=1, fail=new Set(), calls=0, withholdBeta=false;
 const dest= { '/RoadmapViewer/':['index.html','text/html;charset=utf-8'],
   '/RoadmapViewer/style.css':['style.css','text/css'], '/RoadmapViewer/app.mjs':['app.mjs','text/javascript'],
   '/RoadmapViewer/model.mjs':['model.mjs','text/javascript'] };
-for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css'])
+for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css','goal-context.mjs'])
   dest['/RoadmapViewer/'+f]=[f,f.endsWith('.css')?'text/css':'text/javascript'];
 const stable=Date.now()-60000;
 const stamp=rev=>new Date(stable+rev*1000).toISOString();

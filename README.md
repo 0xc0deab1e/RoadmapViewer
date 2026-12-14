@@ -45,3 +45,9 @@ python3 -m http.server 8000 --directory site
 node --test
 ROADMAP_SNAPSHOT=site/data/battlelab.json node tests/ui-roadmap-map.mjs
 ```
+
+목표 지도에서 **분기 보기**를 선택하면 상위 경로와 형제 목표를 유지한 채 세부
+범위만 펼칩니다. 목표 카드나 연구 범위를 선택하면 지도 배치를 바꾸지 않고 상세가
+열립니다. **목표 컨텍스트 복사**로 범위, 현재 기반, 연구 질문, 관련 작업·근거 링크를
+Markdown으로 복사해 별도의 도구에서 검토할 수 있습니다. 브라우저가 클립보드
+쓰기를 허용하지 않으면 같은 내용을 선택 가능한 텍스트로 보여줍니다.

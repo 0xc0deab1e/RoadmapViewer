@@ -12,7 +12,7 @@ const original=JSON.parse(await readFile(process.env.ROADMAP_SNAPSHOT??resolve(s
 const output=process.env.ROADMAP_SCREENSHOTS;
 if(output)await mkdir(output,{recursive:true});
 const assets={ '':'index.html','style.css':'style.css','roadmap.css':'roadmap.css',
-  'app.mjs':'app.mjs','model.mjs':'model.mjs','roadmap.mjs':'roadmap.mjs','roadmap-view.mjs':'roadmap-view.mjs' };
+  'app.mjs':'app.mjs','goal-context.mjs':'goal-context.mjs','model.mjs':'model.mjs','roadmap.mjs':'roadmap.mjs','roadmap-view.mjs':'roadmap-view.mjs' };
 const MIME={html:'text/html',mjs:'text/javascript',css:'text/css'};
 let refreshTime=original.generatedAt;
 const later=new Date(+new Date(original.generatedAt)+60000).toISOString();
@@ -54,12 +54,38 @@ try {
   await card('goal','T-IR').locator('.rm-focus').click();
   await page.getByRole('button',{name:'세부 연구·요구',exact:true}).click();
   const fusion=chart.locator('.rm-scope').filter({hasText:'Instruction Fusion'}).locator('.rm-node');
+  const mapGeometry=()=>chart.locator('.rm-goal').evaluateAll(nodes=>nodes.map(n=>[n.offsetWidth,n.offsetHeight,n.offsetLeft,n.offsetTop]));
+  const beforeDetail=await mapGeometry();
   await fusion.click();
+  assert.deepEqual(await mapGeometry(),beforeDetail,'opening details must not reflow goal cards');
+  await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+  await detail.getByRole('button',{name:'목표 컨텍스트 복사'}).click();
+  const markdown=await page.evaluate(()=>navigator.clipboard.readText());
+  assert.match(markdown,/# Instruction Fusion.*목표 ID: T-IR.*상위 목표의 검증 근거/s);
+  assert.match(markdown,/https:\/\/github.com\/0xc0deab1e\/BattleLab\/issues\//);
+  await detail.getByRole('button',{name:'상세 닫기'}).click();
+  assert.deepEqual(await mapGeometry(),beforeDetail,'closing details must not reflow goal cards');
+  await fusion.click();
+  // Permission-denied browser offers selectable plaintext rather than losing the context.
+  await page.evaluate(()=>Object.defineProperty(navigator.clipboard,'writeText',{
+    configurable:true,value:async()=>{throw new DOMException('Denied','NotAllowedError');}
+  }));
+  await detail.getByRole('button',{name:'목표 컨텍스트 복사'}).click();
+  assert.equal(await detail.getByRole('textbox',{name:'복사용 목표 컨텍스트'}).inputValue(),markdown);
+  await page.evaluate(()=>delete navigator.clipboard.writeText);
   assert.match(await detail.innerText(),/Instruction Fusion.*반례/s);
   const highlight=await chart.locator('.rm-on-path').count();
   assert.ok(highlight>=4);
   const leaf=await page.evaluate(()=>location.hash);
   assert.match(leaf,/scope=/);
+  await page.setViewportSize({width:820,height:920});
+  assert.equal(await page.evaluate(()=>location.hash),leaf);
+  assert.match(await detail.innerText(),/Instruction Fusion/);
+  assert.equal(await fusion.getAttribute('aria-pressed'),'true');
+  await page.setViewportSize({width:1500,height:1100});
+  await page.locator('#hide-done').check();
+  assert.match(await detail.innerText(),/상위 목표의 판단 근거/);
+  await page.locator('#hide-done').uncheck();
   if(output){
     await page.evaluate(()=>{window.scrollTo(0,0);document.getElementById('roadmap-viewport').scrollTo(0,0);});
     await page.screenshot({path:resolve(output,'roadmap-detail.png'),fullPage:true});
@@ -77,6 +103,21 @@ try {
   assert.equal(await fusion.getAttribute('aria-pressed'),'true');
   await page.getByRole('button',{name:'전체 보기',exact:true}).click();
   assert.equal(await chart.locator('.rm-scope').count(),0);
+
+  if(original.tasks.some(x=>x.id==='PLAY-DECISIONS')) {
+    for(const id of ['PLAY-PVP','PLAY-PVE','PLAY-GROWTH','PLAY-TACTICS']) {
+      await page.locator('#search').fill(id);
+      const node=card('goal',id).locator('.rm-node');
+      await node.click();
+      await detail.getByRole('button',{name:'목표 컨텍스트 복사'}).click();
+      const copied=await page.evaluate(()=>navigator.clipboard.readText());
+      assert.match(copied,new RegExp('목표 ID: '+id));
+      assert.match(copied,/## (활용|탐구 질문|비교할 접근법)/);
+      assert.doesNotMatch(copied,/달성 상태: 달성\n/);
+      await detail.getByRole('button',{name:'상세 닫기'}).click();
+    }
+    await page.getByRole('button',{name:'전체 보기',exact:true}).click();
+  }
 
   await page.locator('#search').fill('OBS-GAUGE');
   await card('work','OBS-GAUGE').locator('.rm-node').click();

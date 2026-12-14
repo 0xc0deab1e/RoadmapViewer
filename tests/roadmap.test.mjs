@@ -55,3 +55,18 @@ test('Hierarchy cycles stay navigable and malformed item states are not treated 
   assert.equal(view(h,s).length,h.nodes.size);
   assert.equal(view(h,s).find(x=>x.kind==='scope').status,'needs_verification');
 });
+
+test('focus retains sibling goal cards without unfolding their unrelated descendants',()=>{
+  const h=make([...sample,goal('ALT','A1'),goal('DEEP','ALT')]), s=newMapState();
+  s.focus=h.find('A2').key;s.level=4;
+  const result=ids(view(h,s));
+  assert.ok(result.includes('ALT'));
+  assert.ok(!result.includes('DEEP'));
+});
+
+test('research can be found by a question as well as a title',()=>{
+  const h=make([goal('A',null,{scopeItems:[{title:'Policy',type:'research',state:'unmet',context:{
+    questions:['어떤 방식이 반례를 더 빠르게 찾는가?']}}]})]);
+  const map=projection(h,newMapState(),{query:'반례 빠르게'});
+  assert.deepEqual([...map.matching].map(n=>n.title),['Policy']);
+});

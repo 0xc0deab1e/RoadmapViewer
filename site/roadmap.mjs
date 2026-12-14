@@ -1,5 +1,7 @@
 import {achievements, statuses, scopeTypes, strings} from './model.mjs';
 
+import {contextSections} from './goal-context.mjs';
+
 const collator = new Intl.Collator(['ko', 'en'], {numeric:true});
 const compare = (a,b) => collator.compare(a.id,b.id);
 export const levels = ['최상위 목적','주요 목표','모든 하위 목표','세부 연구·요구','개별 작업'];
@@ -72,7 +74,8 @@ export function projection(hierarchy, state, {query='',area='',status='',scope='
     const excluded=(hideDone&&n.kind==='work'&&n.status==='done') ||
       (hideResearch&&['research','conditional','deferred','superseded'].includes(n.type));
     const label=n.kind==='work'?statuses[n.status]:achievements[n.status];
-    const hay=[n.title,n.id,'#'+r.issue,label,n.type,scopeTypes[n.type],...(n.kind==='scope'?strings(n.item.note):
+    const context=contextSections(n.kind==='scope'?n.item.context:r.context).flatMap(({lines})=>lines);
+    const hay=[...context,n.title,n.id,'#'+r.issue,label,n.type,scopeTypes[n.type],...(n.kind==='scope'?strings(n.item.note):
       [...strings(r.purpose), ...strings(r.achievement?.evidence), ...r.externalConditions.map(c=>c.description)])].join(' ').toLowerCase();
     if(!excluded && (!area || r.area===area) && (!status || n.status===status) &&
       (!scope||n.type===scope) && words.every(s=>hay.includes(s))) {
@@ -93,12 +96,12 @@ export function projection(hierarchy, state, {query='',area='',status='',scope='
   function visit(n, parentOverride=false) {
     const availability=n.children.filter(eligible);
     const next=availability.filter(child=>{
-      if(focusPath.size && root!==n && focus!==n && focusPath.has(n)) return focusPath.has(child);
+      if(focusPath.size && root!==n && focus!==n && focusPath.has(n)) return focusPath.has(child) || child.kind==='goal';
       if(focusPath.size && n===root && child.kind!=='goal')return false;
       return n===root&&context(child) || (focusPath.has(child)) ||
         (state.overrides.get(n.key)!==false && (parentOverride || atLevel(child) || forceReveal(child)));
     });
-    const shown=focusPath.size && n.parent===root&&!focusPath.has(n)?[]:next;
+    const shown=focusPath.size && !focusPath.has(n) && !trail(n).includes(focus) ? [] : next;
     const branch={node:n,availability:availability.length,context:filtering&&!matching.has(n),children:[]};
     catalog.set(n.key,branch);
     branch.children=shown.map(c=>visit(c,state.overrides.get(c.key)===true));

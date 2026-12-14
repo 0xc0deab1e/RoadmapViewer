@@ -136,3 +136,19 @@ body:has(.rm-map-mode) .overview h1{margin:0 0 .12rem}
 .rm-on-path::after{content:"";position:absolute;left:-.48rem;top:.98rem;width:.36rem;height:.36rem;border-radius:50%;background:#9be7d7;pointer-events:none}
 .rm-roots > .rm-goal-branch > .rm-on-path::after{left:calc(50% - .18rem);top:-.2rem}
 .rm-map-mode #roadmap-text{margin-left:auto}
+
+/* Details must not resize the map columns. The map and drawer scroll independently. */
+.rm-map-mode.rm-has-detail .workspace {grid-template-columns:minmax(0,1fr)}
+.rm-map-mode #detail:not([hidden]) {
+ position:fixed;z-index:10;inset:auto max(.8rem,env(safe-area-inset-right)) max(.8rem,env(safe-area-inset-bottom)) auto;
+ width:min(26rem,calc(100vw - 1.6rem));max-height:min(46rem,calc(100dvh - 7rem));
+ box-shadow:0 .75rem 2.6rem #0009;border-color:#5b7894;
+ overscroll-behavior:contain;
+}
+.context-copy-text{width:100%;min-width:0;resize:vertical;font:inherit;font-size:.77rem;padding:.45rem}
+@media(max-width:700px){
+ .rm-map-mode #detail:not([hidden]) {
+  inset:auto .45rem max(.45rem,env(safe-area-inset-bottom));
+  width:auto;max-height:58dvh;
+ }
+}

@@ -26,7 +26,7 @@ const dispatch = {
   '/RoadmapViewer/app.mjs':['app.mjs','text/javascript'],
   '/RoadmapViewer/model.mjs':['model.mjs','text/javascript'],
 };
-for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css'])
+for (const f of ['roadmap.mjs','roadmap-view.mjs','roadmap.css','goal-context.mjs'])
   dispatch['/RoadmapViewer/'+f]=[f,f.endsWith('.css')?'text/css':'text/javascript'];
 let unavailable=false;
 const server=createServer(async(req,res)=>{

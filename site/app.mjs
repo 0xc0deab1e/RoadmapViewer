@@ -1,6 +1,7 @@
 import {makeHierarchy, newMapState, trail} from './roadmap.mjs';
 import {highlightMap, renderMap} from './roadmap-view.mjs';
 import {statuses, achievements, conditionStates, conditionKinds, normalize, normalizeIndex, strings, groupOf, selectTasks, scopeTypes, goalWork, ancestors} from './model.mjs';
+import {contextSections, formatGoalContext} from './goal-context.mjs';
 const $ = id => document.getElementById(id);
 const catalog = $('explorer');
 const collator = new Intl.Collator(['ko', 'en'], {numeric:true});
@@ -63,6 +64,46 @@ function taskList(title, ids) {
   }
   $('detail').append(el('h3',null,title),ul);
 }
+function goalContextControls(target,t,node,scope) {
+  const related=[...new Set(t.relatedGoals)].map(id=>model.byId.get(id)).filter(Boolean);
+  const children=(model.children.get(t.id)??[]).filter(x=>x.kind==='goal').sort(ordered);
+  const url=new URL(location.pathname,location.origin);
+  if (activeProject) url.searchParams.set('project',activeProject);
+  url.hash=new URLSearchParams({task:t.id,...(scope?{scope:node.key}:{})}).toString();
+  const value=()=>formatGoalContext({repository:model.repository,record:t,scope,related,children,
+    path:trail(hierarchy.find(t.id)).filter(x=>x.kind==='goal'),work:goalWork(model,t.id).sort(ordered),pageUrl:url.href});
+  const controls=el('div','detail-actions context-actions');
+  const status=el('small','muted');
+  status.setAttribute('role','status');
+  function manual() {
+    status.textContent='자동으로 복사할 수 없습니다. 아래에서 복사하세요.';
+    let area=controls.querySelector('textarea');
+    if(!area) {
+      area=el('textarea','context-copy-text');
+      area.setAttribute('aria-label','복사용 목표 컨텍스트');
+      area.readOnly=true;area.rows=8;controls.append(area);
+    }
+    area.value=value();area.focus();area.select();
+  }
+  controls.append(button('목표 컨텍스트 복사',async()=>{
+    try {
+      await navigator.clipboard.writeText(value());
+      status.textContent='목표 컨텍스트를 복사했습니다.';
+    } catch {manual();}
+  },'crosslink'),status);
+  target.append(controls);
+}
+function closeDetail() {
+  const node=hierarchy?.nodes.get(state.roadmap.scope)??hierarchy?.find(state.selected);
+  const id=state.selected;
+  select(null);
+  const control=state.view==='goals'&&!state.roadmap.text ? mapNode(node)?.firstElementChild :
+    [...document.querySelectorAll('[data-task]')].find(n=>n.dataset.task===id);
+  control?.focus({preventScroll:true});
+}
+function describeContext(target,context) {
+  for(const {label,lines} of contextSections(context))note(target,label,lines);
+}
 function detail() {
   const target = $('detail');
   target.replaceChildren();
@@ -71,12 +112,17 @@ function detail() {
   if (state.view==='goals' && !state.roadmap.text && virtual?.kind==='scope' && virtual.id===state.selected) {
     const tags=el('div','tagline');
     tags.append(scopeBadge(virtual.type),el('span','achievement '+virtual.status,achievements[virtual.status]));
-    target.append(tags,el('h2',null,virtual.title));
-    note(target,'근거 · 남은 범위',virtual.item.note ?? '이 항목의 별도 메모는 없습니다. 상위 목표의 근거를 확인하세요.');
-    target.append(button('상위 목표의 근거 보기',()=>mapActions.focus(virtual.parent),'crosslink'));
+    target.append(tags,el('h2',null,virtual.title),button('상세 닫기',closeDetail,'crosslink'));
+    goalContextControls(target,t,virtual,virtual.item);
+    note(target,'세부 범위 · 근거',virtual.item.note);
+    describeContext(target,virtual.item.context);
+    note(target,'상위 목표의 판단 근거',t.achievement?.evidence,'muted');
+    note(target,'상위 목표의 미충족 조건',t.achievement?.unmet,'concern');
+    taskList('관련 목표',t.relatedGoals.filter(x=>x!==t.parent));
+    target.append(button('상위 목표의 근거 보기',()=>openGoal(virtual.parent.id),'crosslink'));
     const issue=httpsLink('상위 목표 Issue ↗',t.url);
     if(issue)target.append(' ',issue);
-    target.append(' ',button('상세 닫기',()=>{select(null);[...$('roadmap-chart').querySelectorAll('.rm-card')].find(x=>x.dataset.key===virtual.key)?.firstElementChild.focus({preventScroll:true});},'crosslink'));
+    referenceLinks(target,t.links);
     return;
   }
   if (!t) {
@@ -94,19 +140,17 @@ function detail() {
   if(t.kind==='goal' && (state.view!=='goals'||state.roadmap.text))nav.append(button('목표 계층에서 보기',()=>openGoal(t.id),'crosslink'));
   if(t.kind!=='goal' && state.view!=='graph')nav.append(button('의존 관계에서 보기',()=>openGraph(t.id),'crosslink'));
   if(t.kind!=='goal' && t.parent)nav.append(button('상위 목표에서 보기',()=>openGoal(t.parent),'crosslink'));
-  nav.append(button('상세 닫기', () => {
-    const old = state.selected;
-    select(null);
-    [...document.querySelectorAll('[data-task]')].find(n => n.dataset.task === old)?.focus();
-  }, 'crosslink'));
+  nav.append(button('상세 닫기',closeDetail,'crosslink'));
   target.append(nav);
+  if(t.kind==='goal') goalContextControls(target,t,hierarchy.find(t.id));
   note(target,'목적',t.purpose);
+  if(t.kind==='goal') describeContext(target,t.context);
   if (t.completedAt) note(target,'실제 완료 시점',t.completedAt,'muted');
   note(target,t.kind==='goal'?'달성 조건':'완료 조건',t.acceptance ?? t.acceptanceCriteria);
   if (t.kind==='goal') {
     note(target,'달성 판단 근거',t.achievement?.evidence ?? '확인된 달성 판단이 없습니다. 작업 개수로 판정하지 않습니다.','muted');
     note(target,'미충족 조건',t.achievement?.unmet,'concern');
-    if(t.scopeItems.length)target.append(scopePanel(t.scopeItems));
+    if(t.scopeItems.length)target.append(scopePanel(t.scopeItems,t.id));
   }
   if (t.externalConditions.length) {
     const ul=el('ul','external');
@@ -126,7 +170,10 @@ function detail() {
   else taskList('하위 작업',(model.children.get(t.id)??[]).filter(x=>x.kind!=='goal').map(x=>x.id));
   taskList('선행 작업',t.dependsOn);
   taskList('후속 작업',model.next.get(t.id).map(x=>x.id));
-  const links = t.links.map(x => httpsLink(x.label + ' ↗',x.url)).filter(Boolean);
+  referenceLinks(target,t.links);
+}
+function referenceLinks(target,references) {
+  const links = references.map(x => httpsLink(x.label + ' ↗',x.url)).filter(Boolean);
   if (links.length) {
     const ul = el('ul');
     for (const link of links) {const li=el('li');li.append(link);ul.append(li);}
@@ -146,7 +193,7 @@ function openGoal(id) {
     state.collapsed.delete(a.id);state.expanded.add(a.id);
   }
   mapActions.focus(hierarchy.find(goal.id));
-  $('detail').focus({preventScroll:true});
+  select(goal.id,true);
 }
 function openGraph(id) {
   clearCrossFilters();state.view='graph';state.hidden.clear();
@@ -171,7 +218,7 @@ function select(id, focus = false, virtual=null) {
   if (state.view==='graph' && $('only-path').checked) render(); else renderSelection();
   if (focus) {
     $('detail').focus({preventScroll:true});
-    if (matchMedia('(max-width: 760px)').matches) $('detail').scrollIntoView({block:'start'});
+    if (matchMedia('(max-width: 760px)').matches && !(state.view==='goals'&&!state.roadmap.text)) $('detail').scrollIntoView({block:'start'});
   }
 }
 function chain(id) {
@@ -363,12 +410,18 @@ function revealBox(label,cls,content) {
   box.addEventListener('toggle',()=>{if(box.open&&box.childElementCount===1)box.append(content());});
   return box;
 }
-function scopePanel(items) {
+function scopePanel(items,goalId) {
   const box=el('section','scope-panel'), ul=el('ul','scope-list');
   box.append(el('h3',null,'요구사항 · 연구 범위'));
   for(const item of items) {
     const row=el('li');
-    row.append(el('strong',null,item.title),scopeBadge(item.type),
+    const node=hierarchy.find(goalId)?.children.find(x=>x.kind==='scope'&&x.item===item);
+    const open=()=>{
+      state.view='goals';state.roadmap.text=false;
+      clearCrossFilters();$('hide-research').checked=false;
+      revealMap(node);render();mapActions.choose(node);
+    };
+    row.append(node?button(item.title,open,'ref'):el('strong',null,item.title),scopeBadge(item.type),
       el('span','achievement '+(item.state??'needs_verification'),achievements[item.state]??'검증 필요'));
     if(item.note)row.append(el('p','muted',item.note));
     ul.append(row);
@@ -442,7 +495,7 @@ function goals(tasks) {
     if(t.purpose)header.after(el('p','goal-purpose',t.purpose));
     if(t.scopeItems.length) {
       const listed=t.scopeItems.filter(x=>!$('scope').value||x.type===$('scope').value);
-      if(listed.length)li.insertBefore(revealBox('요구사항 · 연구 범위 '+listed.length+'개','contributions',()=>scopePanel(listed)),li.querySelector(':scope > .goal-branches'));
+      if(listed.length)li.insertBefore(revealBox('요구사항 · 연구 범위 '+listed.length+'개','contributions',()=>scopePanel(listed,t.id)),li.querySelector(':scope > .goal-branches'));
     }
     const panel=el('div','goal-work-panel');goalPanels(panel,t,{compact:true});
     if(panel.childElementCount)li.insertBefore(panel,li.querySelector(':scope > .goal-branches'));
@@ -481,7 +534,7 @@ const mapActions={
     if(!n || n.kind!=='goal')return;
     state.roadmap.focus=n.key;state.roadmap.zoom=1;
     state.roadmap.overrides.set(n.key,true);
-    select(n.id);
+    select(null);
     render();
     mapNode(n)?.scrollIntoView({block:'nearest',inline:'nearest'});
     mapNode(n)?.firstElementChild.focus({preventScroll:true});
@@ -589,6 +642,9 @@ viewport.addEventListener('pointermove',e=>{
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture']) viewport.addEventListener(event,()=>{
   grab=null;viewport.classList.remove('dragging');
+});
+$('detail').addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&state.selected) {event.preventDefault();closeDetail();}
 });
 window.addEventListener('hashchange',()=>{
   if (!model) return;

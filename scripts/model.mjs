@@ -17,6 +17,16 @@ const goalStates = ['unmet', 'partial', 'achieved', 'needs_verification'];
 const conditionKinds = ['user_input', 'requirements', 'observation', 'external_data', 'other'];
 const conditionStates = ['met', 'unmet', 'unknown'];
 const list = (value, valid) => Array.isArray(value) && value.every(valid);
+const contextKeys = ['uses','foundation','limits','questions','approaches','tradeoffs'];
+function goalContext(value) {
+    if (value == null) return null;
+    if (typeof value !== 'object' || Array.isArray(value) ||
+        contextKeys.some(key => Object.hasOwn(value,key) && !list(value[key], nonempty))) {
+        throw Error('invalid goal context');
+    }
+    const picked = Object.fromEntries(contextKeys.filter(key => value[key]?.length).map(key => [key, value[key]]));
+    return Object.keys(picked).length ? picked : null;
+}
 const linkOK = value => {
     if (!nonempty(value?.label) || typeof value?.url !== 'string') return false;
     try {
@@ -55,6 +65,8 @@ export function validateRecord(data, fallbackTitle) {
         goalStates.includes(x.state) && nonempty(x.note)) ||
         new Set(scopeItems.map(x => x.title)).size !== scopeItems.length) throw Error('invalid scope items');
     if (scopeItems.length && data.kind !== 'goal') throw Error('scope items belong to goals');
+    if (data.context != null && data.kind !== 'goal') throw Error('context belongs to goals');
+    const context = goalContext(data.context);
     const achievement = data.achievement;
     if (achievement != null && (data.kind !== 'goal' || !goalStates.includes(achievement.state) ||
         !nonempty(achievement.evidence) || !list(achievement.unmet, nonempty) ||
@@ -72,7 +84,11 @@ export function validateRecord(data, fallbackTitle) {
         uncertainty: data.uncertainty ?? '', completedAt: data.completedAt ?? null,
         ...(data.completionEvidence ? {completionEvidence: data.completionEvidence} : {}),
         ...(data.scopeType != null ? {scopeType} : {}),
-        ...(scopeItems.length ? {scopeItems: scopeItems.map(({title,type,state,note}) => ({title,type,state,note}))} : {}),
+        ...(context ? {context} : {}),
+        ...(scopeItems.length ? {scopeItems: scopeItems.map(({title,type,state,note,context}) => {
+            const picked = goalContext(context);
+            return {title,type,state,note,...(picked ? {context:picked} : {})};
+        })} : {}),
         ...(achievement ? {achievement: {state: achievement.state, evidence: achievement.evidence, unmet: achievement.unmet}} : {}) };
 }
 

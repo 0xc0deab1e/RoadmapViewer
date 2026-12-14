@@ -79,7 +79,7 @@ export function renderMap(hierarchy,state,filters,project,actions,selected) {
         const expanded=children.length>0;
         const show=state.overrides.get(n.key)!==false && expanded;
         const expand=btn(show?'접기':`하위 ${availability}개`,()=>{
-          if(data.focus && n.parent===hierarchy.root && !trail(data.focus).includes(n)) {
+          if(data.focus && !trail(n).includes(data.focus) && !trail(data.focus).includes(n)) {
             actions.focus(n);
           } else if(data.focus && n!==data.focus && trail(data.focus).includes(n)) {
             actions.focus(n);
